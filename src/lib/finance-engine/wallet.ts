@@ -65,3 +65,45 @@ export function rolloverSchedule(
     return row;
   });
 }
+
+export interface WalletLedgerInput {
+  /** First month the wallet existed, "YYYY-MM". */
+  startMonth: string;
+  openingRollover: Halalas;
+  monthlyAllocation: Halalas;
+  purchases: readonly { date: string; amount: Halalas }[];
+}
+
+export const monthKey = (isoDate: string) => isoDate.slice(0, 7);
+
+export function monthsFrom(start: string, end: string): string[] {
+  const [sy, sm] = start.split("-").map(Number) as [number, number];
+  const [ey, em] = end.split("-").map(Number) as [number, number];
+  const out: string[] = [];
+  for (let y = sy, m = sm; y < ey || (y === ey && m <= em); m === 12 ? ((m = 1), y++) : m++) {
+    out.push(`${y}-${String(m).padStart(2, "0")}`);
+    if (out.length > 1200) break;
+  }
+  return out;
+}
+
+/** Automatic month-by-month rollover up to the current month — no scheduled jobs needed. */
+export function walletAsOf(
+  w: WalletLedgerInput,
+  asOfDate: string,
+): { current: WalletStatus; history: RolloverRow[]; months: string[] } {
+  const months = monthsFrom(w.startMonth, monthKey(asOfDate));
+  const spendByMonth = months.map((m) =>
+    sum(w.purchases.filter((p) => monthKey(p.date) === m).map((p) => p.amount)),
+  );
+  const history = rolloverSchedule(w.openingRollover, w.monthlyAllocation, spendByMonth);
+  const last = history[history.length - 1];
+  const current = walletStatus({
+    openingRollover: last ? last.opening : w.openingRollover,
+    monthlyAllocation: w.monthlyAllocation,
+    spentThisMonth: w.purchases
+      .filter((p) => monthKey(p.date) === monthKey(asOfDate))
+      .map((p) => p.amount),
+  });
+  return { current, history, months };
+}

@@ -10,6 +10,8 @@ export interface HubSection {
   deepOnly?: boolean;
   /** Workbook sheets this section replaces */
   sheets: string;
+  /** Present once the tool is built. */
+  href?: string;
 }
 
 export interface Hub {
@@ -50,6 +52,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "wallet",
+        href: "/dreams/wallet",
         title: "صندوق دلعي",
         term: "Guilt-Free Rollover Wallet",
         summary: "مبلغ شهري لمتعتكِ يتراكم ما لم يُصرف، بعيداً عن احتياطيكِ وأهدافكِ.",
@@ -58,6 +61,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "afford",
+        href: "/dreams/afford",
         title: "هل أقدر أشتريها؟",
         term: "Purchase Impact Simulator",
         summary: "أثر أي شراء على احتياطيكِ ودخلكِ وتأخير كل حلم بالشهر.",
@@ -66,6 +70,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "compare",
+        href: "/dreams/compare",
         title: "مقارنة قراراتي",
         term: "4-Scenario Decision Matrix",
         summary: "أربع استراتيجيات حياة جنباً إلى جنب على ١ و٣ و٥ و١٠ سنوات.",
@@ -75,6 +80,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "car",
+        href: "/dreams/car",
         title: "سيارتي الفاخرة",
         term: "Car Planner & TCO",
         summary: "التكلفة الكاملة للتملك، نقداً أو تمويلاً، بصراحة ووضوح.",
@@ -83,6 +89,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "gold",
+        href: "/dreams/gold",
         title: "ذهبي ومجوهراتي",
         term: "Gold & VAT Calculator",
         summary: "الفرق بين ذهب الزينة والسبائك الاستثمارية وصندوق الذهب.",
@@ -91,6 +98,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "photo",
+        href: "/dreams/photo",
         title: "استثماري في التصوير",
         term: "Photography Atelier P&L",
         summary: "متعتكِ الإبداعية منفصلة عن مشروعكِ: نقطة التعادل والعائد.",

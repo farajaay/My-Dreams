@@ -1,10 +1,10 @@
 /**
  * Two strictly isolated local vaults, each in its OWN IndexedDB database.
  * No query can ever span both: isolation is physical, not a filter.
- * Schema grows in later milestones (ledger, dreams, wallet, lessons).
  */
 import Dexie, { type Table } from "dexie";
 import type { VaultId } from "@/lib/prefs/store";
+import type { VaultDoc } from "./model";
 
 export interface SettingRow {
   key: string;
@@ -19,13 +19,20 @@ export interface MetaRow {
   schema: number;
 }
 
+export interface DocRow {
+  key: "state";
+  doc: VaultDoc;
+}
+
 export class VaultDB extends Dexie {
   settings!: Table<SettingRow, string>;
   meta!: Table<MetaRow, string>;
+  docs!: Table<DocRow, string>;
 
   constructor(readonly vaultId: VaultId) {
     super(vaultDbName(vaultId));
     this.version(1).stores({ settings: "key", meta: "key" });
+    this.version(2).stores({ settings: "key", meta: "key", docs: "key" });
   }
 }
 
@@ -47,7 +54,7 @@ export async function openVault(id: VaultId): Promise<VaultDB> {
       key: "vault",
       vaultId: id,
       createdAt: new Date().toISOString(),
-      schema: 1,
+      schema: 2,
     });
   } else if (meta.vaultId !== id) {
     throw new Error("Vault integrity error: database belongs to another vault");

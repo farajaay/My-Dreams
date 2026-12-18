@@ -21,11 +21,11 @@ test("every hub renders RTL Arabic with the app shell", async ({ page }) => {
 test("demo banner is visible and switches to the empty personal vault", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("demo-banner")).toBeVisible();
-  await expect(page.getByText("٤٢٥٬٠٠٠").first()).toBeVisible();
+  await expect(page.getByText("١٢٠٬٠٠٠").first()).toBeVisible();
   await page.getByRole("button", { name: "انتقلي إلى مساحتي الخاصة", exact: true }).click();
   await expect(page.getByTestId("demo-banner")).toHaveCount(0);
   await expect(page.getByText("غير مُدخل بعد").first()).toBeVisible();
-  await expect(page.getByText("٤٢٥٬٠٠٠")).toHaveCount(0);
+  await expect(page.getByText("١٢٠٬٠٠٠")).toHaveCount(0);
 });
 
 test("privacy shield blurs amounts and survives reload", async ({ page }) => {
@@ -56,7 +56,7 @@ test("numerals switch to Western digits", async ({ page }) => {
   await page.goto("/lab");
   await page.getByRole("radio", { name: "0123" }).click();
   await page.getByRole("link", { name: /لوحتي/ }).first().click();
-  await expect(page.getByText("425,000").first()).toBeVisible();
+  await expect(page.getByText("120,000").first()).toBeVisible();
 });
 
 test("PWA manifest is served", async ({ request }) => {
@@ -69,7 +69,10 @@ test("PWA manifest is served", async ({ request }) => {
 
 test("no horizontal overflow at 360px", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  for (const hub of HUBS) {
+  const tools = ["wallet", "afford", "compare", "car", "gold", "photo"].map((t) => ({
+    path: `/dreams/${t}`,
+  }));
+  for (const hub of [...HUBS, { path: "/start" }, ...tools]) {
     await page.goto(hub.path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
