@@ -134,6 +134,7 @@ export function HoldingsTool() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
+        glossary="العائد المرجح بالنقود"
         title="محفظتي والأداء"
         term="Portfolio & XIRR"
         back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}

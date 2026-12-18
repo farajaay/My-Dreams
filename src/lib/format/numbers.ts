@@ -8,7 +8,10 @@ const ARABIC_INDIC = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"
 /** Convert Western digits to Arabic-Indic (or leave as-is). */
 export function localizeDigits(text: string, numerals: NumeralSystem): string {
   if (numerals === "latn") return text;
-  return text.replace(/[0-9]/g, (d) => ARABIC_INDIC[Number(d)] ?? d);
+  return text
+    .replace(/(?<=\d)\.(?=\d)/g, "٫")
+    .replace(/(?<=\d),(?=\d{3})/g, "٬")
+    .replace(/[0-9]/g, (d) => ARABIC_INDIC[Number(d)] ?? d);
 }
 
 /** Normalize any Arabic-Indic / Eastern-Arabic digits typed by the user to Western digits. */

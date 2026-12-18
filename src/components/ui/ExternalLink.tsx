@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import products from "@/data/kit/saudi-products.json";
 
 /** D17: payment-gateway host held back until reviewed. */
-const HELD_BACK = new Set(["moyasar.sahmcapital.com"]);
+export const HELD_BACK = new Set(["moyasar.sahmcapital.com"]);
 const ALLOW = new Set<string>(
   (products.domainAllowlist as string[]).filter((d) => !HELD_BACK.has(d)),
 );

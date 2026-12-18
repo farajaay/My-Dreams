@@ -72,7 +72,7 @@ export function LiquidityTool() {
               {formatDateAr(now.arrives, numerals)}
             </Stat>
             <Stat label="مدة التسوية">
-              {localizeDigits(String(prod.settlementDays), numerals)} يوم عمل · {prod.mechanicsAr}
+              {localizeDigits(String(prod.settlementDays), numerals)} يوم عمل • {prod.mechanicsAr}
             </Stat>
           </div>
           {latest && (
@@ -106,6 +106,7 @@ export function LiquidityTool() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
+        glossary="التسوية"
         title="متى أسحب فلوسي؟"
         term="Settlement Calendar"
         back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}

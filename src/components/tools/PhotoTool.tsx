@@ -116,6 +116,7 @@ export function PhotoTool() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
+        glossary="التعادل"
         title="استثماري في التصوير"
         term="Photography Upgrade ROI"
         back={{ href: "/dreams", label: "أحلامي وقراراتي" }}

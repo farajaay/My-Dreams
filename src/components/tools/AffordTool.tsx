@@ -274,7 +274,7 @@ export function AffordTool() {
                         <Badge tone="attention">
                           يتأخر {monthsAr(d.delayMonths, numerals)}
                           {dream
-                            ? ` · الموعد الجديد ${formatDateAr(addMonthsIso(dream.deadline, d.delayMonths), numerals)}`
+                            ? ` • الموعد الجديد ${formatDateAr(addMonthsIso(dream.deadline, d.delayMonths), numerals)}`
                             : ""}
                         </Badge>
                       )}

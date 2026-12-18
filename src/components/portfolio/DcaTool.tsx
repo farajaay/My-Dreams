@@ -38,7 +38,7 @@ function Sizing({ label, r }: { label: string; r: SizingResult }) {
           <span className="num text-lg font-bold">
             {localizeDigits(r.units.toString(), numerals)}
           </span>{" "}
-          وحدة · الإجمالي <Money value={r.total} size="sm" /> · يتبقى{" "}
+          وحدة • الإجمالي <Money value={r.total} size="sm" /> • يتبقى{" "}
           <Money value={r.leftover} size="sm" />
         </span>
       ) : (
@@ -83,6 +83,7 @@ export function DcaTool() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
+        glossary="الشراء الدوري"
         title="متى وكم أشتري؟"
         term="DCA & Sizing"
         back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}

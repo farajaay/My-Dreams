@@ -174,6 +174,7 @@ export const HUBS: Hub[] = [
     sections: [
       {
         id: "wizard",
+        href: "/learn/wizard",
         title: "أي أداة تناسب حلمي؟",
         term: "Fund Selection Wizard",
         summary: "أربعة أسئلة دافئة ترتّب لكِ فئات الأدوات الموثّقة وتشرح السبب.",
@@ -182,6 +183,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "academy",
+        href: "/learn/academy",
         title: "أكاديمية الاستثمار من الصفر",
         term: "26 Interactive Lessons",
         summary: "٢٦ درساً قصيراً بحاسبة حيّة وأسئلة تحقّق سريعة.",
@@ -190,6 +192,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "guides",
+        href: "/learn/guides",
         title: "دليل البداية العملية",
         term: "Banking, Nafath & CMA",
         summary: "خطوة بخطوة: فتح الحساب، نفاذ بأمان، واختيار منصة مرخّصة.",
@@ -198,6 +201,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "scam",
+        href: "/learn/scam",
         title: "درع الحماية من الاحتيال",
         term: "Scam Shield",
         summary: "قائمة «قبل ما أحوّل أي ريال» وقنوات التحقق والإبلاغ الرسمية.",
@@ -206,6 +210,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "glossary",
+        href: "/learn/glossary",
         title: "قاموسي المالي",
         term: "Glossary",
         summary: "١١٢ مصطلحاً بالعربية والإنجليزية مع بحث فوري ذكي.",
@@ -214,6 +219,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "roadmap",
+        href: "/learn/roadmap",
         title: "رحلتي خلال أول سنة",
         term: "12-Month Roadmap",
         summary: "شهر بشهر، بهدوء ودون أي ضغط للتداول.",

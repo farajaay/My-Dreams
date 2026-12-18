@@ -50,6 +50,7 @@ export function GoldTool() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
+        glossary="المصنعية"
         title="ذهبي ومجوهراتي"
         term="Gold & VAT Calculator"
         back={{ href: "/dreams", label: "أحلامي وقراراتي" }}
@@ -166,7 +167,7 @@ export function GoldTool() {
                 )}
               </p>
               <p className="text-taupe">
-                {p.mechanicsAr} · {p.risksAndFeesAr}
+                {p.mechanicsAr} • {p.risksAndFeesAr}
               </p>
               <ExternalLink href={p.officialUrl}>الصفحة الرسمية</ExternalLink>
             </li>

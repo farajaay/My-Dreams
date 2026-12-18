@@ -90,5 +90,5 @@ test("product registry filters by risk and records link checks", async ({ page }
     .getByRole("button", { name: /^الرابط يعمل — / })
     .first()
     .click();
-  await expect(cards.first().getByText(/الرابط يعمل ·/)).toBeVisible();
+  await expect(cards.first().getByText(/الرابط يعمل •/)).toBeVisible();
 });

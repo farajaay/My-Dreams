@@ -57,12 +57,12 @@ function Card({
         <div>
           <h3 className="text-lg font-bold text-ink">{p.nameAr}</h3>
           <p className="text-sm text-taupe">
-            {p.providerAr} · {p.typeLabelAr}
+            {p.providerAr} • {p.typeLabelAr}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           <Badge tone={p.riskLevel >= 4 ? "risk" : p.riskLevel >= 3 ? "attention" : "calm"}>
-            مخاطرة {localizeDigits(String(p.riskLevel), numerals)} من ٥ · {p.riskLabelAr}
+            مخاطرة {localizeDigits(String(p.riskLevel), numerals)} من ٥ • {p.riskLabelAr}
           </Badge>
           {p.allowsRigidDeadline && <Badge tone="verified">يناسب موعداً ثابتاً</Badge>}
         </div>
@@ -105,14 +105,14 @@ function Card({
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <ExternalLink href={p.officialUrl}>الصفحة الرسمية</ExternalLink>
         <span className="text-xs text-taupe">
-          {p.verificationBadgeAr} · {formatDateAr(p.lastVerifiedAt, numerals)}
+          {p.verificationBadgeAr} • {formatDateAr(p.lastVerifiedAt, numerals)}
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
         <span className="text-sm font-semibold">فحص الرابط:</span>
         {check ? (
           <Badge tone={CHECK_AR[check.result].tone}>
-            {CHECK_AR[check.result].text} · {formatDateAr(check.checkedAt, numerals)}
+            {CHECK_AR[check.result].text} • {formatDateAr(check.checkedAt, numerals)}
           </Badge>
         ) : (
           <span className="text-xs text-taupe">لم تفحصيه بعد</span>

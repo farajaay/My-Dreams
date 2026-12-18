@@ -53,7 +53,7 @@ export function HubOverview({
                   <bdi className="term font-normal">{s.term}</bdi>
                 </h2>
                 <span className="shrink-0 rounded-full bg-calc px-3 py-1 text-xs font-semibold text-taupe">
-                  قيد البناء · المرحلة {formatInteger(s.milestone, numerals)}
+                  قيد البناء • المرحلة {formatInteger(s.milestone, numerals)}
                 </span>
               </div>
               <p className="text-sm text-ink/90">{s.summary}</p>

@@ -224,7 +224,7 @@ export function WalletTool() {
                 <span>
                   <span className="font-semibold">{p.item}</span>{" "}
                   <span className="text-xs text-taupe">
-                    · {p.category} · {formatDateAr(p.date, numerals)}
+                    • {p.category} • {formatDateAr(p.date, numerals)}
                   </span>
                 </span>
                 <span className="flex items-center gap-2">

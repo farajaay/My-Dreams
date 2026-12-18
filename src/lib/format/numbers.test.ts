@@ -27,5 +27,6 @@ describe("Arabic number formatting", () => {
     expect(normalizeDigits("١٢٬٥٠٠٫٧٥")).toBe("12,500.75");
     expect(normalizeDigits("۱۲۳")).toBe("123");
     expect(localizeDigits("2026", "arab")).toBe("٢٠٢٦");
+    expect(localizeDigits("10.25 و 1,500 و 2026-12-18", "arab")).toBe("١٠٫٢٥ و ١٬٥٠٠ و ٢٠٢٦-١٢-١٨");
   });
 });

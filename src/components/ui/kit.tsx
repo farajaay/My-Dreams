@@ -50,11 +50,14 @@ export function PageHeader({
   term,
   intro,
   back,
+  glossary,
 }: {
   title: string;
   term?: string;
   intro?: ReactNode;
   back?: { href: string; label: string };
+  /** Arabic glossary term to explain this page's key idea. */
+  glossary?: string;
 }) {
   return (
     <header className="flex flex-col gap-1">
@@ -71,6 +74,14 @@ export function PageHeader({
         {term && <bdi className="term font-normal">{term}</bdi>}
       </h1>
       {intro && <p className="max-w-3xl text-taupe">{intro}</p>}
+      {glossary && (
+        <Link
+          href={`/learn/glossary?q=${encodeURIComponent(glossary)}`}
+          className="w-fit text-sm font-semibold text-rosewood underline decoration-champagne underline-offset-4"
+        >
+          ما معنى «{glossary}»؟
+        </Link>
+      )}
     </header>
   );
 }

@@ -220,7 +220,7 @@ export function HomeDashboard() {
                   <div>
                     <p className="font-bold text-ink">{d.dream.name}</p>
                     <p className="text-xs text-taupe">
-                      {DREAM_CATEGORY_AR[d.dream.category]} · الموعد:{" "}
+                      {DREAM_CATEGORY_AR[d.dream.category]} • الموعد:{" "}
                       {d.monthsLeft > 0 ? `بعد ${monthsAr(d.monthsLeft, numerals)}` : "حان الموعد"}
                     </p>
                   </div>

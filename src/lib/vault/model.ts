@@ -52,6 +52,8 @@ export interface VaultDoc {
   ledger: { opening: Halalas; events: StoredEvent[] };
   quotes: Record<string, StoredQuote>;
   linkChecks: Record<string, LinkCheck>;
+  /** Completion dates (Riyadh day) for academy lessons and first-year journey months. */
+  learning: { lessons: Record<string, string>; journey: Record<string, string> };
 }
 
 /** Brings any stored document up to the current schema without touching existing data. */
@@ -65,6 +67,7 @@ export function normalizeVault(
     ledger: doc.ledger ?? { opening: 0n as Halalas, events: [] },
     quotes: doc.quotes ?? {},
     linkChecks: doc.linkChecks ?? {},
+    learning: doc.learning ?? { lessons: {}, journey: {} },
   };
 }
 
@@ -101,6 +104,7 @@ export function emptyVault(id: VaultId, now: string): VaultDoc {
     ledger: { opening: 0n as Halalas, events: [] },
     quotes: {},
     linkChecks: {},
+    learning: { lessons: {}, journey: {} },
   };
 }
 
@@ -164,5 +168,6 @@ export function demoVault(now: string): VaultDoc {
       },
     },
     linkChecks: {},
+    learning: { lessons: {}, journey: {} },
   };
 }

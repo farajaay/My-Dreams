@@ -16,7 +16,7 @@ import { ServiceWorkerRegister } from "@/components/shell/ServiceWorkerRegister"
 import { PREPAINT_SCRIPT } from "@/lib/prefs/store";
 
 export const metadata: Metadata = {
-  title: { default: "ثروتي وأحلامي", template: "%s · ثروتي وأحلامي" },
+  title: { default: "ثروتي وأحلامي", template: "%s • ثروتي وأحلامي" },
   description: "مساحتكِ المالية الخاصة: ثروتكِ، أحلامكِ، وتعلّمكِ — محلياً على جهازكِ.",
   applicationName: "ثروتي وأحلامي",
   appleWebApp: { capable: true, title: "ثروتي وأحلامي", statusBarStyle: "black-translucent" },

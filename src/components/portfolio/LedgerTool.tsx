@@ -279,12 +279,12 @@ export function LedgerTool() {
                     <p className="font-semibold">
                       {KIND_AR[e.kind]}
                       {"symbol" in e && (
-                        <span className="font-normal"> · {symbolLabel(e.symbol)}</span>
+                        <span className="font-normal"> • {symbolLabel(e.symbol)}</span>
                       )}
                       {e.kind === "internal_transfer" && (
                         <span className="font-normal">
                           {" "}
-                          · {e.from} ← {e.to}
+                          • {e.from} ← {e.to}
                         </span>
                       )}
                     </p>
@@ -293,7 +293,7 @@ export function LedgerTool() {
                       {(e.kind === "buy" || e.kind === "sell") && (
                         <>
                           {" "}
-                          · {localizeDigits(e.units, numerals)} وحدة ×{" "}
+                          • {localizeDigits(e.units, numerals)} وحدة ×{" "}
                           <Money value={e.unitPrice} size="sm" />
                           {e.fee > 0n && (
                             <>
@@ -304,9 +304,9 @@ export function LedgerTool() {
                         </>
                       )}
                       {e.kind === "reversal" && (
-                        <> · يلغي «{describe(p.events.find((x) => x.id === e.reverses))}»</>
+                        <> • يلغي «{describe(p.events.find((x) => x.id === e.reverses))}»</>
                       )}
-                      {e.note && <> · {e.note}</>}
+                      {e.note && <> • {e.note}</>}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
