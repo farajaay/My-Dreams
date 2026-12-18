@@ -75,7 +75,7 @@ export function GuidesView() {
 
       <Section id="platforms" title="المنصات الاستثمارية المرخّصة">
         <Steps steps={ip.steps} />
-        <div className="relative mt-6 overflow-x-auto">
+        <div className="relative mt-6 overflow-x-auto" tabIndex={0}>
           <table className="w-full min-w-[40rem] text-sm">
             <thead className="text-taupe">
               <tr className="border-b border-hairline">

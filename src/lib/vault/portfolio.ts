@@ -87,12 +87,17 @@ export function manualQuote(
   price: string,
   date: string,
   currency: "SAR" | "USD",
+  now: Date = new Date(),
 ): StoredQuote {
+  // Noon Riyadh on the chosen day, but never later than the moment of entry:
+  // a price typed this morning must not count as a future (stale) quote.
+  const noon = new Date(`${date}T09:00:00.000Z`);
+  const observed = noon.getTime() > now.getTime() ? now : noon;
   return {
     symbol,
     price,
     currency,
-    observedAt: `${date}T09:00:00.000Z`,
+    observedAt: observed.toISOString(),
     source: "إدخال يدوي",
     kind: "manual",
   };

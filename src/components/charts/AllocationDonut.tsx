@@ -21,7 +21,7 @@ export function AllocationDonut({ slices, centerLabel }: { slices: Slice[]; cent
     <div className="flex flex-col items-center gap-5 sm:flex-row-reverse sm:justify-between">
       <div className="relative h-44 w-44 shrink-0" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
+          <PieChart accessibilityLayer={false}>
             <Pie
               data={data}
               dataKey="n"
@@ -32,6 +32,7 @@ export function AllocationDonut({ slices, centerLabel }: { slices: Slice[]; cent
               stroke="#FFFFFF"
               strokeWidth={2}
               isAnimationActive={false}
+              rootTabIndex={-1}
               startAngle={90}
               endAngle={-270}
             >

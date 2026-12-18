@@ -215,7 +215,7 @@ export function HoldingsTool() {
         {held.length === 0 ? (
           <p className="text-taupe">لا حيازات بعد. سجّلي عملية شراء في «سجل عملياتي».</p>
         ) : (
-          <div className="relative overflow-x-auto">
+          <div className="relative overflow-x-auto" tabIndex={0}>
             <table className="w-full min-w-[46rem] text-sm" data-testid="holdings-table">
               <thead className="text-taupe">
                 <tr className="border-b border-hairline">

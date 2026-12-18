@@ -209,10 +209,19 @@ export const btn = {
     "tap inline-flex items-center justify-center gap-2 rounded-full border border-crimson/30 px-4 text-sm font-semibold text-crimson hover:bg-garnet",
 };
 
-export function VaultGate({ children, loading }: { children: ReactNode; loading: boolean }) {
+export function VaultGate({
+  children,
+  loading,
+  reserve = "",
+}: {
+  children: ReactNode;
+  loading: boolean;
+  /** Height to hold while loading, so content below does not jump (CLS). */
+  reserve?: string;
+}) {
   if (loading) {
     return (
-      <p role="status" className="py-10 text-center text-taupe">
+      <p role="status" className={`py-10 text-center text-taupe ${reserve}`}>
         نفتح خزنتكِ على هذا الجهاز…
       </p>
     );

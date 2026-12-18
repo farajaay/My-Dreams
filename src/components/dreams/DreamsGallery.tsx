@@ -22,7 +22,12 @@ export function DreamsGallery() {
   const st = useOverview();
   const { numerals, mode } = usePrefs();
   const [editing, setEditing] = useState<string | "new" | null>(null);
-  if (st.status !== "ready") return <VaultGate loading>{null}</VaultGate>;
+  if (st.status !== "ready")
+    return (
+      <VaultGate loading reserve="min-h-svh">
+        {null}
+      </VaultGate>
+    );
   const { doc, overview: o, id } = st;
   const active = [...doc.dreams]
     .filter((d) => !d.achievedAt)
