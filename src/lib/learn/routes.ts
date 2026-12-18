@@ -15,11 +15,11 @@ const MAP: Record<string, string> = {
   "/portfolio/buy-planner": "/portfolio/dca",
   "/portfolio/performance": "/portfolio/holdings",
   "/portfolio/withdraw-planner": "/portfolio/liquidity",
-  "/settings/profile": "/start",
-  "/lab/allocation": "/lab#allocation",
-  "/lab/income-fi": "/lab#income",
-  "/lab/stress-test": "/lab#stress",
-  "/lab/personality": "/lab#profile",
+  "/settings/profile": "/lab/profile",
+  "/lab/allocation": "/lab/allocation",
+  "/lab/income-fi": "/lab/income",
+  "/lab/stress-test": "/lab/stress",
+  "/lab/personality": "/lab/profile",
   "/lab/engine": "/lab",
 };
 

@@ -238,6 +238,7 @@ export const HUBS: Hub[] = [
     sections: [
       {
         id: "profile",
+        href: "/lab/profile",
         title: "شخصيتي المالية",
         term: "Risk & Capacity Profile",
         summary: "سبعة أبعاد؛ والأهداف القريبة والسيولة تتقدّم على الرغبة في المخاطرة.",
@@ -246,6 +247,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "allocation",
+        href: "/lab/allocation",
         title: "كيف أوزع فلوسي؟",
         term: "Allocation Engine",
         summary: "تسع سلال مستقلة وأربع استراتيجيات للمقارنة.",
@@ -254,6 +256,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "income",
+        href: "/lab/income",
         title: "راتبي من استثماراتي",
         term: "Income & FI Lab",
         summary: "دخل شهري مستهدف واستدامته على ٣٠ سنة.",
@@ -263,6 +266,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "accelerator",
+        href: "/lab/accelerator",
         title: "كيف أنمّي فلوسي؟",
         term: "Wealth Accelerator",
         summary: "الروافع التي بيدكِ، وحاسبة عكسية بحدود واقعية.",
@@ -272,6 +276,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "stress",
+        href: "/lab/stress",
         title: "مختبر «ماذا لو؟»",
         term: "15-Shock Stress Lab",
         summary: "خمس عشرة صدمة وأثرها الدقيق على السيولة والأحلام.",
@@ -281,6 +286,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "bridge",
+        href: "/lab/bridge",
         title: "استيراد وتصدير إكسل والنسخ الاحتياطي",
         term: "Excel 2.0 Bridge & Backup",
         summary: "معاينة قبل الاستيراد، ونسخة احتياطية مشفّرة.",

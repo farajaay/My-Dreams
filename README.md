@@ -11,11 +11,11 @@ An Arabic-first, right-to-left, **local-first** Progressive Web App that turns t
 | Milestone | Scope                                                                                                  | State   |
 | --------- | ------------------------------------------------------------------------------------------------------ | ------- |
 | 1         | Foundation, design system, PWA shell, 5 hubs, privacy blur, starter/deep modes, demo vs personal vault | ✅ done |
-| 2         | Pure finance engine (`src/lib/finance-engine`) + audit fixtures A–P                                    | next    |
+| 2         | Pure finance engine (`src/lib/finance-engine`) + audit fixtures A–P                                    | ✅ done |
 | 3         | Dashboard charts, onboarding, dreams, enjoyment wallet, purchase & decision labs                       | ✅ done |
 | 4         | Market quotes API, product registry, ledger, XIRR, DCA, settlement calendar                            | ✅ done |
 | 5         | Fund-selection wizard, 26 lessons, guides, scam shield, glossary, roadmap                              | ✅ done |
-| 6         | Profile, allocation, FI lab, stress lab, Excel bridge, encrypted backup, polish                        | next    |
+| 6         | Profile, allocation, FI lab, stress lab, Excel bridge, encrypted backup, polish                        | ✅ done |
 
 ## Stack
 

@@ -79,7 +79,20 @@ function Wizard({ doc, numerals }: { doc: VaultDoc; numerals: "arab" | "latn" })
             aria-current={step === i + 1 ? "step" : undefined}
             className={`rounded-xl border px-2 py-2 text-center text-xs font-semibold ${step === i + 1 ? "border-champagne bg-petal text-plum" : step > i + 1 ? "border-emerald/20 bg-sage text-emerald" : "border-hairline bg-silk text-taupe"}`}
           >
-            <span className="num">{localizeDigits(String(i + 1), numerals)}</span> • {s}
+            {i + 1 !== step &&
+            (doc.onboarding.completedAt !== null || i + 1 <= doc.onboarding.step) ? (
+              <button
+                type="button"
+                onClick={() => setStep(i + 1)}
+                className="w-full underline-offset-4 hover:underline"
+              >
+                <span className="num">{localizeDigits(String(i + 1), numerals)}</span> • {s}
+              </button>
+            ) : (
+              <>
+                <span className="num">{localizeDigits(String(i + 1), numerals)}</span> • {s}
+              </>
+            )}
           </li>
         ))}
       </ol>

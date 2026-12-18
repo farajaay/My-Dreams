@@ -18,3 +18,5 @@ export * from "./gold";
 export * from "./photography";
 export * from "./overview";
 export * from "./portfolio";
+export * from "./lab";
+export * from "./simulation";

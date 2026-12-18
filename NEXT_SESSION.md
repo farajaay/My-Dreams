@@ -1,16 +1,11 @@
-# Next session — Milestone 6: lab, backup, Excel bridge, polish
+# Next session — after Milestone 6
 
-M1–M5 done (README status). Lab hub sections (`src/lib/navigation/hubs.ts`, hub `lab`): profile, allocation,
-income, accelerator, stress, bridge — each currently a «قيد البناء» card with an anchor (kit routes point there, D36).
+M1–M6 are done (see README status). The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}`.
 
-1. Profile (`/lab/profile`): edit every onboarding field after activation; personality answers; reset vault (confirm).
-2. Allocation (`/lab/allocation`): target mix by horizon from `reservations.growthAllocation`; drift vs holdings; no trades.
-3. Income & FI (`/lab/income`): passive-income coverage and years-to-independence (`project`, real return), 12% guardrail.
-4. Accelerator (`/lab/accelerator`): extra monthly saving → months saved per dream (`planGoal`).
-5. Stress lab (`/lab/stress`): kit `stressShocks` on the overview (cash/emergency first); Monte Carlo in a Web Worker (D22),
-   float64 allowed only there; seeded RNG for reproducible tests.
-6. Excel bridge (`/lab/bridge`): export the vault to .xlsx (sheet names matching the workbook) and import with a preview
-   diff; never import into demo.
-7. Encrypted backup: export/import a file encrypted with a passphrase (WebCrypto AES-GCM + PBKDF2); wrong passphrase →
-   clear error; nothing leaves the device.
-8. Polish: a11y pass (design:accessibility-review), Lighthouse PWA/perf, empty/error states, CI green.
+Open items, by priority:
+
+1. Polish: a full accessibility audit (design:accessibility-review) and a Lighthouse PWA/performance pass; fix the findings.
+2. Excel import beyond the profile sheet (dreams, wallet) with id matching and a preview (D47).
+3. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
+4. Optional: let her save her Lab assumptions per vault (they reset on reload today).
+5. Repository hygiene: keep the GitHub repository private; never commit real data.

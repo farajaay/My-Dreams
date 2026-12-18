@@ -86,7 +86,10 @@ test("no horizontal overflow at 360px", async ({ page }) => {
   ].map((t) => ({
     path: `/learn/${t}`,
   }));
-  for (const hub of [...HUBS, { path: "/start" }, ...tools, ...portfolio, ...learn]) {
+  const lab = ["profile", "allocation", "income", "accelerator", "stress", "bridge"].map((t) => ({
+    path: `/lab/${t}`,
+  }));
+  for (const hub of [...HUBS, { path: "/start" }, ...tools, ...portfolio, ...learn, ...lab]) {
     await page.goto(hub.path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
