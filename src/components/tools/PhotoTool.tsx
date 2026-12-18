@@ -184,7 +184,12 @@ export function PhotoTool() {
             )}
           </div>
           <Section title="السيناريوهات">
-            <div className="relative overflow-x-auto">
+            <div
+              className="relative overflow-x-auto rounded-lg"
+              role="region"
+              tabIndex={0}
+              aria-label="جدول السيناريوهات"
+            >
               <table className="w-full min-w-[34rem] text-sm" data-testid="photo-scenarios">
                 <thead className="text-taupe">
                   <tr className="border-b border-hairline text-start">

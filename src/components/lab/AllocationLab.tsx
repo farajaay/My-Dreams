@@ -138,7 +138,12 @@ export function AllocationLab() {
         ) : (
           <p className="text-taupe">لا توجد مبالغ مؤكدة بعد — أكملي «خطوات البداية».</p>
         )}
-        <div className="relative mt-5 overflow-x-auto">
+        <div
+          className="relative mt-5 overflow-x-auto rounded-lg"
+          role="region"
+          tabIndex={0}
+          aria-label="السلال التسع"
+        >
           <table className="w-full min-w-[22rem] text-sm">
             <caption className="sr-only">السلال التسع</caption>
             <thead>
@@ -236,7 +241,12 @@ export function AllocationLab() {
               : "الإضافة الشهرية غير صالحة."}
           </Notice>
         ) : (
-          <div className="relative overflow-x-auto">
+          <div
+            className="relative overflow-x-auto rounded-lg"
+            role="region"
+            tabIndex={0}
+            aria-label="مقارنة الاستراتيجيات الأربع"
+          >
             <table className="w-full min-w-[40rem] text-sm">
               <caption className="sr-only">مقارنة الاستراتيجيات الأربع</caption>
               <thead>

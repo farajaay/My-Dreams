@@ -127,7 +127,12 @@ export function StressLab() {
         <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-taupe">
           <AssumptionTag /> سيناريوهات تعليمية من نظامكِ، وليست توقعات.
         </p>
-        <div className="relative overflow-x-auto">
+        <div
+          className="relative overflow-x-auto rounded-lg"
+          role="region"
+          tabIndex={0}
+          aria-label="أثر كل صدمة"
+        >
           <table className="w-full min-w-[40rem] text-sm">
             <caption className="sr-only">أثر كل صدمة</caption>
             <thead>
@@ -314,6 +319,7 @@ export function StressLab() {
                 <div className="money h-56 w-full sm:h-64" dir="ltr" aria-hidden>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart
+                      accessibilityLayer={false}
                       data={sim.r.years.map((y, i) => ({
                         y: localizeDigits(String(y), numerals),
                         p10: sim.r.p10[i],

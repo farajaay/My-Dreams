@@ -253,7 +253,12 @@ export function WalletTool() {
       </Section>
 
       <Section title="الترحيل الشهري التلقائي">
-        <div className="relative overflow-x-auto">
+        <div
+          className="relative overflow-x-auto rounded-lg"
+          role="region"
+          tabIndex={0}
+          aria-label="الترحيل الشهري التلقائي"
+        >
           <table className="num w-full min-w-[32rem] text-sm">
             <thead className="text-taupe">
               <tr>

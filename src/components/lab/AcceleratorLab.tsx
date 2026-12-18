@@ -63,7 +63,12 @@ export function AcceleratorLab() {
         {v.overview.dreams.length === 0 ? (
           <p className="text-taupe">لا توجد أحلام بعد — أضيفي حلماً من «معرض أحلامي».</p>
         ) : (
-          <div className="relative overflow-x-auto">
+          <div
+            className="relative overflow-x-auto rounded-lg"
+            role="region"
+            tabIndex={0}
+            aria-label="أثر الإضافة الشهرية على كل حلم"
+          >
             <table className="w-full min-w-[34rem] text-sm">
               <caption className="sr-only">أثر الإضافة الشهرية على كل حلم</caption>
               <thead>

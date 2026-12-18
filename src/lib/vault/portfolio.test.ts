@@ -103,3 +103,15 @@ describe("vault ledger actions", () => {
     expect(older["9403.SR"]!.price).toBe("54");
   });
 });
+
+describe("manualQuote", () => {
+  it("stamps a past day at noon Riyadh", () => {
+    const q = manualQuote("X", "1", "2026-12-17", "SAR", new Date("2026-12-18T05:00:00.000Z"));
+    expect(q.observedAt).toBe("2026-12-17T09:00:00.000Z");
+  });
+  it("never stamps today's price in the future (morning in Riyadh)", () => {
+    const morning = new Date("2026-12-18T22:30:00.000Z"); // 01:30 on 19 Dec in Riyadh
+    const q = manualQuote("X", "1", "2026-12-19", "SAR", morning);
+    expect(q.observedAt).toBe(morning.toISOString());
+  });
+});
