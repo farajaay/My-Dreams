@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ErrorSummary, Field, SelectField, parseAll } from "@/components/ui/form";
-import { Notice, PageHeader, Section, Stat } from "@/components/ui/kit";
+import { Notice, PageHeader, Section, Stat, ScrollTable } from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { ZERO } from "@/lib/finance-engine/money";
 import {
@@ -184,7 +184,7 @@ export function PhotoTool() {
             )}
           </div>
           <Section title="السيناريوهات">
-            <div className="relative overflow-x-auto">
+            <ScrollTable label="السيناريوهات">
               <table className="w-full min-w-[34rem] text-sm" data-testid="photo-scenarios">
                 <thead className="text-taupe">
                   <tr className="border-b border-hairline text-start">
@@ -231,7 +231,7 @@ export function PhotoTool() {
                     ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollTable>
           </Section>
           {pnl && (
             <Section title="أرباح وخسائر شهرية (متحفظ)">

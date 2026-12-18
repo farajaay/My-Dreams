@@ -1,7 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Badge, btn, Notice, PageHeader, Section, VaultGate } from "@/components/ui/kit";
+import {
+  Badge,
+  btn,
+  Notice,
+  PageHeader,
+  Section,
+  VaultGate,
+  ScrollTable,
+} from "@/components/ui/kit";
 import { BackupError, decryptBackup, encryptBackup, MIN_PASSPHRASE } from "@/lib/backup/crypto";
 import { exportSheets, previewProfileImport, type ImportPreview } from "@/lib/bridge/excel";
 import { todayRiyadh } from "@/lib/format/date";
@@ -192,7 +200,7 @@ export function BridgeLab() {
               <p className="text-sm text-taupe">لا فروق عن بياناتكِ الحالية.</p>
             ) : (
               <>
-                <div className="relative overflow-x-auto">
+                <ScrollTable label="معاينة التغييرات">
                   <table className="w-full min-w-[24rem] text-sm">
                     <caption className="text-start text-sm font-bold">
                       معاينة: {n(preview.changes.length)} تغيير
@@ -220,7 +228,7 @@ export function BridgeLab() {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </ScrollTable>
                 <div className="flex flex-wrap gap-3">
                   <button
                     type="button"

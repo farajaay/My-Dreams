@@ -219,3 +219,28 @@ export function VaultGate({ children, loading }: { children: ReactNode; loading:
   }
   return <>{children}</>;
 }
+
+/**
+ * Horizontally scrollable wrapper for wide tables. It is a labelled, focusable region so
+ * keyboard users can scroll it with the arrow keys (WCAG 2.1.1, axe scrollable-region-focusable).
+ */
+export function ScrollTable({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+      className={`relative overflow-x-auto ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}

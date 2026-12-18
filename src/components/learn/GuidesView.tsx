@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { Notice, PageHeader, Section } from "@/components/ui/kit";
+import { Notice, PageHeader, Section, ScrollTable } from "@/components/ui/kit";
 import { localizeDigits } from "@/lib/format/numbers";
 import { GUIDES } from "@/lib/learn/content";
 import { usePrefs } from "@/lib/prefs/store";
@@ -75,7 +75,7 @@ export function GuidesView() {
 
       <Section id="platforms" title="المنصات الاستثمارية المرخّصة">
         <Steps steps={ip.steps} />
-        <div className="relative mt-6 overflow-x-auto">
+        <ScrollTable label="المنصات الاستثمارية المرخّصة" className="mt-6">
           <table className="w-full min-w-[40rem] text-sm">
             <thead className="text-taupe">
               <tr className="border-b border-hairline">
@@ -107,7 +107,7 @@ export function GuidesView() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <p className="mt-2 text-xs text-taupe">
           رقم الترخيص كما نشرته الجهة — طابقيه بنفسكِ في سجل هيئة السوق المالية قبل فتح الحساب.
         </p>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
 import { Field } from "@/components/ui/form";
-import { Badge, Notice, PageHeader, Section, VaultGate } from "@/components/ui/kit";
+import { Badge, Notice, PageHeader, Section, VaultGate, ScrollTable } from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { D, type DecInput } from "@/lib/finance-engine/decimal";
 import { KIT } from "@/lib/finance-engine/fixtures";
@@ -138,7 +138,7 @@ export function AllocationLab() {
         ) : (
           <p className="text-taupe">لا توجد مبالغ مؤكدة بعد — أكملي «خطوات البداية».</p>
         )}
-        <div className="relative mt-5 overflow-x-auto">
+        <ScrollTable label="السلال التسع" className="mt-5">
           <table className="w-full min-w-[22rem] text-sm">
             <caption className="sr-only">السلال التسع</caption>
             <thead>
@@ -168,7 +168,7 @@ export function AllocationLab() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </Section>
 
       <Section title="افتراضاتي لكل فئة">
@@ -236,7 +236,7 @@ export function AllocationLab() {
               : "الإضافة الشهرية غير صالحة."}
           </Notice>
         ) : (
-          <div className="relative overflow-x-auto">
+          <ScrollTable label="مقارنة الاستراتيجيات الأربع">
             <table className="w-full min-w-[40rem] text-sm">
               <caption className="sr-only">مقارنة الاستراتيجيات الأربع</caption>
               <thead>
@@ -305,7 +305,7 @@ export function AllocationLab() {
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         )}
         <p className="mt-3 text-xs text-taupe">
           التقلب التقريبي يفترض عدم الارتباط بين الفئات (تبسيط معلن). لا ننفّذ أي صفقة ولا نربط أي

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LedgerError } from "@/lib/finance-engine/ledger";
 import { sar } from "@/lib/finance-engine/money";
+import { isQuoteStale } from "@/lib/finance-engine/quotes";
 import { demoVault, emptyVault, type StoredEvent } from "./model";
 import { manualQuote, mergeQuotes, replay, reversalOf, withEvent } from "./portfolio";
 
@@ -101,5 +102,19 @@ describe("vault ledger actions", () => {
       },
     ]);
     expect(older["9403.SR"]!.price).toBe("54");
+  });
+});
+
+describe("manualQuote", () => {
+  it("stamps a past day at noon Riyadh", () => {
+    const q = manualQuote("9403.SR", "54", "2026-12-17", "SAR", new Date(now));
+    expect(q.observedAt).toBe("2026-12-17T09:00:00.000Z");
+  });
+
+  it("never stamps today's price in the future (00:30 Riyadh)", () => {
+    const at = new Date("2026-12-18T21:30:00.000Z"); // 2026-12-19 00:30 in Riyadh
+    const q = manualQuote("9403.SR", "55", "2026-12-19", "SAR", at);
+    expect(q.observedAt).toBe(at.toISOString());
+    expect(isQuoteStale(q, at)).toBe(false);
   });
 });

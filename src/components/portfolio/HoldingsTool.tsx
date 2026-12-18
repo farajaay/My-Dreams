@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import { Field, parseAll } from "@/components/ui/form";
-import { Badge, btn, Notice, PageHeader, Section, Stat, VaultGate } from "@/components/ui/kit";
+import {
+  Badge,
+  btn,
+  Notice,
+  PageHeader,
+  Section,
+  Stat,
+  VaultGate,
+  ScrollTable,
+} from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { D } from "@/lib/finance-engine/decimal";
 import { add, sub, sum } from "@/lib/finance-engine/money";
@@ -215,7 +224,7 @@ export function HoldingsTool() {
         {held.length === 0 ? (
           <p className="text-taupe">لا حيازات بعد. سجّلي عملية شراء في «سجل عملياتي».</p>
         ) : (
-          <div className="relative overflow-x-auto">
+          <ScrollTable label="الحيازات">
             <table className="w-full min-w-[46rem] text-sm" data-testid="holdings-table">
               <thead className="text-taupe">
                 <tr className="border-b border-hairline">
@@ -270,7 +279,7 @@ export function HoldingsTool() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         )}
       </Section>
 

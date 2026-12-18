@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { ErrorSummary, Field, parseAll, SelectField } from "@/components/ui/form";
-import { btn, Notice, PageHeader, Section, Stat, VaultGate } from "@/components/ui/kit";
+import {
+  btn,
+  Notice,
+  PageHeader,
+  Section,
+  Stat,
+  VaultGate,
+  ScrollTable,
+} from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { KIT } from "@/lib/finance-engine/fixtures";
 import { ZERO } from "@/lib/finance-engine/money";
@@ -253,7 +261,7 @@ export function WalletTool() {
       </Section>
 
       <Section title="الترحيل الشهري التلقائي">
-        <div className="relative overflow-x-auto">
+        <ScrollTable label="الترحيل الشهري التلقائي">
           <table className="num w-full min-w-[32rem] text-sm">
             <thead className="text-taupe">
               <tr>
@@ -287,7 +295,7 @@ export function WalletTool() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </Section>
     </div>
   );

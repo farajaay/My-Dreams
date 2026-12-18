@@ -1,18 +1,12 @@
 "use client";
 
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import dynamic from "next/dynamic";
 import { halalas, type Halalas } from "@/lib/finance-engine/money";
 import { addMonthsIso, monthLabelAr } from "@/lib/format/date";
 import { formatMoney, localizeDigits } from "@/lib/format/numbers";
 import { usePrefs } from "@/lib/prefs/store";
+
+const WealthPlot = dynamic(() => import("./plots/WealthPlot"), { ssr: false });
 
 interface Props {
   points: { month: number; value: Halalas }[];
@@ -35,52 +29,7 @@ export function WealthChart({ points, asOf, caption }: Props) {
   return (
     <figure className="flex flex-col gap-2">
       <div className="money h-56 w-full sm:h-64" dir="ltr" aria-hidden>
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
-            <defs>
-              <linearGradient id="wealthFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4A2036" stopOpacity={0.85} />
-                <stop offset="100%" stopColor="#C9A66B" stopOpacity={0.25} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid vertical={false} stroke="#E6DAC8" strokeDasharray="0" />
-            <XAxis
-              dataKey="label"
-              reversed
-              interval={5}
-              tick={{ fill: "#6E6367", fontSize: 12 }}
-              tickLine={false}
-              axisLine={false}
-            />
-            <YAxis
-              orientation="right"
-              tickFormatter={compact}
-              width={58}
-              tick={{ fill: "#6E6367", fontSize: 12 }}
-              tickLine={false}
-              axisLine={false}
-              domain={["auto", "auto"]}
-            />
-            <Tooltip
-              formatter={(_v, _n, item) => [
-                formatMoney(halalas(BigInt((item.payload as { h: string }).h)), numerals).text,
-                "متوقّع",
-              ]}
-              labelStyle={{ fontFamily: "var(--font-display)", color: "#2B2326" }}
-              contentStyle={{ direction: "rtl", borderRadius: 12, border: "1px solid #E6DAC8" }}
-            />
-            <Area
-              type="monotone"
-              dataKey="sar"
-              stroke="#C9A66B"
-              strokeWidth={2.5}
-              fill="url(#wealthFill)"
-              dot={false}
-              activeDot={{ r: 5, fill: "#C9A66B" }}
-              isAnimationActive={false}
-            />
-          </AreaChart>
-        </ResponsiveContainer>
+        <WealthPlot data={data} compact={compact} numerals={numerals} />
       </div>
       <figcaption className="text-xs text-taupe">{caption}</figcaption>
       <details className="text-sm">

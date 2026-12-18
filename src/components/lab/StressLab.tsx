@@ -1,17 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import { ErrorSummary, Field, parseAll, SelectField } from "@/components/ui/form";
-import { Badge, btn, Notice, PageHeader, Section, Stat, VaultGate } from "@/components/ui/kit";
+import {
+  Badge,
+  btn,
+  Notice,
+  PageHeader,
+  Section,
+  Stat,
+  VaultGate,
+  ScrollTable,
+} from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { D } from "@/lib/finance-engine/decimal";
 import { applyShock, type SourceKey } from "@/lib/finance-engine/lab";
@@ -25,6 +26,8 @@ import { runSimulation } from "@/lib/lab/runSimulation";
 import { usePrefs } from "@/lib/prefs/store";
 import { useOverview } from "@/lib/vault/useOverview";
 import { AssumptionTag, LAB_BACK, MaybeMoney, Pct } from "./shared";
+
+const StressPlot = dynamic(() => import("@/components/charts/plots/StressPlot"), { ssr: false });
 
 const SOURCE_AR: Record<SourceKey, string> = {
   free: "النقد الحر",
@@ -127,7 +130,7 @@ export function StressLab() {
         <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-taupe">
           <AssumptionTag /> سيناريوهات تعليمية من نظامكِ، وليست توقعات.
         </p>
-        <div className="relative overflow-x-auto">
+        <ScrollTable label="أثر كل صدمة">
           <table className="w-full min-w-[40rem] text-sm">
             <caption className="sr-only">أثر كل صدمة</caption>
             <thead>
@@ -179,7 +182,7 @@ export function StressLab() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </Section>
 
       <Section title={`تفاصيل: ${cur.shock.nameAr}`}>
@@ -312,60 +315,15 @@ export function StressLab() {
               </div>
               <figure className="flex flex-col gap-2">
                 <div className="money h-56 w-full sm:h-64" dir="ltr" aria-hidden>
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                      data={sim.r.years.map((y, i) => ({
-                        y: localizeDigits(String(y), numerals),
-                        p10: sim.r.p10[i],
-                        p50: sim.r.p50[i],
-                        p90: sim.r.p90[i],
-                      }))}
-                      margin={{ top: 10, right: 8, bottom: 0, left: 8 }}
-                    >
-                      <CartesianGrid vertical={false} stroke="#E6DAC8" />
-                      <XAxis
-                        dataKey="y"
-                        reversed
-                        tick={{ fill: "#6E6367", fontSize: 12 }}
-                        tickLine={false}
-                        axisLine={false}
-                      />
-                      <YAxis
-                        orientation="right"
-                        tickFormatter={compact}
-                        width={58}
-                        tick={{ fill: "#6E6367", fontSize: 12 }}
-                        tickLine={false}
-                        axisLine={false}
-                      />
-                      <Tooltip formatter={(x) => compact(Number(x))} />
-                      <Line
-                        type="monotone"
-                        dataKey="p90"
-                        name="جيدة"
-                        stroke="#C9A66B"
-                        strokeWidth={2}
-                        dot={false}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="p50"
-                        name="الوسيط"
-                        stroke="#4A2036"
-                        strokeWidth={3}
-                        dot={false}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="p10"
-                        name="سيئة"
-                        stroke="#8C4A5E"
-                        strokeWidth={2}
-                        strokeDasharray="5 4"
-                        dot={false}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  <StressPlot
+                    data={sim.r.years.map((y, i) => ({
+                      y: localizeDigits(String(y), numerals),
+                      p10: sim.r.p10[i],
+                      p50: sim.r.p50[i],
+                      p90: sim.r.p90[i],
+                    }))}
+                    compact={compact}
+                  />
                 </div>
                 <figcaption className="text-xs text-taupe">
                   الخط الداكن: الوسيط • الذهبي: حالة جيدة (٩٠٪) • المتقطع: حالة سيئة (١٠٪). القيم

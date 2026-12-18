@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ErrorSummary, Field, parseAll } from "@/components/ui/form";
-import { Notice, PageHeader, Section, Stat, VaultGate } from "@/components/ui/kit";
+import { Notice, PageHeader, Section, Stat, VaultGate, ScrollTable } from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { planGoal } from "@/lib/finance-engine/goals";
 import { accelerate } from "@/lib/finance-engine/lab";
@@ -63,7 +63,7 @@ export function AcceleratorLab() {
         {v.overview.dreams.length === 0 ? (
           <p className="text-taupe">لا توجد أحلام بعد — أضيفي حلماً من «معرض أحلامي».</p>
         ) : (
-          <div className="relative overflow-x-auto">
+          <ScrollTable label="أثر الإضافة الشهرية على كل حلم">
             <table className="w-full min-w-[34rem] text-sm">
               <caption className="sr-only">أثر الإضافة الشهرية على كل حلم</caption>
               <thead>
@@ -101,7 +101,7 @@ export function AcceleratorLab() {
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         )}
       </Section>
       <Section title="الحاسبة العكسية">

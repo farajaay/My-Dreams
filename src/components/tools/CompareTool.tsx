@@ -1,26 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import { ErrorSummary, Field, parseAll } from "@/components/ui/form";
-import { Badge, Notice, PageHeader, Section } from "@/components/ui/kit";
+import { Badge, Notice, PageHeader, Section, ScrollTable } from "@/components/ui/kit";
 import { Money } from "@/components/ui/Money";
 import { compareDecisions, HORIZONS, type DecisionScenario } from "@/lib/finance-engine/decisions";
 import { KIT } from "@/lib/finance-engine/fixtures";
 import { fromJsonHalalas, sar, ZERO, type Halalas } from "@/lib/finance-engine/money";
-import { formatMoney, localizeDigits } from "@/lib/format/numbers";
+import { localizeDigits } from "@/lib/format/numbers";
 import { moneyToInput } from "@/lib/format/parse";
 import { usePrefs } from "@/lib/prefs/store";
 import { useOverview } from "@/lib/vault/useOverview";
+
+const ComparePlot = dynamic(() => import("@/components/charts/plots/ComparePlot"), { ssr: false });
 
 const preset = KIT.demoVault.decisionMatrixPreset;
 const COLORS = ["#4A2036", "#8C4A64", "#C9A66B", "#1E5C47"];
@@ -170,7 +163,7 @@ export function CompareTool() {
       </Section>
 
       <Section title="السيناريوهات الأربعة">
-        <div className="relative overflow-x-auto">
+        <ScrollTable label="السيناريوهات الأربعة">
           <table className="w-full min-w-[40rem] text-sm">
             <thead>
               <tr>
@@ -215,7 +208,7 @@ export function CompareTool() {
                 )}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </Section>
 
       {!valid && (
@@ -241,57 +234,9 @@ export function CompareTool() {
           )}
           <Section title="الثروة المالية عبر الزمن">
             <div className="money h-72 w-full" dir="ltr" aria-hidden>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chart} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke="#E6DAC8" />
-                  <XAxis
-                    dataKey="label"
-                    reversed
-                    tick={{ fill: "#6E6367", fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    orientation="right"
-                    width={64}
-                    tickFormatter={(n: number) =>
-                      localizeDigits(`${Math.round(n / 1000)}`, numerals) + " ألف"
-                    }
-                    tick={{ fill: "#6E6367", fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    formatter={(_v, id, item) =>
-                      formatMoney(
-                        BigInt(
-                          (item.payload as Record<string, string>)[`${String(id)}_h`] ?? "0",
-                        ) as Halalas,
-                        numerals,
-                      ).text
-                    }
-                    contentStyle={{
-                      direction: "rtl",
-                      borderRadius: 12,
-                      border: "1px solid #E6DAC8",
-                    }}
-                  />
-                  <Legend
-                    formatter={(id: string) => results.find((r) => r.id === id)?.name ?? id}
-                  />
-                  {results.map((r, i) => (
-                    <Bar
-                      key={r.id}
-                      dataKey={r.id}
-                      fill={COLORS[i]}
-                      radius={[4, 4, 0, 0]}
-                      isAnimationActive={false}
-                    />
-                  ))}
-                </BarChart>
-              </ResponsiveContainer>
+              <ComparePlot chart={chart} results={results} numerals={numerals} />
             </div>
-            <div className="relative overflow-x-auto">
+            <ScrollTable label="الثروة المالية عبر الزمن — جدول">
               <table
                 className="num mt-4 w-full min-w-[40rem] text-sm"
                 data-testid="compare-results"
@@ -333,7 +278,7 @@ export function CompareTool() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollTable>
           </Section>
         </>
       )}
