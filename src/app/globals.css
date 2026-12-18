@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   ATELIER VELVET & CHAMPAGNE — design tokens
+   Self-hosted fonts (woff2 + woff) so the UI renders identically
+   on iOS, Android, Windows and macOS, online or offline.
+   ─────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Canvas & surfaces */
+  --color-canvas: #faf7f2;
+  --color-silk: #ffffff;
+  --color-hairline: #e6dac8;
+
+  /* Brand */
+  --color-plum: #4a2036;
+  --color-plum-deep: #3a1829;
+  --color-rosewood: #8c4a64;
+  --color-champagne: #c9a66b;
+  --color-champagne-soft: #efe3cc;
+
+  /* Ink */
+  --color-ink: #2b2326;
+  --color-taupe: #6e6367; /* darkened from #7A6F73 for ≥4.5:1 on #FAF7F2 */
+
+  /* Semantic surfaces */
+  --color-input: #fdf4ed;
+  --color-calc: #f3efea;
+  --color-sage: #eaf3ee;
+  --color-emerald: #1e5c47;
+  --color-petal: #f8eef2;
+  --color-apricot: #fdf2e4;
+  --color-terracotta: #a5541f; /* darkened from #B8612A for AA text contrast */
+  --color-garnet: #f9e6e8;
+  --color-crimson: #9e2a3b;
+
+  /* Typography */
+  --font-display: "Cairo", "Geeza Pro", "Segoe UI", "Noto Kufi Arabic", Tahoma, sans-serif;
+  --font-body: "Tajawal", "Geeza Pro", "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif;
+  --font-editorial: "Amiri", "Times New Roman", "Noto Naskh Arabic", serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(74 32 54 / 0.04), 0 8px 24px -12px rgb(74 32 54 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(74 32 54 / 0.06), 0 16px 40px -16px rgb(74 32 54 / 0.28);
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.35;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-champagne);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  bdi.term {
+    display: block;
+    font-size: 0.8em;
+    color: var(--color-taupe);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--color-silk);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings:
+      "tnum" 1,
+      "lnum" 1;
+  }
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Privacy shield — blurs every amount, keeps layout stable */
+.money {
+  transition: filter 220ms ease;
+}
+html[data-privacy="on"] .money {
+  filter: blur(9px);
+  user-select: none;
+}
+
+/* Safe-area padding for installed iOS PWA */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

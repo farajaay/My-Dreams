@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.DS_Store
+# Private reference material (workbooks / PDFs) must never be committed to this public repo
+docs/reference/*.xlsx
+docs/reference/*.pdf
+docs/reference/private/
