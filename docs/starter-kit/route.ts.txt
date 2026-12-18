@@ -1,0 +1,74 @@
+// Next.js App Router Reference Blueprint: src/app/api/market/quotes/route.ts
+// Safe, resilient live market data route with allowlisted symbols, caching, and stale guards.
+
+import { NextResponse } from 'next/server';
+import type { LiveQuotePayload } from '@/types/types';
+
+export const revalidate = 900; // Cache server-side for 15 minutes
+
+const ALLOWED_SYMBOLS = new Set([
+  '9403.SR', // Albilad Sovereign Sukuk ETF
+  '9405.SR', // Albilad Gold ETF
+  '9406.SR', // Albilad MSCI US Equity ETF
+  '9412.SR', // Albilad MSCI Saudi Equity ETF
+  '4340.SR', // Al Rajhi REIT
+  'SPUS',    // SP Funds S&P 500 Sharia ETF
+  'ISWD.L',  // iShares MSCI World Islamic UCITS
+  'GC=F',    // Gold Futures (for SAR/gram conversion)
+  'SAR=X',   // USD/SAR FX reference
+]);
+
+const TROY_OUNCE_GRAMS = 31.1034768;
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const raw = (searchParams.get('symbols') || '9403.SR,9405.SR,9406.SR,9412.SR,4340.SR,SPUS,ISWD.L').split(',');
+  const symbols = raw.map((s) => s.trim()).filter((s) => ALLOWED_SYMBOLS.has(s));
+
+  const quotes: LiveQuotePayload[] = [];
+  const observedAt = new Date().toISOString();
+
+  // Pluggable provider adapter (Twelve Data if TWELVEDATA_API_KEY exists, else Yahoo Finance v8 public chart API)
+  const results = await Promise.allSettled(
+    symbols.map(async (symbol) => {
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`;
+      const res = await fetch(url, { next: { revalidate: 900 }, headers: { 'User-Agent': 'TharwatiApp/2.0' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const meta = data?.chart?.result?.[0]?.meta;
+      const price = Number(meta?.regularMarketPrice);
+      if (!Number.isFinite(price) || price <= 0) throw new Error('Invalid price');
+      return {
+        symbol,
+        price,
+        currency: (symbol.endsWith('.SR') ? 'SAR' : 'USD') as 'SAR' | 'USD',
+        observedAt,
+        source: 'Yahoo Finance Public Feed',
+        isStale: false,
+      };
+    })
+  );
+
+  for (let i = 0; i < results.length; i++) {
+    const r = results[i];
+    if (r.status === 'fulfilled') {
+      quotes.push(r.value);
+    } else {
+      quotes.push({
+        symbol: symbols[i],
+        price: 0,
+        currency: symbols[i].endsWith('.SR') ? 'SAR' : 'USD',
+        observedAt,
+        source: 'Unavailable — manual entry required',
+        isStale: true,
+      });
+    }
+  }
+
+  return NextResponse.json({
+    ok: true,
+    observedAt,
+    troyOunceGrams: TROY_OUNCE_GRAMS,
+    quotes,
+  });
+}

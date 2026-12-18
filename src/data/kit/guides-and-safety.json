@@ -1,0 +1,675 @@
+{
+  "version": "2.0.0",
+  "bankOnboarding": {
+    "steps": [
+      {
+        "step": 1,
+        "titleAr": "حددي الغاية",
+        "detailAr": "للمصاريف اختاري حساباً جارياً باسمكِ، وللهدف اقرئي شروط حساب الادخار منفصلة."
+      },
+      {
+        "step": 2,
+        "titleAr": "راجعي الأهلية",
+        "detailAr": "افتحي صفحة البنك وتأكدي من العمر والهوية والإقامة وشروط القناة. إن تعذّر الفتح الرقمي تواصلي مع الفرع."
+      },
+      {
+        "step": 3,
+        "titleAr": "جهّزي بياناتكِ",
+        "detailAr": "راجعي صلاحية الهوية ورقم الجوال المرتبط بكِ والعنوان الوطني والبريد. قد يطلب البنك بيانات إضافية."
+      },
+      {
+        "step": 4,
+        "titleAr": "ابدئي من النطاق الرسمي",
+        "detailAr": "اكتبي العنوان بنفسكِ أو افتحي الرابط الموثق. لا تدخلي من إعلان أو رسالة توعدكِ بمكافأة."
+      },
+      {
+        "step": 5,
+        "titleAr": "ثبتي التطبيق",
+        "detailAr": "اتبعي رابط المتجر من البنك وطابقي اسم الناشر مع الرابط، وتجنبي ملفات التثبيت المرسلة."
+      },
+      {
+        "step": 6,
+        "titleAr": "اطلبي فتح حساب",
+        "detailAr": "اختاري خدمة الحساب الجاري للأفراد واقرئي الرسوم وحدود التحويل قبل الموافقة. قد تختلف التسمية."
+      },
+      {
+        "step": 7,
+        "titleAr": "عرّفي بنفسكِ",
+        "detailAr": "أدخلي بياناتكِ في قناة البنك فقط وتحققي من صحة رقم الجوال."
+      },
+      {
+        "step": 8,
+        "titleAr": "أجيبي عن معرفة العميل",
+        "detailAr": "اشرحي عملكِ والدخل ومصدر الأموال والحركة المتوقعة بصدق. اسألي البنك عن أي سؤال ضريبي غامض."
+      },
+      {
+        "step": 9,
+        "titleAr": "وثّقي عبر نفاذ",
+        "detailAr": "إذا طلبت القناة توثيقاً افتحي تطبيق نفاذ بنفسكِ. طابقي اسم الجهة ورقم الطلب عند ظهوره. ارفضي أي طلب لم تبدئيه."
+      },
+      {
+        "step": 10,
+        "titleAr": "أكملي التحقق",
+        "detailAr": "اتبعي تعليمات الهوية على جهازكِ وحدكِ. لا تعطي أحداً رمز الاستخدام الواحد أو صورة الموافقة."
+      },
+      {
+        "step": 11,
+        "titleAr": "راجعي الاتفاقية",
+        "detailAr": "اقرئي رسوم البطاقة والتحويل واحتفظي بنسخة آمنة من الشروط ومراجع الطلب."
+      },
+      {
+        "step": 12,
+        "titleAr": "تأكدي من التفعيل",
+        "detailAr": "انتظري إشعار البنك ثم ادخلي من تطبيقه مباشرة. صدور الطلب لا يعني اكتمال الحساب."
+      },
+      {
+        "step": 13,
+        "titleAr": "احمي الدخول",
+        "detailAr": "اختاري كلمة مرور فريدة وفعّلي التنبيهات. لا تحفظي الرقم السري أو كلمة المرور أو رمز التحقق أو موافقات نفاذ في الملف."
+      },
+      {
+        "step": 14,
+        "titleAr": "اعثري على الآيبان",
+        "detailAr": "من تفاصيل الحساب أو شهادته انسخي رقم الحساب البنكي الدولي وتحققي من اسمكِ. لا تستعملي رقم البطاقة بدلاً منه."
+      },
+      {
+        "step": 15,
+        "titleAr": "استقبلي مبلغاً",
+        "detailAr": "شاركي الآيبان فقط مع الجهة التي تحتاج الدفع لكِ وتحققي من الوصول في كشفكِ لا من صورة إيصال."
+      },
+      {
+        "step": 16,
+        "titleAr": "حوّلي بأمان",
+        "detailAr": "أضيفي المستفيد من قناتكِ، راجعي اسمه والرسوم والحدود، وابدئي بمبلغ اختبار مناسب."
+      },
+      {
+        "step": 17,
+        "titleAr": "راجعي الرصيد",
+        "detailAr": "قارني الرصيد الدفتري بالمتاح للصرف. قد توجد عملية بطاقة لم تكتمل."
+      },
+      {
+        "step": 18,
+        "titleAr": "نزّلي كشفاً",
+        "detailAr": "اختاري الحساب والفترة من خدمة الكشوف واحفظي المستند على جهاز مقفل. طابقي أول وآخر رصيد."
+      },
+      {
+        "step": 19,
+        "titleAr": "استعيدي الوصول",
+        "detailAr": "استخدمي الاستعادة داخل التطبيق الأصلي أو رقم البنك المطبوع على بطاقتكِ. لا تسمحي بمشاركة الشاشة."
+      },
+      {
+        "step": 20,
+        "titleAr": "اطلبي الدعم",
+        "detailAr": "عند حركة غريبة اتصلي بالبنك فوراً لإيقاف وسيلة الدفع وخذي رقم البلاغ. عند الحاجة استخدمي قناة شكاوى البنك المركزي."
+      }
+    ],
+    "banks": [
+      {
+        "nameAr": "مصرف الراجحي",
+        "url": "https://www.alrajhibank.com.sa/Personal/Accounts/Current-Account",
+        "noteAr": "صفحة الحساب الجاري"
+      },
+      {
+        "nameAr": "مصرف الإنماء",
+        "url": "https://www.alinma.com/ar/retail/accounts/online-account-opening",
+        "noteAr": "فتح رقمي وتوثيق عبر النفاذ الوطني"
+      },
+      {
+        "nameAr": "البنك الأهلي السعودي",
+        "url": "https://www.alahli.com/ar/pages/personal-banking/accounts-and-deposits/current-accounts",
+        "noteAr": "الحسابات الجارية وشروطها"
+      },
+      {
+        "nameAr": "بنك الرياض",
+        "url": "https://www.riyadbank.com/ar/personal-banking/current-account?q=apply",
+        "noteAr": "فتح الحساب الجاري"
+      },
+      {
+        "nameAr": "بنك الاتصالات السعودية",
+        "url": "https://www.stcbank.com.sa/support",
+        "noteAr": "الدعم والأسئلة المتكررة"
+      }
+    ],
+    "nafathUrl": "https://www.iam.gov.sa/ar/contact.html",
+    "samaComplaintsUrl": "https://sama.gov.sa/ar-sa/Pages/ServiceDetails.aspx?serviceid=121"
+  },
+  "investmentPlatforms": {
+    "platforms": [
+      {
+        "nameAr": "الراجحي المالية",
+        "publishedLicenseNo": "07068-37",
+        "officialUrl": "https://www.alrajhi-capital.com/ar/about-us",
+        "serviceExampleAr": "من جهات صح",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "جدول وساطة دولية للأسهم والصكوك. توجد عمولة دنيا تختلف بالسوق. اطلبي نسخة محدثة لنوع حسابكِ.",
+        "feeSourceUrl": "https://www.alrajhi-capital.com/-/media/Feature/AlRajhiCapital/PDFs/Forms/International-Brokerage-Commission-Stock-and-Sukuk.pdf"
+      },
+      {
+        "nameAr": "الإنماء للاستثمار",
+        "publishedLicenseNo": "09134-37",
+        "officialUrl": "https://cma.org.sa/Market/imf/Documents/MF-0574.pdf",
+        "serviceExampleAr": "من جهات صح",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "مشاركة في صح دون رسوم للمشتركة. أكدي فتح الحساب ومهلة الصرف من الجهة.",
+        "feeSourceUrl": "https://sukuk.ndmc.gov.sa/ar/faqs"
+      },
+      {
+        "nameAr": "الأهلي المالية",
+        "publishedLicenseNo": "06046-37",
+        "officialUrl": "https://cma.org.sa/Market/imf/Documents/MF-0267.pdf",
+        "serviceExampleAr": "من جهات صح",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "مشاركة في صح. نافذة الاشتراك تختلف عن أوامر السوق، تحققي من تقويم الإصدار.",
+        "feeSourceUrl": "https://sukuk.ndmc.gov.sa/ar/faqs"
+      },
+      {
+        "nameAr": "البلاد المالية",
+        "publishedLicenseNo": "08100-37",
+        "officialUrl": "https://cma.org.sa/Market/imf/Documents/0581-1-23-030.pdf",
+        "serviceExampleAr": "صندوق مرابحة وتداول",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "وساطة أمريكية عبر البلاد جلوبل. وللمرابحة المحلية حد منشور قدره ١٠ ريالات، مرجع ٢٥.",
+        "feeSourceUrl": "https://www.albilad-capital.com/en/Brokerage/IntlTrading/"
+      },
+      {
+        "nameAr": "دراية المالية",
+        "publishedLicenseNo": "08109-27",
+        "officialUrl": "https://cma.org.sa/Market/Prospectuses/Documents/Derayah_AR.pdf",
+        "serviceExampleAr": "وساطة وحفظ",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "جدول السوق الأمريكية يورد ٠٫٠١٩٩ دولار للسهم بحد أدنى ١٫٩٩ دولار. تأكدي من فئة خدمتكِ وأي ضرائب أو رسوم أخرى.",
+        "feeSourceUrl": "https://web.derayah.com/en/fees/"
+      },
+      {
+        "nameAr": "سهم كابيتال",
+        "publishedLicenseNo": "22251-25",
+        "officialUrl": "https://moyasar.sahmcapital.com/ar-sa/support/detail/what-license-does-sahm-hold",
+        "serviceExampleAr": "تداول وحفظ حسب إفصاحها",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "تسعير مستقل بحسب السوق والخدمة. راجعي سعر تداول الأسهم السعودية والأمريكية في جدول العمولات وتجنبي الهامش.",
+        "feeSourceUrl": "https://www.sahmcapital.com/ar-sa/pricing"
+      },
+      {
+        "nameAr": "عوائد الأصول المالية",
+        "publishedLicenseNo": "22247-03",
+        "officialUrl": "https://www.awaed.capital/ar/support",
+        "serviceExampleAr": "راجعي نطاق النشاط قبل الاشتراك",
+        "cmaRegistryUrl": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "feeAndAccessNoteAr": "تذكر الأسئلة الشائعة للأسهم الأمريكية تداولاً بلا عمولة وسعر صرف ٣٫٧٥ وعلامة توافق. للصناديق ألف ريال قد تختلف حسب الشروط. ليست كل التكاليف صفراً.",
+        "feeSourceUrl": "https://www.awaed.capital/en/faqs"
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "titleAr": "افصلي الحسابات",
+        "detailAr": "الجاري لفواتيركِ، والادخاري بشروط ربح. الاستثماري لاستقبال الأموال لدى مؤسسة مالية. الوساطة لتنفيذ أوامر السوق."
+      },
+      {
+        "step": 2,
+        "titleAr": "اعرفي الملكية",
+        "detailAr": "المحفظة تجمع ما تملكينه، والصندوق منتج يضم أصولاً. قوة الشراء قد تشمل مبالغ لم تصبح قابلة للسحب."
+      },
+      {
+        "step": 3,
+        "titleAr": "طابقي الجهة",
+        "detailAr": "استخدمي سجل الهيئة وابحثي بالاسم القانوني. طابقي النشاط والموقع والهاتف. توقفي عند أي اختلاف."
+      },
+      {
+        "step": 4,
+        "titleAr": "افتحي بنفسكِ",
+        "detailAr": "استخدمي رابط الجهة الموثق، أكملي الهوية ونفاذ عند الطلب، ثم الاستبيان بصدق والحساب البنكي باسمكِ."
+      },
+      {
+        "step": 5,
+        "titleAr": "راجعي قبل التفعيل",
+        "detailAr": "اطلبي جدول الرسوم وحدود التحويل والحفظ والصرف وأيام السحب والخيارات الشرعية. ارفضي الاقتراض للتداول."
+      },
+      {
+        "step": 6,
+        "titleAr": "اختبري الإيداع",
+        "detailAr": "من قناتكِ الرسمية فقط، طابقي المستفيد ثم حوّلي أصغر مبلغ مناسب للحد. قارني كشف البنك برصيد الاستثمار قبل أي أمر."
+      },
+      {
+        "step": 7,
+        "titleAr": "اختبري العودة",
+        "detailAr": "إذا سمحت الشروط والرسوم، اسحبي جزءاً مسوّى إلى حسابكِ المرتبط. طابقي المرجع والوقت ولا تسجلي التحويل ربحاً."
+      }
+    ]
+  },
+  "executionTutorials": [
+    {
+      "id": "tutorial-01",
+      "titleAr": "صندوق سوق نقد",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "حساب استثماري لدى موزع معتمد"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من موعد التقييم والحد الأدنى وأيام الصرف"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "قدّمي مبلغ الاشتراك قبل الإقفال"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "قارني الوحدات المخصصة بقيمة التنفيذ بعد الرسوم ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.albilad-capital.com/ar/AssetManagement/pmf/Pages/murabih.aspx"
+    },
+    {
+      "id": "tutorial-02",
+      "titleAr": "صح",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "حساب لدى جهة مشاركة في الإصدار"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من تقويم الإصدار والأهلية والربح لتلك الدفعة"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "اختاري الإصدار وعدد الصكوك في فترة الاشتراك"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "تحققي من التخصيص والاستحقاق، والخروج المبكر يفوّت الربح ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://sukuk.ndmc.gov.sa/ar/faqs"
+    },
+    {
+      "id": "tutorial-03",
+      "titleAr": "صندوق متداول",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "وساطة محلية ونقد للتداول"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من الرمز والمكونات وفارق السعر"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "حددي الكمية والسعر الأقصى ومدة الأمر"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "راجعي التنفيذ الجزئي والمتبقي قبل إعادة الطلب ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/trading/market-services/funds?locale=ar"
+    },
+    {
+      "id": "tutorial-04",
+      "titleAr": "سهم منفرد",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "وساطة للسوق المختارة"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من نشاط الشركة وقوائمها وضوابطها الشرعية"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "جرّبي حساب أمر محدد دون إرساله أولاً"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "طابقي اسم الشركة والكمية ومتوسط التكلفة ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/rules-guidance/all-faqs?locale=ar"
+    },
+    {
+      "id": "tutorial-05",
+      "titleAr": "صندوق عالمي",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "وسيط يتيح سوق الإدراج"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من التعرض للعملة والاقتطاعات وبلد الصندوق"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "للصندوق الأمريكي المدرج محلياً استخدمي رمز الإدراج المحلي"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "راجعي عملة التسعير والتعرض الفعلي والعمولة ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/msci.aspx"
+    },
+    {
+      "id": "tutorial-06",
+      "titleAr": "استلام توزيع",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "محفظة مؤهلة في التاريخ المحدد"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من إعلان الاستحقاق والصرف"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "راجعي هل الدفع نقدي أم يعاد استثماره"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "طابقي الصافي مع عدد الوحدات المستحقة ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/rules-guidance/all-faqs?locale=ar"
+    },
+    {
+      "id": "tutorial-07",
+      "titleAr": "استرداد وحدات",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "حساب مالكة الوحدات"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من نشرة الصندوق وأقرب تقييم ورسوم الخروج"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "أدخلي كمية أو مبلغاً حسب ما تتيحه الجهة"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "انتظري إشعار إلغاء الوحدات والنقد المسوّى ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.albilad-capital.com/ar/AssetManagement/pmf/Pages/murabih.aspx"
+    },
+    {
+      "id": "tutorial-08",
+      "titleAr": "بيع صندوق متداول",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "وساطة فيها وحدات متاحة"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من الطلبات في السوق والتسوية والعطل"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "حددي كمية لا تتجاوز رصيدكِ وسعر البيع الأدنى"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "تأكدي من الكمية المنفذة فعلاً ثم راقبي التسوية ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/trading/market-services/funds?locale=ar"
+    },
+    {
+      "id": "tutorial-09",
+      "titleAr": "السحب للبنك",
+      "steps": [
+        {
+          "phaseAr": "نقطة البداية",
+          "instructionAr": "رصيد قابل للسحب وحساب مرتبط باسمكِ"
+        },
+        {
+          "phaseAr": "قبل الطلب",
+          "instructionAr": "راجعي مستند الشروط أو الإعلان الرسمي. تحققي من الآيبان والمهلة والحد اليومي"
+        },
+        {
+          "phaseAr": "داخل القناة",
+          "instructionAr": "اطلبي تحويلاً صغيراً أولاً وراجعي اسم المستفيدة"
+        },
+        {
+          "phaseAr": "قبل التأكيد",
+          "instructionAr": "راجعي الهوية والعملة والكمية والصافي والرسوم والضريبة. لا تعيدي الأمر إذا تأخر الرد."
+        },
+        {
+          "phaseAr": "بعد التنفيذ",
+          "instructionAr": "طابقي كشف البنك والمحفظة، وسجليه تحويلاً داخلياً ثم احتفظي بالإشعار وسجّلي الحركة مرة واحدة."
+        }
+      ],
+      "referenceUrl": "https://web.derayah.com/ar/call-us/"
+    }
+  ],
+  "firstYearJourney": [
+    {
+      "month": 1,
+      "skillAr": "الترتيب",
+      "exerciseAr": "احفظي كشفاً وطابقي النقد",
+      "checkpointAr": "لا تكرار في أرصدتي",
+      "appRoute": "/settings/profile"
+    },
+    {
+      "month": 2,
+      "skillAr": "الأمان",
+      "exerciseAr": "احسبي شهر أساسيات",
+      "checkpointAr": "حددت هدفي للأمان",
+      "appRoute": "/lab/allocation"
+    },
+    {
+      "month": 3,
+      "skillAr": "المتعة",
+      "exerciseAr": "ضعي ميزانية لعدسة أو سفر",
+      "checkpointAr": "عرفت فجوة الحلم",
+      "appRoute": "/dreams"
+    },
+    {
+      "month": 4,
+      "skillAr": "معرفة نفسي",
+      "exerciseAr": "جرّبي هبوط العشر",
+      "checkpointAr": "أعرف حد خسارتي",
+      "appRoute": "/lab/personality"
+    },
+    {
+      "month": 5,
+      "skillAr": "البنك",
+      "exerciseAr": "تحققي من جهة وتطبيق",
+      "checkpointAr": "أعرف أين أبلغ",
+      "appRoute": "/learn/guides/banking"
+    },
+    {
+      "month": 6,
+      "skillAr": "المنتجات",
+      "exerciseAr": "قارني صح بصندوق نقد",
+      "checkpointAr": "أفسر فرق الخروج",
+      "appRoute": "/learn/products"
+    },
+    {
+      "month": 7,
+      "skillAr": "التكلفة",
+      "exerciseAr": "جرّبي أمراً ورقياً",
+      "checkpointAr": "حسبت العمولة",
+      "appRoute": "/portfolio/buy-planner"
+    },
+    {
+      "month": 8,
+      "skillAr": "السيولة",
+      "exerciseAr": "اختبري يوم عطلة",
+      "checkpointAr": "حددت آخر يوم",
+      "appRoute": "/portfolio/withdraw-planner"
+    },
+    {
+      "month": 9,
+      "skillAr": "التصوير",
+      "exerciseAr": "احسبي هامش جلسة",
+      "checkpointAr": "فصلت الهواية والدخل",
+      "appRoute": "/dreams/photography"
+    },
+    {
+      "month": 10,
+      "skillAr": "المتابعة",
+      "exerciseAr": "راجعي كشفاً تجريبياً",
+      "checkpointAr": "فصلت الربح عن الإضافة",
+      "appRoute": "/portfolio/performance"
+    },
+    {
+      "month": 11,
+      "skillAr": "الضغط",
+      "exerciseAr": "اكتبي قراركِ عند هبوط",
+      "checkpointAr": "راجعت موعد الهدف",
+      "appRoute": "/lab/stress-test"
+    },
+    {
+      "month": 12,
+      "skillAr": "مراجعتي السنوية",
+      "exerciseAr": "قارني الثروة بخطتكِ",
+      "checkpointAr": "عدلت هدف السنة المقبلة",
+      "appRoute": "/"
+    }
+  ],
+  "scamShield": {
+    "preTransferChecklistAr": [
+      "بدأتُ الطلب من قناة أصلية",
+      "طابقتُ الترخيص والنشاط والاسم",
+      "فهمتُ الخسارة والرسوم وشروط الخروج",
+      "طابقتُ المستفيد ولم أشارك رمزاً",
+      "تأكدتُ من بقاء الأمان والأحلام القريبة"
+    ],
+    "redFlags": [
+      {
+        "id": 1,
+        "titleAr": "عائد مضمون مرتفع",
+        "protectionActionAr": "اطلبي أساس الضمان المكتوب والجهة الملزمة. أوقفي التحويل إذا تهرّب المعلن."
+      },
+      {
+        "id": 2,
+        "titleAr": "تطبيق مقلّد",
+        "protectionActionAr": "ابدئي من موقع الجهة لا رابط المحادثة. طابقي النطاق والناشر."
+      },
+      {
+        "id": 3,
+        "titleAr": "مؤثر يبيع توصيات",
+        "protectionActionAr": "راجعي الترخيص والنشاط المسموح. عدد المتابعين ليس دليلاً."
+      },
+      {
+        "id": 4,
+        "titleAr": "رمز تحقق",
+        "protectionActionAr": "لا تمليه حتى على من يدّعي أنه موظف، وأنهي الاتصال."
+      },
+      {
+        "id": 5,
+        "titleAr": "طلب نفاذ",
+        "protectionActionAr": "ارفُضي الطلب الذي لم تبدئيه، وراجعي القناة الرسمية."
+      },
+      {
+        "id": 6,
+        "titleAr": "مشاركة شاشة",
+        "protectionActionAr": "اقطعي الجلسة واتصلي بالبنك من جهاز موثوق."
+      },
+      {
+        "id": 7,
+        "titleAr": "استرداد مقابل دفعة",
+        "protectionActionAr": "لا تدفعي لمن يزعم استرجاع خسارتكِ مقابل رسم مسبق."
+      },
+      {
+        "id": 8,
+        "titleAr": "أرباح من دعوة الآخرين",
+        "protectionActionAr": "إذا اعتمد الدفع على دخول مشتركات جديدات ابتعدي واحفظي الدليل."
+      },
+      {
+        "id": 9,
+        "titleAr": "عرض ينتهي الآن",
+        "protectionActionAr": "اتركي وقتاً لمراجعة العقد بهدوء. ضياع عرض أهون من حوالة مجهولة."
+      },
+      {
+        "id": 10,
+        "titleAr": "الاقتراض للاستثمار",
+        "protectionActionAr": "القسط مستحق حتى لو هبطت المحفظة. اكتفي بفائض حقيقي."
+      },
+      {
+        "id": 11,
+        "titleAr": "تركيز المحفظة",
+        "protectionActionAr": "افحصي ما داخل الصناديق فقد تتكرر نفس الشركات."
+      },
+      {
+        "id": 12,
+        "titleAr": "بيع وقت الخوف",
+        "protectionActionAr": "راجعي موعد احتياجكِ واحتياطيكِ قبل أي قرار متسرّع."
+      },
+      {
+        "id": 13,
+        "titleAr": "مكسب على الشاشة",
+        "protectionActionAr": "تحققي من إمكانية البيع والتسوية. القيمة المعروضة ليست حوالة."
+      },
+      {
+        "id": 14,
+        "titleAr": "ترف بتكلفة خفية",
+        "protectionActionAr": "اجمعي التأمين والصيانة وخسارة إعادة البيع مع سعر الشراء."
+      }
+    ],
+    "emergencyNoteAr": "إذا حوّلتِ بالخطأ اتصلي فوراً بالبنك من رقم رسمي واطلبي وقف الحركة إن أمكن. احتفظي بالإيصالات والتوقيت ورقم البلاغ. لا تنتظري نتيجة الشكوى قبل حماية الحساب.",
+    "officialReportingChannels": [
+      {
+        "url": "https://www.cst.gov.sa/services/330330-Service",
+        "descriptionAr": "أعيدي توجيه الرسالة النصية الاحتيالية إلى ٣٣٠٣٣٠. لا ترسلي معها بياناتكِ."
+      },
+      {
+        "url": "https://sama.gov.sa/ar-sa/Pages/ServiceDetails.aspx?serviceid=121",
+        "descriptionAr": "البنك المركزي السعودي • شكوى عن جهة مالية خاضعة لإشرافه"
+      },
+      {
+        "url": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+        "descriptionAr": "هيئة السوق المالية • التحقق من المؤسسة ونطاق النشاط"
+      },
+      {
+        "url": "https://cma.org.sa/InvestorProtection/Documents/guideline.pdf",
+        "descriptionAr": "حماية المستثمر • دليل الشكوى والبلاغ عن مخالفات السوق"
+      },
+      {
+        "url": "https://www.moi.gov.sa/wps/wcm/connect/1d7766f8-b8af-40cb-a3c7-55603ee286ec/Guidance.pdf?CACHEID=ROOTWORKSPACE-1d7766f8-b8af-40cb-a3c7-55603ee286ec-o0jvZ6U&CONVERT_TO=url&MOD=AJPERES",
+        "descriptionAr": "وزارة الداخلية • دليل تطبيق كلنا أمن. تحققي من فئة البلاغ المتاحة داخل القناة."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1449 @@
+{
+  "version": "2.0.0",
+  "verifiedAt": "2026-12-18",
+  "currencyBase": "SAR",
+  "productsCount": 20,
+  "sourcesCount": 59,
+  "products": [
+    {
+      "id": "alrajhi-hassad",
+      "providerAr": "مصرف الراجحي",
+      "providerEn": "Al Rajhi Bank",
+      "category": "savings",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض جداً",
+      "suitableHorizons": [
+        "under_1y",
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "instant_bank",
+      "settlementDays": 0,
+      "nameAr": "حصاد • مصرف الراجحي",
+      "nameEn": "Hassad Account",
+      "typeLabelAr": "ادخار",
+      "sourceId": 16,
+      "officialUrl": "https://www.alrajhibank.com.sa/Personal/Accounts/Hassad-Account",
+      "minInvestmentAr": "٥٠٠٠ لاحتساب الربح",
+      "mechanicsAr": "يومي أو شهري حسب الخيار",
+      "suitabilityAr": "قريب • تحققي من شرط الرصيد",
+      "risksAndFeesAr": "أرباح متغيرة وليست سعراً ثابتاً",
+      "shariaStatusAr": "عقد الحساب",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alinma-namaa",
+      "providerAr": "مصرف الإنماء",
+      "providerEn": "Alinma Bank",
+      "category": "savings",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض جداً",
+      "suitableHorizons": [
+        "under_1y",
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "term_deposit",
+      "settlementDays": 1,
+      "nameAr": "نماء • الإنماء",
+      "nameEn": "Namaa",
+      "typeLabelAr": "استثمار مصرفي",
+      "sourceId": 17,
+      "officialUrl": "https://alinma.com/Retail/Saving-Investment/Invest-Account",
+      "minInvestmentAr": "٥٠ ألف للفترات الطويلة حسب الصفحة",
+      "mechanicsAr": "حسب فترة العقد",
+      "suitabilityAr": "مال يمكن إبقاؤه حتى نهاية الأجل",
+      "risksAndFeesAr": "راجعي شروط كسر المدة",
+      "shariaStatusAr": "ضوابط المصرف",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-sar-murabaha",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "money_market",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض",
+      "suitableHorizons": [
+        "under_1y",
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 2,
+      "nameAr": "البلاد للمرابحة بالريال السعودي",
+      "nameEn": "AlBilad SAR Murabaha Fund",
+      "typeLabelAr": "سوق نقد ومرابحة",
+      "sourceId": 25,
+      "officialUrl": "https://www.albilad-capital.com/ar/AssetManagement/pmf/Pages/murabih.aspx",
+      "minInvestmentAr": "١٠ ريالات",
+      "mechanicsAr": "اشتراك واسترداد لدى البلاد",
+      "suitabilityAr": "قريب مرن • ليس للطوارئ الفورية",
+      "risksAndFeesAr": "تعثر وسيولة وتكاليف تشغيل",
+      "shariaStatusAr": "راجعي اللجنة والعقود",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "ndmc-sah-sukuk",
+      "providerAr": "المركز الوطني لإدارة الدين",
+      "providerEn": "NDMC (Saudi Gov)",
+      "category": "gov_sukuk",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض جداً (سيادي)",
+      "suitableHorizons": [
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "custom_windows",
+      "settlementDays": 5,
+      "nameAr": "صح • المركز الوطني لإدارة الدين",
+      "nameEn": "Sah",
+      "typeLabelAr": "صك ادخار حكومي",
+      "sourceId": 0,
+      "officialUrl": "https://sukuk.ndmc.gov.sa/ar/faqs",
+      "minInvestmentAr": "١٠٠٠ ومجموع ٢٠٠ ألف",
+      "mechanicsAr": "ربح عند نهاية السنة، خروج بنوافذ",
+      "suitabilityAr": "هدف بعد سنة • لا لسحب مفاجئ",
+      "risksAndFeesAr": "لا رسوم للمشتركة، خروج مبكر يفوّت الربح",
+      "shariaStatusAr": "متوافق حسب المركز",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-sukuk-etf-9403",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "sukuk_fund",
+      "liveQuoteSymbol": "9403.SR",
+      "currency": "SAR",
+      "riskLevel": 2,
+      "riskLabelAr": "منخفض إلى متوسط",
+      "suitableHorizons": [
+        "1_2y",
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "protection",
+        "income"
+      ],
+      "region": "saudi",
+      "settlementType": "tadawul_t2",
+      "settlementDays": 2,
+      "nameAr": "البلاد للصكوك السيادية السعودية",
+      "nameEn": "Albilad Saudi Sovereign Sukuk ETF",
+      "typeLabelAr": "9403",
+      "sourceId": 14,
+      "officialUrl": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/Sukuk.aspx",
+      "minInvestmentAr": "وحدة واحدة بالسوق",
+      "mechanicsAr": "بيع في السوق",
+      "suitabilityAr": "متوسط • سعر غير ثابت",
+      "risksAndFeesAr": "إدارة ٠٫٣٠٪ في تقرير ٢٠٢٥، ورسوم أخرى",
+      "shariaStatusAr": "راجعي شروط اللجنة",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-diversified",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "multi_asset",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 3,
+      "riskLabelAr": "متوسط",
+      "suitableHorizons": [
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth",
+        "income"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 3,
+      "nameAr": "البلاد المتنوع بالريال السعودي",
+      "nameEn": "Diversified Fund",
+      "typeLabelAr": "متعدد الأصول",
+      "sourceId": 52,
+      "officialUrl": "https://www.albilad-capital.com/Documents/Diversified%20Fund%20tc.pdf",
+      "minInvestmentAr": "راجعي الشروط",
+      "mechanicsAr": "اشتراك واسترداد",
+      "suitabilityAr": "متوسط وأبعد • حسب التعرض",
+      "risksAndFeesAr": "مخاطر المكونات والرسوم",
+      "shariaStatusAr": "راجعي آخر تقرير شرعي",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-pure-saudi-equity",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "saudi_equity",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 4,
+      "riskLabelAr": "مرتفع",
+      "suitableHorizons": [
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 3,
+      "nameAr": "البلاد للأسهم السعودية النقية",
+      "nameEn": "Saudi equities",
+      "typeLabelAr": "أسهم محلية",
+      "sourceId": 18,
+      "officialUrl": "https://www.albilad-capital.com/ar/AssetManagement/pmf/Pages/asayel.aspx",
+      "minInvestmentAr": "راجعي الشروط",
+      "mechanicsAr": "حسب تقييم الصندوق",
+      "suitabilityAr": "بعيد • ليس لسيارة قريبة",
+      "risksAndFeesAr": "تذبذب الأسهم المحلية",
+      "shariaStatusAr": "تحققي من الفحص الحالي",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-saudi-etf-9412",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "saudi_equity",
+      "liveQuoteSymbol": "9412.SR",
+      "currency": "SAR",
+      "riskLevel": 4,
+      "riskLabelAr": "مرتفع",
+      "suitableHorizons": [
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth"
+      ],
+      "region": "saudi",
+      "settlementType": "tadawul_t2",
+      "settlementDays": 2,
+      "nameAr": "البلاد للأسهم السعودية",
+      "nameEn": "Albilad MSCI Saudi Equity ETF",
+      "typeLabelAr": "9412",
+      "sourceId": 46,
+      "officialUrl": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/Albilad-MSCI-Saudi-Equity-ETF.aspx",
+      "minInvestmentAr": "وحدة واحدة بالسوق",
+      "mechanicsAr": "بيع في السوق",
+      "suitabilityAr": "نمو بعيد • تنويع داخل بلد واحد",
+      "risksAndFeesAr": "هبوط سوق وفارق أسعار",
+      "shariaStatusAr": "راجعي منهج المؤشر",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-us-etf-9406",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "global_equity",
+      "liveQuoteSymbol": "9406.SR",
+      "currency": "SAR",
+      "riskLevel": 4,
+      "riskLabelAr": "مرتفع",
+      "suitableHorizons": [
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth"
+      ],
+      "region": "global_in_sar",
+      "settlementType": "tadawul_t2",
+      "settlementDays": 2,
+      "nameAr": "البلاد للأسهم الأمريكية",
+      "nameEn": "Albilad MSCI US Equity ETF",
+      "typeLabelAr": "9406",
+      "sourceId": 34,
+      "officialUrl": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/msci.aspx",
+      "minInvestmentAr": "وحدة واحدة بالسوق",
+      "mechanicsAr": "بيع محلي بالريال",
+      "suitabilityAr": "بعيد • ليس لالتزام ثابت",
+      "risksAndFeesAr": "إدارة ٠٫٧٥٪ وحفظ ٠٫٠٥٪ بالنصف الأول ٢٠٢٥",
+      "shariaStatusAr": "توافق بحسب المدير، مرجع ٥٦",
+      "datedPerformanceAr": "0.1566",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "albilad-gold-etf-9405",
+      "providerAr": "البلاد المالية",
+      "providerEn": "Albilad Capital",
+      "category": "gold",
+      "liveQuoteSymbol": "9405.SR",
+      "currency": "SAR",
+      "riskLevel": 3,
+      "riskLabelAr": "متوسط إلى مرتفع",
+      "suitableHorizons": [
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "diversification"
+      ],
+      "region": "gold",
+      "settlementType": "tadawul_t2",
+      "settlementDays": 2,
+      "nameAr": "البلاد للذهب",
+      "nameEn": "Albilad Gold ETF",
+      "typeLabelAr": "9405",
+      "sourceId": 11,
+      "officialUrl": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/gold.aspx",
+      "minInvestmentAr": "وحدة واحدة بالسوق",
+      "mechanicsAr": "بيع محلي بالريال",
+      "suitabilityAr": "تنويع • لا راتب ثابت",
+      "risksAndFeesAr": "إدارة ٠٫٧٥٪ حسب تقرير ٢٠٢٥",
+      "shariaStatusAr": "توافق بحسب المدير، مرجع ٤١",
+      "datedPerformanceAr": "0.6266",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alrajhi-gold-wallet",
+      "providerAr": "مصرف الراجحي",
+      "providerEn": "Al Rajhi Bank",
+      "category": "gold",
+      "liveQuoteSymbol": "XAU_SAR_G",
+      "currency": "SAR",
+      "riskLevel": 3,
+      "riskLabelAr": "متوسط إلى مرتفع",
+      "suitableHorizons": [
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "diversification"
+      ],
+      "region": "gold",
+      "settlementType": "bank_quote",
+      "settlementDays": 1,
+      "nameAr": "محفظة الذهب • الراجحي",
+      "nameEn": "Gold Wallet",
+      "typeLabelAr": "ذهب فعلي",
+      "sourceId": 20,
+      "officialUrl": "https://www.alrajhibank.com.sa/Personal/Accounts/Gold-Wallet",
+      "minInvestmentAr": "راجعي وزن الشراء",
+      "mechanicsAr": "عرض بيع من المصرف",
+      "suitabilityAr": "ادخار مرن • لا دخل دوري",
+      "risksAndFeesAr": "فارق عرض وتخزين وشروط تسلم",
+      "shariaStatusAr": "تحققي من القبض والملكية",
+      "datedPerformanceAr": "غير مثبت",
+      "verificationBadgeAr": "رابط منتج/صفحة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alrajhi-awaeed",
+      "providerAr": "الراجحي المالية",
+      "providerEn": "Al Rajhi Capital",
+      "category": "money_market",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض",
+      "suitableHorizons": [
+        "under_1y",
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 2,
+      "nameAr": "صندوق الراجحي للعوائد",
+      "nameEn": "Al Rajhi Awaeed Fund",
+      "typeLabelAr": "سوق نقد ومرابحة • 089",
+      "sourceId": 70,
+      "officialUrl": "https://alrajhi-capital.sa/ar/asset-management/mutual-funds/29972",
+      "minInvestmentAr": "١٠ ريالات (الإضافي ١ ريال)",
+      "mechanicsAr": "تقييم وإعلان يومي عبر الراجحي المالية",
+      "suitabilityAr": "قريب (٦-٢٤ شهراً) • لحلم السيارة أو السفر",
+      "risksAndFeesAr": "٠٪ اشتراك • أتعاب إدارة ٠٫٥٠٪ سنوياً • غير مضمون",
+      "shariaStatusAr": "متوافق شرعياً بحسب الراجحي المالية",
+      "datedPerformanceAr": "تأسيس ٣١/١٢/٢٠٢٣ • راجعي التقرير",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "snb-sar-trade",
+      "providerAr": "الأهلي المالية",
+      "providerEn": "SNB Capital",
+      "category": "money_market",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض",
+      "suitableHorizons": [
+        "under_1y",
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 2,
+      "nameAr": "صندوق الأهلي للمتاجرة بالريال السعودي",
+      "nameEn": "SNB Capital Saudi Riyal Trade Fund",
+      "typeLabelAr": "سوق نقد ومرابحة • SRT",
+      "sourceId": 71,
+      "officialUrl": "https://snbcapital.com/ar/w/snb-capital-saudi-riyal-trade-fund",
+      "minInvestmentAr": "٥٬٠٠٠ ريال (١٠٠ ريال للقنوات البديلة)",
+      "mechanicsAr": "اشتراك واسترداد عبر الأهلي المالية (حد الاسترداد ٢٠٠٠)",
+      "suitabilityAr": "قريب مرن لعميلات البنك الأهلي السعودي",
+      "risksAndFeesAr": "إدارة ٠٫٦٥٪ من الأصول + مصاريف بحد أقصى ٠٫٥٠٪",
+      "shariaStatusAr": "صندوق عام متوافق مع الضوابط الشرعية",
+      "datedPerformanceAr": "+4.97% (سنة حتى ١٥/١٢/٢٠٢٦)",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alinma-sar-liquidity",
+      "providerAr": "الإنماء المالية",
+      "providerEn": "Alinma Capital",
+      "category": "money_market",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 1,
+      "riskLabelAr": "منخفض",
+      "suitableHorizons": [
+        "under_1y",
+        "1_2y"
+      ],
+      "allowsRigidDeadline": true,
+      "goalsFit": [
+        "protection"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 2,
+      "nameAr": "صندوق الإنماء للسيولة بالريال السعودي",
+      "nameEn": "Alinma Saudi Riyal Liquidity Fund",
+      "typeLabelAr": "سوق نقد ومرابحة",
+      "sourceId": 72,
+      "officialUrl": "https://alinmacapital.com/Mutual-Funds-Pages/ALINMA-SAR-LIQUIDITY-FUND",
+      "minInvestmentAr": "١ ريال (حسب صفحة الإنماء وتداول)",
+      "mechanicsAr": "تقييم يومي • ٠٪ رسوم اشتراك عبر الإنماء المالية",
+      "suitabilityAr": "قريب مرن جداً ببداية رمزية",
+      "risksAndFeesAr": "٠٪ اشتراك • أتعاب إدارة ٢٠٪ من صافي العائد (راجعي النشرة)",
+      "shariaStatusAr": "متوافق مع الضوابط الشرعية بحسب الإنماء",
+      "datedPerformanceAr": "+5.57% (منذ بداية العام • صفحة الصندوق)",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alrajhi-monthly-dist",
+      "providerAr": "الراجحي المالية",
+      "providerEn": "Al Rajhi Capital",
+      "category": "income_reit",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 3,
+      "riskLabelAr": "متوسط",
+      "suitableHorizons": [
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "income"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 3,
+      "nameAr": "صندوق الراجحي للتوزيعات الشهرية",
+      "nameEn": "Al Rajhi Monthly Distribution Fund",
+      "typeLabelAr": "دخل شهري متغير • 055",
+      "sourceId": 73,
+      "officialUrl": "https://alrajhi-capital.sa/ar/asset-management/mutual-funds/29582",
+      "minInvestmentAr": "١٠ ريالات (الإضافي ١ ريال)",
+      "mechanicsAr": "تقييم يومي • توزيع شهري غير مضمون + استرداد",
+      "suitabilityAr": "متوسط وأبعد • لدعم هدف «راتبي من استثماراتي»",
+      "risksAndFeesAr": "اشتراك حتى ١٪ • إدارة ١٫٢٥٪ سنوياً • تذبذب عقار/سايبور",
+      "shariaStatusAr": "متوافق (٨٠٪ عقار شرعي S&P + ٢٠٪ سايبور)",
+      "datedPerformanceAr": "تأسيس ١١/٠٨/٢٠٢٢ • راجعي التقرير",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alrajhi-sukuk-fund",
+      "providerAr": "الراجحي المالية",
+      "providerEn": "Al Rajhi Capital",
+      "category": "sukuk_fund",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 2,
+      "riskLabelAr": "منخفض إلى متوسط",
+      "suitableHorizons": [
+        "1_2y",
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "protection",
+        "income"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 3,
+      "nameAr": "صندوق الراجحي للصكوك",
+      "nameEn": "Al Rajhi Sukuk Fund",
+      "typeLabelAr": "صكوك ودخل ثابت • 036",
+      "sourceId": 74,
+      "officialUrl": "https://alrajhi-capital.sa/ar/asset-management/mutual-funds/28366",
+      "minInvestmentAr": "١٠٠٬٠٠٠ (إضافي واسترداد ٢٥٬٠٠٠)",
+      "mechanicsAr": "تقييم يومي واشتراك/استرداد دوري وفق النشرة",
+      "suitabilityAr": "متوسط وبعيد للمبالغ الأكبر الباحثة عن صكوك",
+      "risksAndFeesAr": "اشتراك حتى ١٪ • أتعاب إدارة ٠٫٥٠٪ سنوياً • مخاطر ائتمان",
+      "shariaStatusAr": "متوافق مع الضوابط الشرعية بحسب الراجحي المالية",
+      "datedPerformanceAr": "راجعي أحدث تقرير سنوي للصندوق",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "alrajhi-reit-4340",
+      "providerAr": "الراجحي المالية",
+      "providerEn": "Al Rajhi Capital",
+      "category": "income_reit",
+      "liveQuoteSymbol": "4340.SR",
+      "currency": "SAR",
+      "riskLevel": 3,
+      "riskLabelAr": "متوسط إلى مرتفع",
+      "suitableHorizons": [
+        "3_5y",
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "income"
+      ],
+      "region": "saudi",
+      "settlementType": "tadawul_t2",
+      "settlementDays": 2,
+      "nameAr": "صندوق الراجحي ريت",
+      "nameEn": "Al Rajhi REIT Fund",
+      "typeLabelAr": "ريت عقاري متداول • 4340",
+      "sourceId": 75,
+      "officialUrl": "https://www.alrajhi-capital.com/-/media/Feature/AlRajhiCapital/Al-rajhi-REIT/Terms-and-Conditions-and-Supplementary/AlRajhi-REIT-TC-230824-AR-v3.pdf",
+      "minInvestmentAr": "وحدة واحدة بالسوق (تداول)",
+      "mechanicsAr": "بيع وشراء في تداول (T+2) + توزيعات ربع سنوية",
+      "suitabilityAr": "متوسط وبعيد • دخل عقاري إيجاري دون شراء عقار كامل",
+      "risksAndFeesAr": "تذبذب سعر السوق والديون والإشغال • توزيعات متغيرة",
+      "shariaStatusAr": "معتمد كصندوق متوافق مع المعايير الشرعية",
+      "datedPerformanceAr": "آخر توزيع ٠٫١٣٧ ر.س (نوفمبر ٢٠٢٦)",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "snb-saudi-equity",
+      "providerAr": "الأهلي المالية",
+      "providerEn": "SNB Capital",
+      "category": "saudi_equity",
+      "liveQuoteSymbol": null,
+      "currency": "SAR",
+      "riskLevel": 4,
+      "riskLabelAr": "مرتفع",
+      "suitableHorizons": [
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth"
+      ],
+      "region": "saudi",
+      "settlementType": "nav_redemption",
+      "settlementDays": 3,
+      "nameAr": "صندوق الأهلي للمتاجرة بالأسهم السعودية",
+      "nameEn": "SNB Capital Saudi Trading Equity Fund",
+      "typeLabelAr": "أسهم سعودية نقية",
+      "sourceId": 76,
+      "officialUrl": "https://snbcapital.com/ar/w/snb-capital-saudi-trading-equity-fund",
+      "minInvestmentAr": "١٠٠ ريال (الإضافي والاسترداد ١٠ ريالات)",
+      "mechanicsAr": "اشتراك واسترداد عبر الأهلي المالية",
+      "suitabilityAr": "نمو بعيد (+٥ سنوات) • ليس لأهداف قريبة",
+      "risksAndFeesAr": "اشتراك حتى ٢٪ • إدارة ١٫٧٥٪ + مصاريف بحد أقصى ٠٫٥٠٪",
+      "shariaStatusAr": "أسهم سعودية متوافقة مع الضوابط الشرعية",
+      "datedPerformanceAr": "راجعي أحدث بطاقة أداء للصندوق",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "sp-funds-spus",
+      "providerAr": "إس بي فندز",
+      "providerEn": "SP Funds",
+      "category": "global_equity",
+      "liveQuoteSymbol": "SPUS",
+      "currency": "USD",
+      "riskLevel": 4,
+      "riskLabelAr": "مرتفع",
+      "suitableHorizons": [
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth"
+      ],
+      "region": "global_usd",
+      "settlementType": "us_t1",
+      "settlementDays": 1,
+      "nameAr": "صندوق إس بي للأسهم الأمريكية الشرعية",
+      "nameEn": "SP Funds S&P 500 Sharia ETF (SPUS)",
+      "typeLabelAr": "ETF أمريكي شرعي • NYSE",
+      "sourceId": 77,
+      "officialUrl": "https://www.sp-funds.com/spus/",
+      "minInvestmentAr": "سهم واحد (~51.95$ • ١٦/١٢/٢٠٢٦)",
+      "mechanicsAr": "تداول أمريكي بالدولار (تسوية T+1) + توزيع شهري",
+      "suitabilityAr": "ثروة طويلة (+٥ سنوات) • ~٢٠٠ شركة أمريكية كبرى",
+      "risksAndFeesAr": "نسبة مصاريف ٠٫٤٥٪ سنوياً • صرف عملة وضريبة توزيعات",
+      "shariaStatusAr": "فحص AAOIFI ربع سنوي (ديون أقل من ٣٠٪)",
+      "datedPerformanceAr": "عائد ٣ سنوات ٢٥٫٣٢٪ سنوياً (٣٠/١١/٢٠٢٦)",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "ishares-iswd",
+      "providerAr": "آي شيرز (بلاك روك)",
+      "providerEn": "iShares / BlackRock",
+      "category": "global_equity",
+      "liveQuoteSymbol": "ISWD.L",
+      "currency": "USD",
+      "riskLevel": 4,
+      "riskLabelAr": "مرتفع",
+      "suitableHorizons": [
+        "5y_plus"
+      ],
+      "allowsRigidDeadline": false,
+      "goalsFit": [
+        "growth"
+      ],
+      "region": "global_usd",
+      "settlementType": "ucits_t2",
+      "settlementDays": 2,
+      "nameAr": "صندوق آي شيرز العالمي الإسلامي",
+      "nameEn": "iShares MSCI World Islamic UCITS (ISWD)",
+      "typeLabelAr": "ETF عالمي شرعي • IE00B27YCN58",
+      "sourceId": 78,
+      "officialUrl": "https://www.ishares.com/uk/individual/en/products/251394/ishares-msci-world-islamic-ucits-etf-iswd",
+      "minInvestmentAr": "وحدة واحدة (~60.81$ • ١٦/١٢/٢٠٢٦)",
+      "mechanicsAr": "تداول دولي (أيرلندا UCITS) + توزيع نصف سنوي",
+      "suitabilityAr": "ثروة طويلة (+٥ سنوات) • تنويع عالمي واسع وأكفأ ضريبياً",
+      "risksAndFeesAr": "نسبة مصاريف ٠٫٣٠٪ سنوياً • تذبذب أسهم عالمية وصرف",
+      "shariaStatusAr": "يتتبع مؤشر MSCI World Islamic الشرعي",
+      "datedPerformanceAr": "+5.69% (٢٠٢٥) • عائد توزيع ١٫٠٤٪",
+      "verificationBadgeAr": "رابط منتج/نشرة مباشر موثّق ✓",
+      "lastVerifiedAt": "2026-12-18"
+    }
+  ],
+  "starterPaths": [
+    {
+      "id": "near-term",
+      "titleAr": "١ • مسار الحلم القريب (٦ إلى ٢٤ شهراً)",
+      "dreamsFitAr": "السيارة الفاخرة، الكاميرا، السفر القريب، واحتياطي الأمان",
+      "suggestedToolsAr": "حساب حصاد + صندوق الراجحي للعوائد (٠٫٥٠٪) أو الإنماء للسيولة (١ ريال) أو الأهلي للمتاجرة + صكوك «صح» للجزء غير المطلوب قبل سنة",
+      "safetyWhisperAr": "حماية رأس المال والسيولة أولاً — لا تضعي مال هدف موعده قريب في الأسهم أو الذهب المتذبذب.",
+      "productIds": [
+        "alrajhi-hassad",
+        "alrajhi-awaeed",
+        "alinma-sar-liquidity",
+        "snb-sar-trade",
+        "albilad-sar-murabaha",
+        "ndmc-sah-sukuk"
+      ]
+    },
+    {
+      "id": "income-balanced",
+      "titleAr": "٢ • مسار الدخل والتوازن (٣ إلى ٥ سنوات)",
+      "dreamsFitAr": "استوديو التصوير، تطوير مشروع، أو بناء دخل دوري تدريجي",
+      "suggestedToolsAr": "صكوك سيادية (9403) أو صندوق الراجحي للصكوك + صندوق الراجحي للتوزيعات الشهرية أو الراجحي ريت (4340) + ذهب متدرج (9405)",
+      "safetyWhisperAr": "التوزيعات النقدية متغيرة وليست راتباً مضموناً — راجعي شروط الاسترداد والرسوم دائماً.",
+      "productIds": [
+        "albilad-sukuk-etf-9403",
+        "alrajhi-sukuk-fund",
+        "alrajhi-monthly-dist",
+        "alrajhi-reit-4340",
+        "albilad-diversified",
+        "albilad-gold-etf-9405"
+      ]
+    },
+    {
+      "id": "long-term-wealth",
+      "titleAr": "٣ • مسار بناء الثروة (٥ سنوات فأكثر)",
+      "dreamsFitAr": "الاستقلال المالي طويل المدى ونمو رأس المال المركب",
+      "suggestedToolsAr": "شراء شهري منتظم: أسهم سعودية شرعية (9412 أو الأهلي للأسهم) + أسهم أمريكية/عالمية شرعية (9406 أو SPUS 0.45% أو ISWD 0.30%) + صكوك للتوازن",
+      "safetyWhisperAr": "استثمري فقط ما لا تحتاجينه لسنوات؛ وراجعي نسب التوزيع وفق نتيجتكِ في صفحة 04 و08 (أمثلة تعليمية لا توصية شخصية).",
+      "productIds": [
+        "albilad-saudi-etf-9412",
+        "snb-saudi-equity",
+        "albilad-us-etf-9406",
+        "sp-funds-spus",
+        "ishares-iswd",
+        "albilad-sukuk-etf-9403"
+      ]
+    }
+  ],
+  "wizardConfig": {
+    "titleAr": "أي أداة تناسب حلمي؟",
+    "subtitleAr": "أجيبي عن ٤ أسئلة بسيطة لنرتّب لكِ الأدوات الموثقة الأنسب لموعد هدفكِ وراحتكِ النفسية",
+    "disclaimerAr": "هذه أداة تعليمية للمقارنة والفهم فقط وليست توصية شراء شخصية. راجعي نشرة الشروط والأحكام الأحدث دائماً قبل أي قرار.",
+    "questions": [
+      {
+        "id": "horizon",
+        "questionAr": "متى تحتاجين هذا المبلغ تقريباً؟",
+        "options": [
+          {
+            "value": "under_1y",
+            "labelAr": "خلال أقل من سنة",
+            "hintAr": "سيولة سريعة وحماية كاملة"
+          },
+          {
+            "value": "1_2y",
+            "labelAr": "من سنة إلى سنتين",
+            "hintAr": "مثل السيارة الفاخرة أو الكاميرا"
+          },
+          {
+            "value": "3_5y",
+            "labelAr": "من ٣ إلى ٥ سنوات",
+            "hintAr": "مثل الاستوديو أو بناء دخل دوري"
+          },
+          {
+            "value": "5y_plus",
+            "labelAr": "أكثر من ٥ سنوات",
+            "hintAr": "ثروة طويلة المدى ونمو مركب"
+          }
+        ]
+      },
+      {
+        "id": "flexibility",
+        "questionAr": "لو هبط السوق وقتها، هل يمكنكِ تأجيل الموعد سنة إضافية؟",
+        "options": [
+          {
+            "value": "rigid",
+            "labelAr": "لا — الموعد ثابت ومهم لي",
+            "hintAr": "نستبعد تلقائياً الأسهم والأصول المتذبذبة"
+          },
+          {
+            "value": "flexible",
+            "labelAr": "نعم — لديّ مرونة في التأجيل",
+            "hintAr": "تتاح لكِ خيارات النمو والتوزيعات"
+          }
+        ]
+      },
+      {
+        "id": "goal",
+        "questionAr": "ما أولويتكِ الأساسية لهذا المبلغ؟",
+        "options": [
+          {
+            "value": "protection",
+            "labelAr": "حماية رأس المال مع عائد هادئ",
+            "hintAr": "أمان وسيولة"
+          },
+          {
+            "value": "income",
+            "labelAr": "دخل دوري متكرر يدعم مصاريفي",
+            "hintAr": "توزيعات شهرية أو ربع سنوية"
+          },
+          {
+            "value": "growth",
+            "labelAr": "تنمية الثروة على المدى الطويل",
+            "hintAr": "نمو مركب عبر السنوات"
+          },
+          {
+            "value": "diversification",
+            "labelAr": "تنويع وحفظ قيمة بالذهب",
+            "hintAr": "توازن مقابل التضخم"
+          }
+        ]
+      },
+      {
+        "id": "preference",
+        "questionAr": "ما تفضيلكِ في التداول والعملة؟",
+        "options": [
+          {
+            "value": "saudi_only",
+            "labelAr": "داخل المملكة وبالريال السعودي فقط",
+            "hintAr": "تداول محلي أو صناديق سعودية"
+          },
+          {
+            "value": "global_ok",
+            "labelAr": "منفتحة على الصناديق العالمية الشرعية",
+            "hintAr": "يشمل 9406 وSPUS وISWD"
+          },
+          {
+            "value": "gold_focus",
+            "labelAr": "أرغب في استكشاف خيارات الذهب",
+            "hintAr": "صندوق الذهب 9405 ومحفظة الذهب"
+          }
+        ]
+      }
+    ]
+  },
+  "verifiedSources": [
+    {
+      "id": 0,
+      "title": "صح • أسئلة شائعة",
+      "url": "https://sukuk.ndmc.gov.sa/ar/faqs",
+      "domain": "sukuk.ndmc.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 1,
+      "title": "5.2. إنتاج وتوريد المجوهرات",
+      "url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf",
+      "domain": "zatca.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 2,
+      "title": "مؤسسات السوق المالية",
+      "url": "https://cma.org.sa/Market/AuthorisedPersons/Pages/default.aspx",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 3,
+      "title": "شكاوى المؤسسات المالية",
+      "url": "https://sama.gov.sa/ar-sa/Pages/ServiceDetails.aspx?serviceid=121",
+      "domain": "sama.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 4,
+      "title": "خدمة 330330",
+      "url": "https://www.cst.gov.sa/services/330330-Service",
+      "domain": "www.cst.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 5,
+      "title": "الهوية الرقمية الوطنية",
+      "url": "https://www.iam.gov.sa/ar/contact.html",
+      "domain": "www.iam.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 6,
+      "title": "الحساب الجاري | مصرف الراجحي",
+      "url": "https://www.alrajhibank.com.sa/Personal/Accounts/Current-Account",
+      "domain": "www.alrajhibank.com.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 7,
+      "title": "فتح الحساب الجاري رقمياً | الإنماء",
+      "url": "https://www.alinma.com/ar/retail/accounts/online-account-opening",
+      "domain": "www.alinma.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 8,
+      "title": "فتح حساب جاري أونلاين | البنك الأهلي السعودي",
+      "url": "https://www.alahli.com/ar/pages/personal-banking/accounts-and-deposits/current-accounts",
+      "domain": "www.alahli.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 10,
+      "title": "Exchange Traded Funds (ETFs)",
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/trading/market-services/funds?locale=ar",
+      "domain": "www.saudiexchange.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 11,
+      "title": "صندوق البلاد المتداول للذهب",
+      "url": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/gold.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 14,
+      "title": "صندوق البلاد المتداول للصكوك السيادية السعودية",
+      "url": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/Sukuk.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 16,
+      "title": "حساب حصاد – مدخراتك بطريقتك | مصرف الراجحي",
+      "url": "https://www.alrajhibank.com.sa/Personal/Accounts/Hassad-Account",
+      "domain": "www.alrajhibank.com.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 17,
+      "title": "منتج نماء الاستثماري | الإنماء",
+      "url": "https://alinma.com/Retail/Saving-Investment/Invest-Account",
+      "domain": "alinma.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 18,
+      "title": "صندوق البلاد للأسهم السعودية النقية",
+      "url": "https://www.albilad-capital.com/ar/AssetManagement/pmf/Pages/asayel.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 20,
+      "title": "محفظة الذهب | مصرف الراجحي",
+      "url": "https://www.alrajhibank.com.sa/Personal/Accounts/Gold-Wallet",
+      "domain": "www.alrajhibank.com.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 21,
+      "title": "خدمة العملاء والرقم الموحد والفروع | دراية",
+      "url": "https://web.derayah.com/ar/call-us/",
+      "domain": "web.derayah.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 22,
+      "title": "ما هي الرخصة التي تحملها شركة سهم كابيتال المالية؟",
+      "url": "https://moyasar.sahmcapital.com/ar-sa/support/detail/what-license-does-sahm-hold",
+      "domain": "moyasar.sahmcapital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 25,
+      "title": "صندوق البلاد للمرابحة بالريال السعودي",
+      "url": "https://www.albilad-capital.com/ar/AssetManagement/pmf/Pages/murabih.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 27,
+      "title": "تقرير الجهات التي تشرف",
+      "url": "https://cma.org.sa/Market/Reports/Documents/INSofCMA_Report_AR_Q2_2024.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 29,
+      "title": "نشرة إصدار شركة دراية المالية",
+      "url": "https://cma.org.sa/Market/Prospectuses/Documents/Derayah_AR.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 30,
+      "title": "الراجحي المالية",
+      "url": "https://cma.org.sa/Market/imf/Documents/0510-1-23-062.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 31,
+      "title": "الإنماء للاستثمار",
+      "url": "https://cma.org.sa/Market/imf/Documents/MF-0574.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 32,
+      "title": "الأهلي كابيتال",
+      "url": "https://cma.org.sa/Market/imf/Documents/MF-0267.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 33,
+      "title": "البلاد المالية",
+      "url": "https://cma.org.sa/Market/imf/Documents/0581-1-23-030.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 34,
+      "title": "صندوق البلاد إم إس سي آي المتداول للأسهم الامريكية",
+      "url": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/msci.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 35,
+      "title": "الحساب الجاري | بنك الرياض",
+      "url": "https://www.riyadbank.com/ar/personal-banking/current-account?q=apply",
+      "domain": "www.riyadbank.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 36,
+      "title": "صندوق البلاد متعدد الأصول المتوازن",
+      "url": "https://www.albilad-capital.com/FundRepDocs/AR%20AlBilad%20Multi%20Asset%20Balanced%20Fund%20-%20Yearly%20-%202025.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 37,
+      "title": "FAQs",
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/rules-guidance/all-faqs?locale=ar",
+      "domain": "www.saudiexchange.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 38,
+      "title": "الدليل الرقمي",
+      "url": "https://www.moi.gov.sa/wps/wcm/connect/1d7766f8-b8af-40cb-a3c7-55603ee286ec/Guidance.pdf?CACHEID=ROOTWORKSPACE-1d7766f8-b8af-40cb-a3c7-55603ee286ec-o0jvZ6U&CONVERT_TO=url&MOD=AJPERES",
+      "domain": "www.moi.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 39,
+      "title": "الدعم والمساعدة - STC Bank",
+      "url": "https://www.stcbank.com.sa/support",
+      "domain": "www.stcbank.com.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 41,
+      "title": "Albilad Gold ETF",
+      "url": "https://www.albilad-capital.com/en/AssetManagement/etf/Pages/gold.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 43,
+      "title": "Annual Report to Unitholders 2025",
+      "url": "https://www.albilad-capital.com/FundRepDocs/Sukuk%20ETF%20-%20Merged%20EN.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "٢٠٢٥",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 44,
+      "title": "لائحة ضريبة القيمة المضافة",
+      "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law_EN.pdf",
+      "domain": "zatca.gov.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 45,
+      "title": "حماية المستثمر",
+      "url": "https://cma.org.sa/InvestorProtection/Documents/guideline.pdf",
+      "domain": "cma.org.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 46,
+      "title": "صندوق البلاد إم إس سي آي المتداول للأسهم السعودية",
+      "url": "https://www.albilad-capital.com/ar/AssetManagement/etf/Pages/Albilad-MSCI-Saudi-Equity-ETF.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 47,
+      "title": "ALBILAD MSCI US EQUITY ETF",
+      "url": "https://www.albilad-capital.com/FundRepDocs/MSCI%20Equity_H1%202025_EN.pdf%20-%20Merged.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "النصف الأول ٢٠٢٥",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 50,
+      "title": "تقرير الذهب",
+      "url": "https://www.albilad-capital.com/FundRepDocs/Gold%20ETF%20-%20Merged%20EN.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "٢٠٢٥",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 52,
+      "title": "شروط البلاد المتنوع",
+      "url": "https://www.albilad-capital.com/Documents/Diversified%20Fund%20tc.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 53,
+      "title": "أداء الذهب",
+      "url": "https://www.albilad-capital.com/FundReportsDocs/Gold%20Q4_2025%20En.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "ديسمبر ٢٠٢٥",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 54,
+      "title": "عوائد - الدعم الفني",
+      "url": "https://www.awaed.capital/ar/support",
+      "domain": "www.awaed.capital",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 55,
+      "title": "نبذة عن الراجحي المالية | الراجحي المالية",
+      "url": "https://www.alrajhi-capital.com/ar/about-us",
+      "domain": "www.alrajhi-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 56,
+      "title": "Albilad MSCI US Equity ETF",
+      "url": "https://www.albilad-capital.com/en/AssetManagement/etf/Pages/msci.aspx",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 59,
+      "title": "أداء الأسهم الأمريكية",
+      "url": "https://www.albilad-capital.com/FundReportsDocs/MSCI%20US%20ETF%20Q4_2025%20En.pdf",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "ديسمبر ٢٠٢٥",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 60,
+      "title": "Derayah Global Fees - Derayah Financial",
+      "url": "https://web.derayah.com/en/fees/",
+      "domain": "web.derayah.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 61,
+      "title": "أسعار وساطة سهم السعودية",
+      "url": "https://www.sahmcapital.com/ar-sa/pricing",
+      "domain": "www.sahmcapital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 62,
+      "title": "Awaed - FAQ",
+      "url": "https://www.awaed.capital/en/faqs",
+      "domain": "www.awaed.capital",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 63,
+      "title": "عمولات الوساطة الدولية للأسهم والصكوك | الراجحي المالية",
+      "url": "https://www.alrajhi-capital.com/-/media/Feature/AlRajhiCapital/PDFs/Forms/International-Brokerage-Commission-Stock-and-Sukuk.pdf",
+      "domain": "www.alrajhi-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 66,
+      "title": "Albilad Global",
+      "url": "https://www.albilad-capital.com/en/Brokerage/IntlTrading/",
+      "domain": "www.albilad-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 68,
+      "title": "FAQs",
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/rules-guidance/all-faqs?locale=en",
+      "domain": "www.saudiexchange.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "راجعي الإصدار",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي"
+    },
+    {
+      "id": 70,
+      "title": "صندوق الراجحي للعوائد | الراجحي المالية",
+      "url": "https://alrajhi-capital.sa/ar/asset-management/mutual-funds/29972",
+      "domain": "alrajhi-capital.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٨ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 71,
+      "title": "صندوق الأهلي للمتاجرة بالريال السعودي | SNB Capital",
+      "url": "https://snbcapital.com/ar/w/snb-capital-saudi-riyal-trade-fund",
+      "domain": "snbcapital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٥ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 72,
+      "title": "صندوق الإنماء للسيولة بالريال السعودي | الإنماء المالية",
+      "url": "https://alinmacapital.com/Mutual-Funds-Pages/ALINMA-SAR-LIQUIDITY-FUND",
+      "domain": "alinmacapital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٨ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 73,
+      "title": "صندوق الراجحي للتوزيعات الشهرية | الراجحي المالية",
+      "url": "https://alrajhi-capital.sa/ar/asset-management/mutual-funds/29582",
+      "domain": "alrajhi-capital.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٣ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 74,
+      "title": "صندوق الراجحي للصكوك | الراجحي المالية",
+      "url": "https://alrajhi-capital.sa/ar/asset-management/mutual-funds/28366",
+      "domain": "alrajhi-capital.sa",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٨ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 75,
+      "title": "شروط وأحكام صندوق الراجحي ريت | الراجحي المالية",
+      "url": "https://www.alrajhi-capital.com/-/media/Feature/AlRajhiCapital/Al-rajhi-REIT/Terms-and-Conditions-and-Supplementary/AlRajhi-REIT-TC-230824-AR-v3.pdf",
+      "domain": "www.alrajhi-capital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "نوفمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 76,
+      "title": "صندوق الأهلي للمتاجرة بالأسهم السعودية | SNB Capital",
+      "url": "https://snbcapital.com/ar/w/snb-capital-saudi-trading-equity-fund",
+      "domain": "snbcapital.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٨ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 77,
+      "title": "SPUS: SP Funds S&P 500 Sharia ETF | Official",
+      "url": "https://www.sp-funds.com/spus/",
+      "domain": "www.sp-funds.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٦ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    },
+    {
+      "id": 78,
+      "title": "iShares MSCI World Islamic UCITS ETF | ISWD",
+      "url": "https://www.ishares.com/uk/individual/en/products/251394/ishares-msci-world-islamic-ucits-etf-iswd",
+      "domain": "www.ishares.com",
+      "checkedAt": "2026-12-18",
+      "docPeriod": "١٦ ديسمبر ٢٠٢٦",
+      "reviewDueAt": "2027-01-17",
+      "status": "مرجع رسمي مباشر ✓"
+    }
+  ],
+  "domainAllowlist": [
+    "alinma.com",
+    "alinmacapital.com",
+    "alrajhi-capital.sa",
+    "cma.org.sa",
+    "moyasar.sahmcapital.com",
+    "sama.gov.sa",
+    "snbcapital.com",
+    "sukuk.ndmc.gov.sa",
+    "web.derayah.com",
+    "www.alahli.com",
+    "www.albilad-capital.com",
+    "www.alinma.com",
+    "www.alrajhi-capital.com",
+    "www.alrajhibank.com.sa",
+    "www.awaed.capital",
+    "www.cst.gov.sa",
+    "www.iam.gov.sa",
+    "www.ishares.com",
+    "www.moi.gov.sa",
+    "www.riyadbank.com",
+    "www.sahmcapital.com",
+    "www.saudiexchange.sa",
+    "www.sp-funds.com",
+    "www.stcbank.com.sa",
+    "zatca.gov.sa"
+  ]
+}

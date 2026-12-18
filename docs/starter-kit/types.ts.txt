@@ -1,0 +1,140 @@
+// Strict TypeScript Domain Contracts — My Money, My Dreams 2.0 (ثروتي وأحلامي)
+
+/** All monetary values in canonical storage are integer halalas (1 SAR = 100 halalas). */
+export type Halalas = number;
+
+export type DreamCategory =
+  | 'سيارة'
+  | 'ذهب ومجوهرات'
+  | 'تصوير ومشروع إبداعي'
+  | 'سفر ومتعة'
+  | 'تطوير ومشروع خاص'
+  | 'استقلال وثروة'
+  | 'أخرى';
+
+export type ProductCategory =
+  | 'savings'
+  | 'money_market'
+  | 'gov_sukuk'
+  | 'sukuk_fund'
+  | 'income_reit'
+  | 'multi_asset'
+  | 'saudi_equity'
+  | 'global_equity'
+  | 'gold';
+
+export type HorizonBucket = 'under_1y' | '1_2y' | '3_5y' | '5y_plus';
+
+export interface VerifiedProduct {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  providerAr: string;
+  providerEn: string;
+  category: ProductCategory;
+  typeLabelAr: string;
+  liveQuoteSymbol: string | null;
+  currency: 'SAR' | 'USD';
+  riskLevel: 1 | 2 | 3 | 4 | 5;
+  riskLabelAr: string;
+  suitableHorizons: HorizonBucket[];
+  allowsRigidDeadline: boolean;
+  goalsFit: ('protection' | 'income' | 'growth' | 'diversification')[];
+  region: 'saudi' | 'global_in_sar' | 'global_usd' | 'gold';
+  settlementType: string;
+  settlementDays: number;
+  sourceId: number | null;
+  officialUrl: string;
+  minInvestmentAr: string;
+  mechanicsAr: string;
+  suitabilityAr: string;
+  risksAndFeesAr: string;
+  shariaStatusAr: string;
+  datedPerformanceAr: string;
+  verificationBadgeAr: string;
+  lastVerifiedAt: string;
+}
+
+export interface LiveQuotePayload {
+  symbol: string;
+  price: number;
+  currency: 'SAR' | 'USD';
+  observedAt: string;
+  source: string;
+  isStale: boolean;
+}
+
+export interface AcademyLesson {
+  id: string;
+  order: number;
+  chapterId: string;
+  chapterTitleAr: string;
+  titleAr: string;
+  titleEn: string;
+  analogyAr: string;
+  estimatedMinutes: number;
+  simpleExplanationAr: string;
+  sarExampleAr: string;
+  practicalExerciseAr: string;
+  commonMistakeAr: string;
+  interactiveCalc: {
+    formulaLabelAr: string;
+    defaultInput: number;
+    operator: '+' | '-' | '*' | '/';
+    factor: number;
+    defaultResult: number;
+    unitAr: string;
+  };
+  quiz: { questionAr: string; answerAndExplanationAr: string }[];
+}
+
+export interface GlossaryTerm {
+  id: string;
+  termAr: string;
+  termEn: string;
+  simpleExplanationAr: string;
+  exampleSarAr: string;
+  actionStepAr: string;
+  watchOutAr: string;
+  whereYouSeeItAr: string;
+  relatedSheet: string;
+  appRoute: string;
+  searchNormalized: string;
+}
+
+export interface DalaiPurchase {
+  id: string;
+  date: string;
+  itemAr: string;
+  categoryAr: string;
+  amountHalalas: Halalas;
+  noteAr?: string;
+}
+
+export interface DalaiWallet {
+  openingRolloverHalalas: Halalas;
+  monthlyAllocationHalalas: Halalas;
+  reassuranceMessageAr: string;
+  purchases: DalaiPurchase[];
+}
+
+export interface DreamItem {
+  id: string;
+  priority: number;
+  nameAr: string;
+  category: DreamCategory;
+  currentPriceHalalas: Halalas;
+  targetDate: string;
+  allocatedHalalas: Halalas;
+  plannedMonthlyHalalas: Halalas;
+  postponable: boolean;
+}
+
+export interface DecisionScenario {
+  id: string;
+  nameAr: string;
+  carHalalas: Halalas;
+  photoHalalas: Halalas;
+  investHalalas: Halalas;
+  liquidityHalalas: Halalas;
+}

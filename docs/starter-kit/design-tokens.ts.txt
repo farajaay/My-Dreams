@@ -1,0 +1,39 @@
+// Atelier Velvet & Champagne — Editorial Design System Tokens (ثروتي وأحلامي 2.0)
+
+export const ATELIER_TOKENS = {
+  colors: {
+    canvas: '#FAF7F2',          // Warm Alabaster backdrop (zero spreadsheet glare)
+    surface: '#FFFFFF',         // Pure Silk floating Bento cards
+    plum: '#4A2036',            // Deep Velvet Plum (hero banner, primary chart)
+    rosewood: '#8C4A64',        // Dusty Rosewood (subheaders, active highlights)
+    champagne: '#C9A66B',       // Burnished Champagne (hairlines, progress fills)
+    ink: '#2B2326',             // Espresso Charcoal primary text
+    mutedInk: '#7A6F73',        // Warm Taupe helper captions
+    borderSubtle: '#E6DAC8',    // Soft linen card hairline
+    semantic: {
+      inputBg: '#FDF4ED',       // Warm Blush Cream (replaces legacy yellow)
+      inputBorder: '#C9A66B',
+      calcBg: '#F3EFEA',        // Soft Pearl Mist (replaces legacy blue)
+      verifiedBg: '#EAF3EE',    // Botanical Sage Tint (replaces legacy bright green)
+      verifiedInk: '#1E5C47',
+      whisperBg: '#F8EEF2',     // Petal Blush ("همسة مالية" coaching card)
+      whisperBorder: '#8C4A64',
+      attentionBg: '#FDF2E4',   // Warm Apricot Mist (gentle review / stale quote)
+      attentionInk: '#B8612A',
+      riskBg: '#F9E6E8',        // Muted Garnet Tint (critical liquidity risk)
+      riskInk: '#9E2A3B',
+    },
+    chartSeries: ['#4A2036', '#C9A66B', '#8C4A64', '#24634E', '#9A8B8E', '#C67D5C'],
+  },
+  fonts: {
+    heading: 'var(--font-cairo), "Cairo", "Segoe UI", sans-serif',
+    body: 'var(--font-tajawal), "Tajawal", "Segoe UI", sans-serif',
+    editorial: 'var(--font-amiri), "Amiri", Georgia, serif',
+  },
+  layout: {
+    direction: 'rtl' as const,
+    minTouchTargetPx: 44,
+    minViewportPx: 360,
+    cardRadius: '14px',
+  },
+} as const;

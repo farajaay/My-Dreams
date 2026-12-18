@@ -1,0 +1,85 @@
+// Smart Fund Selection Wizard Engine («أي أداة تناسب حلمي؟»)
+// Pure TypeScript — educational comparison & suitability filter (never personal investment advice)
+
+import type { VerifiedProduct, HorizonBucket } from '../types/types';
+
+export interface WizardAnswers {
+  horizon: HorizonBucket;
+  flexibility: 'rigid' | 'flexible';
+  goal: 'protection' | 'income' | 'growth' | 'diversification';
+  preference: 'saudi_only' | 'global_ok' | 'gold_focus';
+}
+
+export interface RankedProductMatch {
+  product: VerifiedProduct;
+  score: number;
+  fitBadgeAr: 'ملاءمة عالية جداً' | 'خيار مناسب للدراسة' | 'للتنويع الثانوي';
+  whyItFitsAr: string;
+  cautionAr: string;
+}
+
+export function rankProductsForDream(
+  products: VerifiedProduct[],
+  answers: WizardAnswers
+): { matches: RankedProductMatch[]; guardrailNoteAr: string } {
+  const isNearRigid =
+    answers.flexibility === 'rigid' ||
+    answers.horizon === 'under_1y' ||
+    (answers.horizon === '1_2y' && answers.flexibility === 'rigid');
+
+  const guardrailNoteAr = isNearRigid
+    ? 'لأن موعد حلمكِ قريب أو غير قابل للتأجيل، استبعدنا تلقائياً الأسهم والأصول عالية التذبذب لحماية رأس مالكِ.'
+    : 'النتائج مرتبة حسب أفق حلمكِ وهدفكِ — قارني الرسوم ومدة الاسترداد وافتحي نشرة الصندوق قبل أي قرار.';
+
+  const scored: RankedProductMatch[] = [];
+
+  for (const p of products) {
+    // Hard safety guardrail: never suggest volatile assets for rigid/under-1y deadlines
+    if (isNearRigid && !p.allowsRigidDeadline) continue;
+    if (answers.horizon === 'under_1y' && p.riskLevel > 1) continue;
+
+    // Region preference filter
+    if (answers.preference === 'saudi_only' && p.region === 'global_usd') continue;
+    if (answers.preference === 'gold_focus' && p.category !== 'gold' && p.riskLevel > 2) continue;
+
+    let score = 0;
+    const reasons: string[] = [];
+
+    if (p.suitableHorizons.includes(answers.horizon)) {
+      score += 40;
+      reasons.push('يطابق المدة الزمنية لحلمكِ');
+    }
+    if (p.goalsFit.includes(answers.goal)) {
+      score += 35;
+      reasons.push('يدعم أولويتكِ المختارة');
+    }
+    if (answers.preference === 'gold_focus' && p.category === 'gold') {
+      score += 25;
+      reasons.push('يمنحكِ تعرضاً مباشراً للذهب');
+    } else if (answers.preference === 'global_ok' && (p.region === 'global_usd' || p.region === 'global_in_sar')) {
+      score += 15;
+      reasons.push('يضيف تنويعاً عالمياً شرعياً');
+    } else if (answers.preference === 'saudi_only' && p.currency === 'SAR') {
+      score += 15;
+      reasons.push('متاح بالريال السعودي دون مخاطر صرف');
+    }
+    if (p.settlementDays <= 2) {
+      score += 10;
+    }
+
+    if (score >= 45) {
+      const fitBadgeAr =
+        score >= 80 ? 'ملاءمة عالية جداً' : score >= 60 ? 'خيار مناسب للدراسة' : 'للتنويع الثانوي';
+      scored.push({
+        product: p,
+        score,
+        fitBadgeAr,
+        whyItFitsAr: reasons.join(' • '),
+        cautionAr: p.risksAndFeesAr,
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.product.riskLevel - b.product.riskLevel);
+  return { matches: scored.slice(0, 6), guardrailNoteAr };
+}

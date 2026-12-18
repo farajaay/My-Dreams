@@ -54,12 +54,26 @@ On iPhone: open the site in Safari → Share → «إضافة إلى الشاش�
 ```
 src/app/                 routes: / (لوحتي) · /dreams · /portfolio · /learn · /lab
 src/components/shell/    header, mode/privacy/vault controls, hub navigation, demo banner
-src/lib/finance-engine/  pure money maths (no I/O, no DOM)
+src/lib/finance-engine/  pure engine: money, rates, projection, goals, reservations, liquidity,
+                         wallet, decisions, purchase cascade, calendars, quotes, ledger, XIRR
+src/data/kit/            starter-kit data: 20 products, 26 lessons, 112 terms, guides, demo vault, fixtures
+docs/starter-kit/        starter-kit reference code (not compiled; adapted in M4/M5)
 src/lib/format/          exact Arabic/Western numeral & currency formatting
 src/lib/prefs/           mode · privacy · numerals · active vault (localStorage)
 src/lib/vault/           isolated IndexedDB vaults (demo / personal)
 src/data/                synthetic demo vault (fictional figures only)
 ```
+
+## Finance engine guarantees
+
+- Money is `bigint` integer halalas; ratios use `decimal.js` (40 digits, half-up). No float money.
+- Monthly rate = `(1+r)^(1/12) − 1`; contributions/withdrawals at month end; growth stops at depletion,
+  shortfalls tracked separately; real return = `(1+n)/(1+i) − 1`.
+- Growth is never assumed to close a goal gap — it is reported as a _required_ return and flagged above 12%.
+- Reservations can never exceed available cash; internal transfers never change wealth; deposits are flows.
+- Ledger is append-only and idempotent; corrections are reversals; oversells and negative cash are rejected.
+- Exact unit sizing is blocked on stale/missing/foreign-currency quotes.
+- Audit fixtures A–P read their expected values from `src/data/kit/demo-vault-and-tests.json`.
 
 ## Design tokens — «Atelier Velvet & Champagne»
 

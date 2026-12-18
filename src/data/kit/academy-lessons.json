@@ -1,0 +1,985 @@
+{
+  "version": "2.0.0",
+  "totalLessons": 26,
+  "chapters": [
+    {
+      "id": "ch1-basics",
+      "titleAr": "الفصل ١: أساسيات المال والوضوح",
+      "lessonRange": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "ch2-protection",
+      "titleAr": "الفصل ٢: الحسابات والادخار وأدوات الأمان",
+      "lessonRange": [
+        6,
+        10
+      ]
+    },
+    {
+      "id": "ch3-assets",
+      "titleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "lessonRange": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "ch4-execution",
+      "titleAr": "الفصل ٤: التنويع والرسوم والاسترداد وكشوفكِ",
+      "lessonRange": [
+        18,
+        22
+      ]
+    },
+    {
+      "id": "ch5-mastery",
+      "titleAr": "الفصل ٥: الضوابط الشرعية والحماية ومشروعكِ",
+      "lessonRange": [
+        23,
+        26
+      ]
+    }
+  ],
+  "noteAr": "إكمال الدروس والأسئلة يقيس تقدّمكِ المعرفي فقط، ولا يفتح أو يوصي بمنتجات عالية المخاطر تلقائياً.",
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "order": 1,
+      "chapterId": "ch1-basics",
+      "chapterTitleAr": "الفصل ١: أساسيات المال والوضوح",
+      "titleAr": "الميزانية",
+      "titleEn": "Budget",
+      "analogyAr": "مثل تقسيم وقت جلسة تصوير",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "خطة توزعين بها الدخل قبل صرفه",
+      "sarExampleAr": "دخل ناقص مصروف 5000 - 3500 = 1500 ر.س",
+      "practicalExerciseAr": "اكتبي أساسيات شهر",
+      "commonMistakeAr": "اعتبار الدخل المتوقع نقداً",
+      "interactiveCalc": {
+        "formulaLabelAr": "دخل ناقص مصروف",
+        "defaultInput": 5000.0,
+        "operator": "-",
+        "factor": 3500.0,
+        "defaultResult": 1500.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل الراتب كله متاح؟",
+          "answerAndExplanationAr": "لا، اطرحي الالتزامات أولاً"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اكتبي أساسيات شهر حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ اعتبار الدخل المتوقع نقداً",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · خطة توزعين بها الدخل قبل صرفه"
+        }
+      ]
+    },
+    {
+      "id": "lesson-02",
+      "order": 2,
+      "chapterId": "ch1-basics",
+      "chapterTitleAr": "الفصل ١: أساسيات المال والوضوح",
+      "titleAr": "الادخار",
+      "titleEn": "Saving",
+      "analogyAr": "ظرف مستقل لسفرتكِ",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "مال تحفظينه لهدف بعكس استثمار قد تتغير قيمته",
+      "sarExampleAr": "ادخار شهري في أشهر 400 * 6 = 2400 ر.س",
+      "practicalExerciseAr": "حددي تاريخ الحاجة",
+      "commonMistakeAr": "تعريض الدفعة القريبة لتقلب كبير",
+      "interactiveCalc": {
+        "formulaLabelAr": "ادخار شهري في أشهر",
+        "defaultInput": 400.0,
+        "operator": "*",
+        "factor": 6.0,
+        "defaultResult": 2400.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل أضع عربون الغد في سهم؟",
+          "answerAndExplanationAr": "لا، قد ينخفض عند الحاجة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "حددي تاريخ الحاجة حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تعريض الدفعة القريبة لتقلب كبير",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · مال تحفظينه لهدف بعكس استثمار قد تتغير قيمته"
+        }
+      ]
+    },
+    {
+      "id": "lesson-03",
+      "order": 3,
+      "chapterId": "ch1-basics",
+      "chapterTitleAr": "الفصل ١: أساسيات المال والوضوح",
+      "titleAr": "التضخم",
+      "titleEn": "Inflation",
+      "analogyAr": "نفس العدسة تحتاج ميزانية أكبر",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "ارتفاع عام في الأسعار يقلل ما يشتريه الريال",
+      "sarExampleAr": "سعر اليوم في معامل ارتفاع ٣٪ 2000 * 1.03 = 2060.0 ر.س",
+      "practicalExerciseAr": "قارني عرضين مؤرخين",
+      "commonMistakeAr": "تثبيت أسعار المستقبل",
+      "interactiveCalc": {
+        "formulaLabelAr": "سعر اليوم في معامل ارتفاع ٣٪",
+        "defaultInput": 2000.0,
+        "operator": "*",
+        "factor": 1.03,
+        "defaultResult": 2060.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل يكفي السعر القديم؟",
+          "answerAndExplanationAr": "ليس بالضرورة، حدّثي العرض"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "قارني عرضين مؤرخين حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تثبيت أسعار المستقبل",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · ارتفاع عام في الأسعار يقلل ما يشتريه الريال"
+        }
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "order": 4,
+      "chapterId": "ch1-basics",
+      "chapterTitleAr": "الفصل ١: أساسيات المال والوضوح",
+      "titleAr": "النمو المركب",
+      "titleEn": "Compounding",
+      "analogyAr": "كألبوم يكبر مع كل جلسة",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "تراكم الربح على الرصيد والربح السابق",
+      "sarExampleAr": "رصيد ينمو ٥٪ مرتين 1000 * 1.1025 = 1102.5 ر.س",
+      "practicalExerciseAr": "جرّبي إعادة الأرباح",
+      "commonMistakeAr": "توقع نفس النسبة كل عام",
+      "interactiveCalc": {
+        "formulaLabelAr": "رصيد ينمو ٥٪ مرتين",
+        "defaultInput": 1000.0,
+        "operator": "*",
+        "factor": 1.1025,
+        "defaultResult": 1102.5,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل ينمو الربح المسحوب؟",
+          "answerAndExplanationAr": "لا، خرج من الرصيد"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "جرّبي إعادة الأرباح حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ توقع نفس النسبة كل عام",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · تراكم الربح على الرصيد والربح السابق"
+        }
+      ]
+    },
+    {
+      "id": "lesson-05",
+      "order": 5,
+      "chapterId": "ch1-basics",
+      "chapterTitleAr": "الفصل ١: أساسيات المال والوضوح",
+      "titleAr": "المخاطرة",
+      "titleEn": "Risk",
+      "analogyAr": "ضوء يتغير وقت التصوير",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "احتمال نتيجة مختلفة عن خطتكِ ومنها الخسارة",
+      "sarExampleAr": "رصيد بعد هبوط العشر 10000 * 0.9 = 9000.0 ر.س",
+      "practicalExerciseAr": "اكتبي خسارة محتملة",
+      "commonMistakeAr": "قياس القدرة بالحماس",
+      "interactiveCalc": {
+        "formulaLabelAr": "رصيد بعد هبوط العشر",
+        "defaultInput": 10000.0,
+        "operator": "*",
+        "factor": 0.9,
+        "defaultResult": 9000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل عودة ١٠٪ تكفي؟",
+          "answerAndExplanationAr": "لا، تصبح ٩٩٠٠ لأن القاعدة أصغر"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اكتبي خسارة محتملة حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ قياس القدرة بالحماس",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · احتمال نتيجة مختلفة عن خطتكِ ومنها الخسارة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "order": 6,
+      "chapterId": "ch2-protection",
+      "chapterTitleAr": "الفصل ٢: الحسابات والادخار وأدوات الأمان",
+      "titleAr": "الحساب الجاري",
+      "titleEn": "Current account",
+      "analogyAr": "محفظة تفتحينها كل يوم",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "رصيد للمدفوعات اليومية",
+      "sarExampleAr": "رصيد بعد فاتورة 3500 - 500 = 3000 ر.س",
+      "practicalExerciseAr": "قارني المتاح بالكشف",
+      "commonMistakeAr": "نسيان العمليات المعلقة",
+      "interactiveCalc": {
+        "formulaLabelAr": "رصيد بعد فاتورة",
+        "defaultInput": 3500.0,
+        "operator": "-",
+        "factor": 500.0,
+        "defaultResult": 3000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل كل رصيد مسجل قابل للصرف؟",
+          "answerAndExplanationAr": "لا، راجعي المتاح"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "قارني المتاح بالكشف حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ نسيان العمليات المعلقة",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · رصيد للمدفوعات اليومية"
+        }
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "order": 7,
+      "chapterId": "ch2-protection",
+      "chapterTitleAr": "الفصل ٢: الحسابات والادخار وأدوات الأمان",
+      "titleAr": "سوق النقد",
+      "titleEn": "Money market",
+      "analogyAr": "حقيبة أدوات قصيرة الاستخدام",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "تمويلات وأدوات قصيرة يمكن أن يجمعها صندوق",
+      "sarExampleAr": "قيمة وحدات بسعر اليوم 100 * 10.2 = 1020.0 ر.س",
+      "practicalExerciseAr": "اقرئي مدة الاسترداد",
+      "commonMistakeAr": "افتراض الضمان",
+      "interactiveCalc": {
+        "formulaLabelAr": "قيمة وحدات بسعر اليوم",
+        "defaultInput": 100.0,
+        "operator": "*",
+        "factor": 10.2,
+        "defaultResult": 1020.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل الصندوق وديعة؟",
+          "answerAndExplanationAr": "لا، هو وحدات لها قيمة متغيرة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اقرئي مدة الاسترداد حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ افتراض الضمان",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · تمويلات وأدوات قصيرة يمكن أن يجمعها صندوق"
+        }
+      ]
+    },
+    {
+      "id": "lesson-08",
+      "order": 8,
+      "chapterId": "ch2-protection",
+      "chapterTitleAr": "الفصل ٢: الحسابات والادخار وأدوات الأمان",
+      "titleAr": "المرابحة",
+      "titleEn": "Murabaha",
+      "analogyAr": "فاتورة تبيّن ثمن العدسة وهامش البائع",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "بيع بتكلفة معلومة وربح معلوم",
+      "sarExampleAr": "تكلفة زائد ربح 2000 + 100 = 2100 ر.س",
+      "practicalExerciseAr": "اقرئي العقد والأطراف",
+      "commonMistakeAr": "تعميم ربح العقد على صندوق",
+      "interactiveCalc": {
+        "formulaLabelAr": "تكلفة زائد ربح",
+        "defaultInput": 2000.0,
+        "operator": "+",
+        "factor": 100.0,
+        "defaultResult": 2100.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل يضمن اسم الصندوق ربحاً؟",
+          "answerAndExplanationAr": "لا، المحفظة تضم عقوداً ومخاطر"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اقرئي العقد والأطراف حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تعميم ربح العقد على صندوق",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · بيع بتكلفة معلومة وربح معلوم"
+        }
+      ]
+    },
+    {
+      "id": "lesson-09",
+      "order": 9,
+      "chapterId": "ch2-protection",
+      "chapterTitleAr": "الفصل ٢: الحسابات والادخار وأدوات الأمان",
+      "titleAr": "صح",
+      "titleEn": "Sah",
+      "analogyAr": "موعد سنوي في تقويمكِ",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "صك ادخاري حكومي لسنة بشروط إصدار",
+      "sarExampleAr": "عدد الصكوك في ألف 3 * 1000 = 3000 ر.س",
+      "practicalExerciseAr": "راجعي نافذة الاشتراك",
+      "commonMistakeAr": "نسيان فوات الربح المبكر",
+      "interactiveCalc": {
+        "formulaLabelAr": "عدد الصكوك في ألف",
+        "defaultInput": 3.0,
+        "operator": "*",
+        "factor": 1000.0,
+        "defaultResult": 3000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل أخرج في أي يوم؟",
+          "answerAndExplanationAr": "لا، توجد فترات محددة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "راجعي نافذة الاشتراك حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ نسيان فوات الربح المبكر",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · صك ادخاري حكومي لسنة بشروط إصدار"
+        }
+      ]
+    },
+    {
+      "id": "lesson-10",
+      "order": 10,
+      "chapterId": "ch2-protection",
+      "chapterTitleAr": "الفصل ٢: الحسابات والادخار وأدوات الأمان",
+      "titleAr": "الصكوك",
+      "titleEn": "Sukuk",
+      "analogyAr": "فرق بين مشاركة في منفعة ومطالبة بدين",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "حصص في أصول أو منافع وفق الهيكل، والسند دين على مصدره",
+      "sarExampleAr": "قيمة اسمية في نسبة افتراضية 5000 * 0.04 = 200.0 ر.س",
+      "practicalExerciseAr": "حددي من يفي بالالتزام",
+      "commonMistakeAr": "إهمال تعثر المصدر",
+      "interactiveCalc": {
+        "formulaLabelAr": "قيمة اسمية في نسبة افتراضية",
+        "defaultInput": 5000.0,
+        "operator": "*",
+        "factor": 0.04,
+        "defaultResult": 200.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل كل صك بلا مخاطر؟",
+          "answerAndExplanationAr": "لا، تتغير مخاطر الجهة والهيكل"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "حددي من يفي بالالتزام حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ إهمال تعثر المصدر",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · حصص في أصول أو منافع وفق الهيكل، والسند دين على مصدره"
+        }
+      ]
+    },
+    {
+      "id": "lesson-11",
+      "order": 11,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "الصندوق الاستثماري",
+      "titleEn": "Mutual fund",
+      "analogyAr": "عدة مصورات يشتركن في تجهيزات",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "أموال مشتركة يديرها مختص وفق سياسة",
+      "sarExampleAr": "وحدات في قيمة الوحدة 35 * 110 = 3850 ر.س",
+      "practicalExerciseAr": "لخّصي السياسة بكلماتكِ",
+      "commonMistakeAr": "الشراء بالاسم فقط",
+      "interactiveCalc": {
+        "formulaLabelAr": "وحدات في قيمة الوحدة",
+        "defaultInput": 35.0,
+        "operator": "*",
+        "factor": 110.0,
+        "defaultResult": 3850.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل تختارين كل أصل؟",
+          "answerAndExplanationAr": "لا، المدير يتبع السياسة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "لخّصي السياسة بكلماتكِ حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ الشراء بالاسم فقط",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · أموال مشتركة يديرها مختص وفق سياسة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-12",
+      "order": 12,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "الصندوق المتداول",
+      "titleEn": "Exchange traded fund",
+      "analogyAr": "سلة لها سعر على الشاشة",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "صندوق تباع وحداته في السوق خلال التداول",
+      "sarExampleAr": "وحدات في سعر الطلب 20 * 42 = 840 ر.س",
+      "practicalExerciseAr": "قارني سعري البيع والشراء",
+      "commonMistakeAr": "نسيان فرق السعر",
+      "interactiveCalc": {
+        "formulaLabelAr": "وحدات في سعر الطلب",
+        "defaultInput": 20.0,
+        "operator": "*",
+        "factor": 42.0,
+        "defaultResult": 840.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل سعر السوق مطابق دائماً لقيمة الأصول؟",
+          "answerAndExplanationAr": "لا، قد يختلف بسبب العرض والطلب"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "قارني سعري البيع والشراء حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ نسيان فرق السعر",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · صندوق تباع وحداته في السوق خلال التداول"
+        }
+      ]
+    },
+    {
+      "id": "lesson-13",
+      "order": 13,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "السهم",
+      "titleEn": "Share",
+      "analogyAr": "جزء من مشروع استوديو",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "حصة ملكية في شركة",
+      "sarExampleAr": "عدد في سعر 12 * 80 = 960 ر.س",
+      "practicalExerciseAr": "اقرئي ماذا تبيع الشركة",
+      "commonMistakeAr": "وضع كل الادخار في شركة",
+      "interactiveCalc": {
+        "formulaLabelAr": "عدد في سعر",
+        "defaultInput": 12.0,
+        "operator": "*",
+        "factor": 80.0,
+        "defaultResult": 960.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل الدخل ثابت؟",
+          "answerAndExplanationAr": "لا، التوزيع يعتمد على القرار والأرباح"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اقرئي ماذا تبيع الشركة حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ وضع كل الادخار في شركة",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · حصة ملكية في شركة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-14",
+      "order": 14,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "السوق السعودية",
+      "titleEn": "Saudi Exchange",
+      "analogyAr": "مزاد منظم بشروط",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "سوق تجمع أوامر البائعين والمشترين",
+      "sarExampleAr": "كمية في حد الشراء 30 * 25 = 750 ر.س",
+      "practicalExerciseAr": "راجعي حالة الأمر",
+      "commonMistakeAr": "خلط الإرسال بالتنفيذ",
+      "interactiveCalc": {
+        "formulaLabelAr": "كمية في حد الشراء",
+        "defaultInput": 30.0,
+        "operator": "*",
+        "factor": 25.0,
+        "defaultResult": 750.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل لكل أمر تنفيذ؟",
+          "answerAndExplanationAr": "لا، قد لا يتوافق السعر"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "راجعي حالة الأمر حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ خلط الإرسال بالتنفيذ",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · سوق تجمع أوامر البائعين والمشترين"
+        }
+      ]
+    },
+    {
+      "id": "lesson-15",
+      "order": 15,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "الاستثمار العالمي",
+      "titleEn": "Global investing",
+      "analogyAr": "عدسة أوسع بمخاطر عملة",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "تعرض لاقتصادات خارج المملكة",
+      "sarExampleAr": "سعر أجنبي في تحويل افتراضي 100 * 3.75 = 375.0 ر.س",
+      "practicalExerciseAr": "راجعي بلد الصندوق",
+      "commonMistakeAr": "تجاهل الصرف والضرائب",
+      "interactiveCalc": {
+        "formulaLabelAr": "سعر أجنبي في تحويل افتراضي",
+        "defaultInput": 100.0,
+        "operator": "*",
+        "factor": 3.75,
+        "defaultResult": 375.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل التسعير بالريال يلغي العملة؟",
+          "answerAndExplanationAr": "لا، قد تحمل الأصول تعرضاً أجنبياً"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "راجعي بلد الصندوق حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تجاهل الصرف والضرائب",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · تعرض لاقتصادات خارج المملكة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-16",
+      "order": 16,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "الذهب",
+      "titleEn": "Gold",
+      "analogyAr": "فرق بين جمال العقد ووزن المعدن",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "معدن يتغير سعره ولا يوزع دخلاً",
+      "sarExampleAr": "غرامات في سعر خيالي 10 * 400 = 4000 ر.س",
+      "practicalExerciseAr": "اطلبي عرض تسييل",
+      "commonMistakeAr": "استرداد المصنعية في ذهنكِ",
+      "interactiveCalc": {
+        "formulaLabelAr": "غرامات في سعر خيالي",
+        "defaultInput": 10.0,
+        "operator": "*",
+        "factor": 400.0,
+        "defaultResult": 4000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل البيع يعيد الفاتورة؟",
+          "answerAndExplanationAr": "لا، يعتمد على عرض الشراء"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اطلبي عرض تسييل حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ استرداد المصنعية في ذهنكِ",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · معدن يتغير سعره ولا يوزع دخلاً"
+        }
+      ]
+    },
+    {
+      "id": "lesson-17",
+      "order": 17,
+      "chapterId": "ch3-assets",
+      "chapterTitleAr": "الفصل ٣: الصناديق والأسهم والذهب والتوزيعات",
+      "titleAr": "التوزيعات",
+      "titleEn": "Dividends",
+      "analogyAr": "دفعة من إيراد مشروع",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "نقد يقرره الصندوق أو الشركة للملاك",
+      "sarExampleAr": "وحدات في توزيع 80 * 0.5 = 40.0 ر.س",
+      "practicalExerciseAr": "راجعي تاريخ الاستحقاق",
+      "commonMistakeAr": "إضافة التوزيع مرتين",
+      "interactiveCalc": {
+        "formulaLabelAr": "وحدات في توزيع",
+        "defaultInput": 80.0,
+        "operator": "*",
+        "factor": 0.5,
+        "defaultResult": 40.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل كل توزيع ربح إضافي؟",
+          "answerAndExplanationAr": "لا، راقبي تغير قيمة الأصل معه"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "راجعي تاريخ الاستحقاق حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ إضافة التوزيع مرتين",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · نقد يقرره الصندوق أو الشركة للملاك"
+        }
+      ]
+    },
+    {
+      "id": "lesson-18",
+      "order": 18,
+      "chapterId": "ch4-execution",
+      "chapterTitleAr": "الفصل ٤: التنويع والرسوم والاسترداد وكشوفكِ",
+      "titleAr": "التنويع",
+      "titleEn": "Diversification",
+      "analogyAr": "حفظ الصور في أكثر من مكان",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "توزيع المال على مخاطر مختلفة",
+      "sarExampleAr": "قيمة المركز من المحفظة 8000 * 0.25 = 2000.0 ر.س",
+      "practicalExerciseAr": "راجعي أكبر الشركات",
+      "commonMistakeAr": "تكرار نفس الشركات في صندوقين",
+      "interactiveCalc": {
+        "formulaLabelAr": "قيمة المركز من المحفظة",
+        "defaultInput": 8000.0,
+        "operator": "*",
+        "factor": 0.25,
+        "defaultResult": 2000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل يكفي تعدد الأسماء؟",
+          "answerAndExplanationAr": "لا، افحصي المكونات"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "راجعي أكبر الشركات حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تكرار نفس الشركات في صندوقين",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · توزيع المال على مخاطر مختلفة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-19",
+      "order": 19,
+      "chapterId": "ch4-execution",
+      "chapterTitleAr": "الفصل ٤: التنويع والرسوم والاسترداد وكشوفكِ",
+      "titleAr": "الشراء الدوري",
+      "titleEn": "Dollar cost averaging",
+      "analogyAr": "جلسات متتابعة بدل يوم واحد",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "تقسيم الميزانية على دفعات زمنية",
+      "sarExampleAr": "ميزانية مقسومة على دفعات 6000 / 6 = 1000.0 ر.س",
+      "practicalExerciseAr": "ضعي موعد مراجعة",
+      "commonMistakeAr": "تجاهل رسوم كل دفعة",
+      "interactiveCalc": {
+        "formulaLabelAr": "ميزانية مقسومة على دفعات",
+        "defaultInput": 6000.0,
+        "operator": "/",
+        "factor": 6.0,
+        "defaultResult": 1000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل يضمن أقل سعر؟",
+          "answerAndExplanationAr": "لا، يوزع توقيت الشراء"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "ضعي موعد مراجعة حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تجاهل رسوم كل دفعة",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · تقسيم الميزانية على دفعات زمنية"
+        }
+      ]
+    },
+    {
+      "id": "lesson-20",
+      "order": 20,
+      "chapterId": "ch4-execution",
+      "chapterTitleAr": "الفصل ٤: التنويع والرسوم والاسترداد وكشوفكِ",
+      "titleAr": "الرسوم",
+      "titleEn": "Fees",
+      "analogyAr": "تكلفة تحرير الصور بعد الجلسة",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "تكلفة الخدمة التي تخفض صافي النتيجة",
+      "sarExampleAr": "رصيد في رسم افتراضي 10000 * 0.01 = 100.0 ر.س",
+      "practicalExerciseAr": "اقرئي رسم الإدارة والتعامل",
+      "commonMistakeAr": "تكرار خصم رسم داخل السعر",
+      "interactiveCalc": {
+        "formulaLabelAr": "رصيد في رسم افتراضي",
+        "defaultInput": 10000.0,
+        "operator": "*",
+        "factor": 0.01,
+        "defaultResult": 100.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل الإجمالي ما يبقى لكِ؟",
+          "answerAndExplanationAr": "لا، اطرحي غير المخصوم فقط"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اقرئي رسم الإدارة والتعامل حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ تكرار خصم رسم داخل السعر",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · تكلفة الخدمة التي تخفض صافي النتيجة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-21",
+      "order": 21,
+      "chapterId": "ch4-execution",
+      "chapterTitleAr": "الفصل ٤: التنويع والرسوم والاسترداد وكشوفكِ",
+      "titleAr": "الاسترداد",
+      "titleEn": "Redemption",
+      "analogyAr": "طلب تسليم قبل موعد المناسبة",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "إعادة وحدات إلى الصندوق حسب شروطه",
+      "sarExampleAr": "قيمة ناقص رسم 3000 - 25 = 2975 ر.س",
+      "practicalExerciseAr": "حددي آخر وقت للطلب",
+      "commonMistakeAr": "اعتبارها حوالة فورية",
+      "interactiveCalc": {
+        "formulaLabelAr": "قيمة ناقص رسم",
+        "defaultInput": 3000.0,
+        "operator": "-",
+        "factor": 25.0,
+        "defaultResult": 2975.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل يصل المبلغ عند الطلب؟",
+          "answerAndExplanationAr": "لا، يسبق التحويل تقييم وتسوية"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "حددي آخر وقت للطلب حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ اعتبارها حوالة فورية",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · إعادة وحدات إلى الصندوق حسب شروطه"
+        }
+      ]
+    },
+    {
+      "id": "lesson-22",
+      "order": 22,
+      "chapterId": "ch4-execution",
+      "chapterTitleAr": "الفصل ٤: التنويع والرسوم والاسترداد وكشوفكِ",
+      "titleAr": "كشف الحساب",
+      "titleEn": "Statement",
+      "analogyAr": "سجل لقطات مؤرخ",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "سجل يوضح الرصيد وحركته خلال مدة",
+      "sarExampleAr": "آخر المدة ناقص الإضافة 5200 - 200 = 5000 ر.س",
+      "practicalExerciseAr": "طابقي الكمية والنقد",
+      "commonMistakeAr": "اعتبار الإيداع ربحاً",
+      "interactiveCalc": {
+        "formulaLabelAr": "آخر المدة ناقص الإضافة",
+        "defaultInput": 5200.0,
+        "operator": "-",
+        "factor": 200.0,
+        "defaultResult": 5000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل فرق الرصيد وحده ربح؟",
+          "answerAndExplanationAr": "لا، افصلي التدفقات"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "طابقي الكمية والنقد حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ اعتبار الإيداع ربحاً",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · سجل يوضح الرصيد وحركته خلال مدة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-23",
+      "order": 23,
+      "chapterId": "ch5-mastery",
+      "chapterTitleAr": "الفصل ٥: الضوابط الشرعية والحماية ومشروعكِ",
+      "titleAr": "المراجعة الشرعية",
+      "titleEn": "Sharia review",
+      "analogyAr": "فحص حقوق استخدام صورة",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "فحص العقد والأصول وفق ضوابط منشورة",
+      "sarExampleAr": "قيمة ناقص استقطاع موثق 1500 - 15 = 1485 ر.س",
+      "practicalExerciseAr": "اسألي عن الزكاة والضرائب منفصلة",
+      "commonMistakeAr": "الاعتماد على اسم تسويقي",
+      "interactiveCalc": {
+        "formulaLabelAr": "قيمة ناقص استقطاع موثق",
+        "defaultInput": 1500.0,
+        "operator": "-",
+        "factor": 15.0,
+        "defaultResult": 1485.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل الترخيص فتوى؟",
+          "answerAndExplanationAr": "لا، راجعي مستند اللجنة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "اسألي عن الزكاة والضرائب منفصلة حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ الاعتماد على اسم تسويقي",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · فحص العقد والأصول وفق ضوابط منشورة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-24",
+      "order": 24,
+      "chapterId": "ch5-mastery",
+      "chapterTitleAr": "الفصل ٥: الضوابط الشرعية والحماية ومشروعكِ",
+      "titleAr": "الاحتيال",
+      "titleEn": "Fraud",
+      "analogyAr": "نسخة مقلدة من معرض معروف",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "خداع للحصول على مالكِ أو صلاحياتكِ",
+      "sarExampleAr": "مبلغ حُمي بإلغاء دفعتين 500 * 2 = 1000 ر.س",
+      "practicalExerciseAr": "تحققي من النطاق بنفسكِ",
+      "commonMistakeAr": "مشاركة رمز أو قبول طلب غريب",
+      "interactiveCalc": {
+        "formulaLabelAr": "مبلغ حُمي بإلغاء دفعتين",
+        "defaultInput": 500.0,
+        "operator": "*",
+        "factor": 2.0,
+        "defaultResult": 1000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل تكفي صورة الترخيص؟",
+          "answerAndExplanationAr": "لا، طابقي السجل والقناة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "تحققي من النطاق بنفسكِ حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ مشاركة رمز أو قبول طلب غريب",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · خداع للحصول على مالكِ أو صلاحياتكِ"
+        }
+      ]
+    },
+    {
+      "id": "lesson-25",
+      "order": 25,
+      "chapterId": "ch5-mastery",
+      "chapterTitleAr": "الفصل ٥: الضوابط الشرعية والحماية ومشروعكِ",
+      "titleAr": "ربحية التصوير",
+      "titleEn": "Contribution margin",
+      "analogyAr": "ثمن جلسة بعد طباعة الألبوم",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "ما يبقى من الجلسة بعد تكلفتها المتغيرة",
+      "sarExampleAr": "إيراد ناقص طباعة وتنقل 900 - 320 = 580 ر.س",
+      "practicalExerciseAr": "احسبي تكلفة وقتكِ",
+      "commonMistakeAr": "افتراض أن العدسة تجلب عميلات",
+      "interactiveCalc": {
+        "formulaLabelAr": "إيراد ناقص طباعة وتنقل",
+        "defaultInput": 900.0,
+        "operator": "-",
+        "factor": 320.0,
+        "defaultResult": 580.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل هذا صافي المشروع؟",
+          "answerAndExplanationAr": "لا، بقيت التكاليف الثابتة"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "احسبي تكلفة وقتكِ حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ افتراض أن العدسة تجلب عميلات",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · ما يبقى من الجلسة بعد تكلفتها المتغيرة"
+        }
+      ]
+    },
+    {
+      "id": "lesson-26",
+      "order": 26,
+      "chapterId": "ch5-mastery",
+      "chapterTitleAr": "الفصل ٥: الضوابط الشرعية والحماية ومشروعكِ",
+      "titleAr": "الاستقلال المالي",
+      "titleEn": "Financial independence",
+      "analogyAr": "حرية اختيار مشاريعكِ",
+      "estimatedMinutes": 4,
+      "simpleExplanationAr": "قدرة مواردكِ على تمويل اختياراتكِ باستمرار",
+      "sarExampleAr": "احتياج شهري في سنة 3000 * 12 = 36000 ر.س",
+      "practicalExerciseAr": "جرّبي سنة دخل منخفض",
+      "commonMistakeAr": "السحب من الأصل دون انتباه",
+      "interactiveCalc": {
+        "formulaLabelAr": "احتياج شهري في سنة",
+        "defaultInput": 3000.0,
+        "operator": "*",
+        "factor": 12.0,
+        "defaultResult": 36000.0,
+        "unitAr": "ر.س"
+      },
+      "quiz": [
+        {
+          "questionAr": "هل يكفي رقم واحد مدى الحياة؟",
+          "answerAndExplanationAr": "لا، تتغير الأسعار والدخل"
+        },
+        {
+          "questionAr": "وش أقدر أجرّب بنفسي؟",
+          "answerAndExplanationAr": "جرّبي سنة دخل منخفض حتى تختبري فهمكِ بلا مخاطرة."
+        },
+        {
+          "questionAr": "هل هذا تصرف سليم؟ السحب من الأصل دون انتباه",
+          "answerAndExplanationAr": "لا، لأن القرار يحتاج فهم هذه الفكرة · قدرة مواردكِ على تمويل اختياراتكِ باستمرار"
+        }
+      ]
+    }
+  ]
+}

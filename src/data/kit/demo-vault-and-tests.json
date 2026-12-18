@@ -1,0 +1,572 @@
+{
+  "version": "2.0.0",
+  "demoVault": {
+    "vaultId": "demo-vault-v2",
+    "isDemo": true,
+    "bannerAr": "تجربة خيالية — بيانات اصطناعية للتجربة الآمنة دون التأثير على مساحتكِ الخاصة",
+    "profile": {
+      "displayNameAr": "سارة",
+      "age": 33,
+      "openingDate": "2026-08-31",
+      "cashCapitalHalalas": 8000000,
+      "separateSavingsHalalas": 2000000,
+      "confirmedTotalCashHalalas": 10000000,
+      "existingInvestmentsHalalas": 1500000,
+      "existingGoldHalalas": 500000,
+      "existingDebtHalalas": 0,
+      "fixedMonthlyIncomeHalalas": 1400000,
+      "irregularMonthlyIncomeHalalas": 50000,
+      "photographyNetMonthlyHalalas": 120000,
+      "monthlyEssentialsHalalas": 450000,
+      "monthlyCommitmentsHalalas": 150000,
+      "emergencyMonthsTarget": 4,
+      "monthlySavingsCapHalalas": 500000,
+      "monthlyDalaiBudgetHalalas": 90000,
+      "annualInflationAssumed": 0.02,
+      "annualFeeAssumed": 0.005,
+      "shariaPreference": "ملتزمة",
+      "zakatReminderEnabled": true
+    },
+    "dalaiWallet": {
+      "openingRolloverHalalas": 200000,
+      "monthlyAllocationHalalas": 90000,
+      "reassuranceMessageAr": "هذا المبلغ مخصص لمتعتكِ، استمتعي فيه براحة بال. احتياطيكِ وأهدافكِ الأساسية محسوبة بشكل مستقل تماماً عن هذا الصندوق.",
+      "purchases": [
+        {
+          "id": "dl-1",
+          "date": "2026-12-04",
+          "itemAr": "قهوة مختصة وحلى",
+          "categoryAr": "مقاهي ومطاعم",
+          "amountHalalas": 12000,
+          "noteAr": "استراحة نهاية أسبوع"
+        },
+        {
+          "id": "dl-2",
+          "date": "2026-12-11",
+          "itemAr": "عطر شخصي",
+          "categoryAr": "عناية وعطور",
+          "amountHalalas": 38000,
+          "noteAr": "هدية لنفسي"
+        },
+        {
+          "id": "dl-3",
+          "date": "2026-12-15",
+          "itemAr": "عشاء مع صديقات",
+          "categoryAr": "مقاهي ومطاعم",
+          "amountHalalas": 15000,
+          "noteAr": "بلا ذنب ✓"
+        }
+      ]
+    },
+    "dreams": [
+      {
+        "id": "dr-1",
+        "priority": 1,
+        "nameAr": "سيارتي الفاخرة",
+        "category": "سيارة",
+        "currentPriceHalalas": 18000000,
+        "targetDate": "2028-03-26",
+        "allocatedHalalas": 3000000,
+        "plannedMonthlyHalalas": 250000,
+        "postponable": false
+      },
+      {
+        "id": "dr-2",
+        "priority": 2,
+        "nameAr": "كاميرتي الجديدة ومعدات التصوير",
+        "category": "تصوير ومشروع إبداعي",
+        "currentPriceHalalas": 1400000,
+        "targetDate": "2027-07-22",
+        "allocatedHalalas": 600000,
+        "plannedMonthlyHalalas": 100000,
+        "postponable": true
+      },
+      {
+        "id": "dr-3",
+        "priority": 3,
+        "nameAr": "سفرتي القادمة",
+        "category": "سفر ومتعة",
+        "currentPriceHalalas": 1200000,
+        "targetDate": "2027-09-20",
+        "allocatedHalalas": 250000,
+        "plannedMonthlyHalalas": 70000,
+        "postponable": true
+      },
+      {
+        "id": "dr-4",
+        "priority": 4,
+        "nameAr": "ذهبي ومجوهراتي",
+        "category": "ذهب ومجوهرات",
+        "currentPriceHalalas": 2500000,
+        "targetDate": "2028-06-01",
+        "allocatedHalalas": 0,
+        "plannedMonthlyHalalas": 50000,
+        "postponable": true
+      }
+    ],
+    "decisionMatrixPreset": {
+      "capitalHalalas": 30000000,
+      "annualNetReturn": 0.055,
+      "annualCashYield": 0.04,
+      "stressShockPct": -0.3,
+      "car5YrDepreciation": 0.5,
+      "photoMonthlyRoiPct": 0.025,
+      "scenarios": [
+        {
+          "id": "lux-now",
+          "nameAr": "الرفاهية الآن",
+          "carHalalas": 20000000,
+          "photoHalalas": 2000000,
+          "investHalalas": 5000000,
+          "liquidityHalalas": 3000000
+        },
+        {
+          "id": "wealth-grow",
+          "nameAr": "تنمية الثروة",
+          "carHalalas": 10000000,
+          "photoHalalas": 2000000,
+          "investHalalas": 15000000,
+          "liquidityHalalas": 3000000
+        },
+        {
+          "id": "creative-biz",
+          "nameAr": "المشروع الإبداعي",
+          "carHalalas": 10000000,
+          "photoHalalas": 7000000,
+          "investHalalas": 10000000,
+          "liquidityHalalas": 3000000
+        },
+        {
+          "id": "delay-car",
+          "nameAr": "تأجيل السيارة",
+          "carHalalas": 0,
+          "photoHalalas": 3000000,
+          "investHalalas": 22000000,
+          "liquidityHalalas": 5000000
+        }
+      ]
+    },
+    "transactions": [
+      {
+        "id": "tx-1",
+        "date": "2026-09-15",
+        "status": "posted",
+        "kind": "deposit",
+        "amountHalalas": 500000,
+        "feeHalalas": 0,
+        "noteAr": "إيداع ادخار شهري"
+      },
+      {
+        "id": "tx-2",
+        "date": "2026-09-25",
+        "status": "posted",
+        "kind": "buy",
+        "symbol": "9403.SR",
+        "units": 100,
+        "unitPriceHalalas": 5000,
+        "feeHalalas": 1000,
+        "noteAr": "شراء تجريبي لصندوق صكوك"
+      },
+      {
+        "id": "tx-3",
+        "date": "2026-10-05",
+        "status": "posted",
+        "kind": "dividend",
+        "symbol": "9403.SR",
+        "amountHalalas": 15000,
+        "feeHalalas": 0,
+        "noteAr": "توزيع نقدي دوري"
+      },
+      {
+        "id": "tx-4",
+        "date": "2026-10-17",
+        "status": "posted",
+        "kind": "sell",
+        "symbol": "9403.SR",
+        "units": 20,
+        "unitPriceHalalas": 5500,
+        "feeHalalas": 500,
+        "noteAr": "بيع جزئي تجريبي"
+      },
+      {
+        "id": "tx-5",
+        "date": "2026-10-19",
+        "status": "posted",
+        "kind": "internal_transfer",
+        "amountHalalas": 100000,
+        "feeHalalas": 0,
+        "noteAr": "تحويل داخلي بين حساباتي (لا يغيّر الثروة)"
+      }
+    ]
+  },
+  "behavioralRiskQuestions": [
+    {
+      "id": "risk-1",
+      "dimensionAr": "الشعور",
+      "questionAr": "لو صارت مئة ألف تسعين ألفاً؟",
+      "minLabelAr": "",
+      "maxLabelAr": "أحتاج البيع",
+      "demoScore": 3
+    },
+    {
+      "id": "risk-2",
+      "dimensionAr": "القدرة",
+      "questionAr": "هل يكفي الاحتياطي لو توقّف الدخل؟",
+      "minLabelAr": "",
+      "maxLabelAr": "لا",
+      "demoScore": 3
+    },
+    {
+      "id": "risk-3",
+      "dimensionAr": "الوقت",
+      "questionAr": "تقدرين تتركين المال خمس سنوات؟",
+      "minLabelAr": "",
+      "maxLabelAr": "أحتاجه قريباً",
+      "demoScore": 4
+    },
+    {
+      "id": "risk-4",
+      "dimensionAr": "السيولة",
+      "questionAr": "لو تأخر وصول المال أسبوعاً؟",
+      "minLabelAr": "",
+      "maxLabelAr": "يضايقني جداً",
+      "demoScore": 3
+    },
+    {
+      "id": "risk-5",
+      "dimensionAr": "الفهم",
+      "questionAr": "تقدرين تشرحين سبب انخفاض الصندوق؟",
+      "minLabelAr": "",
+      "maxLabelAr": "لسه أتعلم",
+      "demoScore": 2
+    },
+    {
+      "id": "risk-6",
+      "dimensionAr": "المرونة",
+      "questionAr": "تأجيل السيارة سنة يناسبكِ؟",
+      "minLabelAr": "",
+      "maxLabelAr": "مو ممكن",
+      "demoScore": 3
+    },
+    {
+      "id": "risk-7",
+      "dimensionAr": "ثبات الدخل",
+      "questionAr": "عندكِ دخل بديل يمكن الاعتماد عليه؟",
+      "minLabelAr": "",
+      "maxLabelAr": "لا",
+      "demoScore": 3
+    }
+  ],
+  "stressShocks": [
+    {
+      "id": "shock-01",
+      "nameAr": "هبوط خفيف",
+      "marketChangePct": -0.1,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-02",
+      "nameAr": "تصحيح",
+      "marketChangePct": -0.2,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-03",
+      "nameAr": "هبوط كبير",
+      "marketChangePct": -0.35,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-04",
+      "nameAr": "صدمة أسهم",
+      "marketChangePct": -0.5,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-05",
+      "nameAr": "هبوط الذهب",
+      "marketChangePct": 0.0,
+      "goldChangePct": -0.25,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-06",
+      "nameAr": "عائد صفري",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-07",
+      "nameAr": "غلاء",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.06
+    },
+    {
+      "id": "shock-08",
+      "nameAr": "مصروف مفاجئ",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 5000.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-09",
+      "nameAr": "توقف التصوير",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 1200.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-10",
+      "nameAr": "سحب طارئ",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 15000.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-11",
+      "nameAr": "سيارة",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 300000.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-12",
+      "nameAr": "عطل معدات",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 4000.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-13",
+      "nameAr": "ادخار أقل",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 0.0,
+      "monthlyIncomeDropSar": 1000.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-14",
+      "nameAr": "ستة أشهر بلا دخل",
+      "marketChangePct": 0.0,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 36000.0,
+      "monthlyIncomeDropSar": 15200.0,
+      "extraInflationPct": 0.0
+    },
+    {
+      "id": "shock-15",
+      "nameAr": "هبوط وسحب",
+      "marketChangePct": -0.3,
+      "goldChangePct": 0.0,
+      "immediateCashNeedSar": 20000.0,
+      "monthlyIncomeDropSar": 0.0,
+      "extraInflationPct": 0.0
+    }
+  ],
+  "marketCalendars": {
+    "validThrough": "2027-12-31",
+    "noteAr": "تُراجع العطل الرسمية سنوياً من تقويم تداول والبنك المركزي السعودي (ساما).",
+    "venues": {
+      "tadawul": {
+        "timezone": "Asia/Riyadh",
+        "weekendDays": [
+          5,
+          6
+        ],
+        "settlementDays": 2,
+        "cutoffLocal": "15:00",
+        "holidays": [
+          "2027-02-22",
+          "2027-09-23"
+        ]
+      },
+      "saudi_banks": {
+        "timezone": "Asia/Riyadh",
+        "weekendDays": [
+          5,
+          6
+        ],
+        "transferDays": 1,
+        "cutoffLocal": "16:00",
+        "holidays": [
+          "2027-02-22",
+          "2027-09-23"
+        ]
+      },
+      "us_markets": {
+        "timezone": "America/New_York",
+        "weekendDays": [
+          6,
+          0
+        ],
+        "settlementDays": 1,
+        "cutoffLocal": "16:00",
+        "holidays": [
+          "2027-01-01",
+          "2027-07-05",
+          "2027-12-25"
+        ]
+      }
+    }
+  },
+  "auditTestFixtures": [
+    {
+      "id": "TEST_A",
+      "desc": "10k initial, 0 monthly, 12k trip (2k reserved)",
+      "expected": {
+        "gapSar": 10000,
+        "fundedMonthlySar": 0
+      }
+    },
+    {
+      "id": "TEST_B",
+      "desc": "50k initial, 1k/mo, 20k gold in 12m (5k reserved)",
+      "expected": {
+        "requiredMonthlySar": 1250,
+        "shortfallSar": 3000
+      }
+    },
+    {
+      "id": "TEST_C",
+      "desc": "100k initial, 2k/mo, 300k car in 24m",
+      "expected": {
+        "cashAtDateSar": 148000,
+        "gapSar": 152000,
+        "requiredAnnualReturnPct": 50.64,
+        "unrealisticReturnFlag": true
+      }
+    },
+    {
+      "id": "TEST_D",
+      "desc": "200k initial, 3k/mo, 25k camera (15k) + 40k travel (20k)",
+      "expected": {
+        "totalReservedSar": 35000,
+        "travelFundedFull": false
+      }
+    },
+    {
+      "id": "TEST_E",
+      "desc": "500k initial, 0/mo, 3k/mo withdrawal, 0% return",
+      "expected": {
+        "balanceMonth12Sar": 464000,
+        "depletionMonth": 167
+      }
+    },
+    {
+      "id": "TEST_F",
+      "desc": "0 initial, 2k/mo for 12m at 0% and 5% effective",
+      "expected": {
+        "zeroReturnSar": 24000,
+        "fivePctReturnSar": 24545.16
+      }
+    },
+    {
+      "id": "TEST_G",
+      "desc": "50k available, two dreams requesting 45k then 40k",
+      "expected": {
+        "dream1ReservedSar": 45000,
+        "dream2ReservedSar": 5000,
+        "freeCashSar": 0
+      }
+    },
+    {
+      "id": "TEST_H",
+      "desc": "100k invested, 0 cash, -30% drop + 20k immediate need",
+      "expected": {
+        "postDropValueSar": 70000,
+        "immediateLiquidityDeficitSar": 20000
+      }
+    },
+    {
+      "id": "TEST_I",
+      "desc": "50k 100% reserved for near-term goal",
+      "expected": {
+        "freeCashSar": 0,
+        "growthAllocationSar": 0
+      }
+    },
+    {
+      "id": "TEST_J",
+      "desc": "15k withdrawal request vs 10k settled source",
+      "expected": {
+        "singleSourceCovers": false,
+        "gapSar": 5000
+      }
+    },
+    {
+      "id": "TEST_K",
+      "desc": "v2.0 Dynamic dream category reallocation (row move)",
+      "expected": {
+        "photoBucketUsesCategoryTag": true
+      }
+    },
+    {
+      "id": "TEST_L",
+      "desc": "v2.0 Cascading purchase impact across prioritized dreams",
+      "expected": {
+        "calculatesPerDreamDelayMonths": true
+      }
+    },
+    {
+      "id": "TEST_M",
+      "desc": "v2.0 Dalai Wallet 12-month rollover (2000 + 900 - 650)",
+      "expected": {
+        "availableNowSar": 2250,
+        "after3MonthsNoSpendSar": 4950
+      }
+    },
+    {
+      "id": "TEST_N",
+      "desc": "v2.0 4-Scenario Decision Matrix 300k budget parity",
+      "expected": {
+        "allScenariosMatchBudget": true,
+        "delayCar10YrSar": 470791.78
+      }
+    },
+    {
+      "id": "TEST_O",
+      "desc": "v2.0 Mixed Saudi/US settlement calendar holiday shift",
+      "expected": {
+        "respectsBothWeekends": true
+      }
+    },
+    {
+      "id": "TEST_P",
+      "desc": "v2.0 Stale price quote blocks exact unit auto-sizing",
+      "expected": {
+        "unitSizingBlocked": true
+      }
+    }
+  ]
+}
