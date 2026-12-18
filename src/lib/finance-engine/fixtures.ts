@@ -2,6 +2,7 @@
 import raw from "@/data/kit/demo-vault-and-tests.json";
 import type { VenueCalendar } from "./calendar";
 import { categoryFromArabic, type Dream } from "./dreams";
+import type { LedgerEvent } from "./ledger";
 import { fromJsonHalalas } from "./money";
 
 export const KIT = raw;
@@ -40,4 +41,34 @@ export function kitCalendar(
     validFrom,
     validThrough: raw.marketCalendars.validThrough,
   };
+}
+
+/** Demo investment-account ledger: small synthetic opening cash (SAR 1,000) + the kit events. */
+export const DEMO_LEDGER_OPENING = fromJsonHalalas(100_000);
+
+export function demoLedgerEvents(): LedgerEvent[] {
+  const H = fromJsonHalalas;
+  return raw.demoVault.transactions.map((t): LedgerEvent => {
+    const base = { id: t.id, idempotencyKey: t.id, date: t.date };
+    if (t.kind === "buy" || t.kind === "sell")
+      return {
+        ...base,
+        kind: t.kind,
+        symbol: t.symbol!,
+        units: String(t.units),
+        unitPrice: H(t.unitPriceHalalas!),
+        fee: H(t.feeHalalas),
+      };
+    if (t.kind === "dividend")
+      return { ...base, kind: "dividend", symbol: t.symbol!, amount: H(t.amountHalalas!) };
+    if (t.kind === "internal_transfer")
+      return {
+        ...base,
+        kind: "internal_transfer",
+        amount: H(t.amountHalalas!),
+        from: "الحساب الجاري",
+        to: "حساب الادخار",
+      };
+    return { ...base, kind: "deposit", amount: H(t.amountHalalas!) };
+  });
 }

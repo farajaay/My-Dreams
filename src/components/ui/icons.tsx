@@ -95,3 +95,8 @@ export const IconCheck = (p: P) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </svg>
 );
+export const IconRefresh = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" />
+  </svg>
+);

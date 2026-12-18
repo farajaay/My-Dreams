@@ -1,4 +1,4 @@
-import { ModeToggle, PrivacyToggle, VaultSwitcher } from "./HeaderControls";
+import { ModeToggle, PrivacyToggle, RefreshDataButton, VaultSwitcher } from "./HeaderControls";
 
 export function AppHeader() {
   return (
@@ -22,6 +22,7 @@ export function AppHeader() {
           <ModeToggle />
           <PrivacyToggle />
           <VaultSwitcher />
+          <RefreshDataButton />
         </div>
       </div>
       <div

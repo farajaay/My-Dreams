@@ -17,3 +17,4 @@ export * from "./car";
 export * from "./gold";
 export * from "./photography";
 export * from "./overview";
+export * from "./portfolio";

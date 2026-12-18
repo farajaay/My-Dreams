@@ -117,6 +117,7 @@ export const HUBS: Hub[] = [
     sections: [
       {
         id: "ledger",
+        href: "/portfolio/ledger",
         title: "سجل عملياتي",
         term: "Transaction Ledger",
         summary: "١٦ نوع عملية، بلا عدّ مزدوج للتحويلات الداخلية، وتصحيح آمن بالعكس.",
@@ -125,6 +126,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "holdings",
+        href: "/portfolio/holdings",
         title: "محفظتي والأداء",
         term: "Portfolio & XIRR",
         summary: "الحيازات والأوزان والأرباح المحققة وغير المحققة، والعائد الحقيقي.",
@@ -133,6 +135,7 @@ export const HUBS: Hub[] = [
       },
       {
         id: "dca",
+        href: "/portfolio/dca",
         title: "متى وكم أشتري؟",
         term: "DCA & Sizing",
         summary: "دفعة واحدة أو شراء تدريجي، مع منع التحديد الدقيق عند سعر قديم.",
@@ -142,12 +145,22 @@ export const HUBS: Hub[] = [
       },
       {
         id: "liquidity",
+        href: "/portfolio/liquidity",
         title: "متى أسحب فلوسي؟",
         term: "Settlement Calendar",
         summary: "«أحتاج مبلغاً بتاريخ معيّن» — نحسب آخر موعد للبيع مع التسوية والعطل.",
         milestone: 4,
         sheets: "27",
         deepOnly: true,
+      },
+      {
+        id: "products",
+        href: "/portfolio/products",
+        title: "دليل الأدوات الموثّقة",
+        term: "Product Registry",
+        summary: "٢٠ أداة متوافقة بروابط رسمية فقط، مع حالة التوثيق وفحص الروابط.",
+        milestone: 4,
+        sheets: "13–15",
       },
     ],
   },

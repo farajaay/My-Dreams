@@ -1,15 +1,14 @@
-# Next session — Milestone 4: live market data, product registry, ledger
+# Next session — Milestone 5: learn & choose
 
-M1–M3 are done (see README status). Kit data: `src/data/kit/`. Engine: `src/lib/finance-engine/` (calendar, quotes,
-ledger, xirr already tested).
+M1–M4 done (README status). Kit data in `src/data/kit/`: `academy-lessons.json`, `financial-glossary.json`,
+`guides-and-safety.json`, `saudi-products.json` (`wizardConfig`, `starterPaths`, `verifiedSources`).
+Reference logic: `docs/starter-kit/finance-wizard.ts.txt` (adapt, do not trust as-is).
 
-1. `/api/quotes` route (server only, `/api` is skipped by the service worker): provider adapter behind env keys in
-   `.env.example`; on failure return `status: "missing"` — never `price: 0` (D16). Age-based staleness via `isQuoteStale`.
-2. Header «تحديث البيانات» button (D6) wired to the route, with last-updated time per symbol.
-3. Product registry page in `/portfolio` from `saudi-products.json`: status badges (verified/estimated/missing), official
-   links via `ExternalLink` only, link-check workflow (owner marks “checked on date”).
-4. Ledger UI: append-only buys/sells/dividends with reversals, average cost, realized/unrealized, XIRR card.
-5. DCA planner + settlement calendar (`arrivalFrom`, `latestSubmission`; `CalendarExpiredError` → visible notice).
-6. Exact unit sizing blocked when a quote is stale (`sizeOrder`).
-7. E2E for each flow; keep `npm run lint && npm run typecheck && npm run format:check && npm test && npm run build &&
-npm run test:e2e` green.
+1. Fund-selection wizard (`/learn/wizard`): 4 questions from `wizardConfig`; rank registry products by horizon,
+   rigid deadline, risk comfort; explain every ranking reason; disclaimer; link to `/portfolio/products`.
+2. Academy (`/learn/academy`): 26 lessons with progress stored in the vault doc; starter vs deep content.
+3. Guides (`/learn/guides`): step-by-step account/fund guides with official links via `ExternalLink` only.
+4. Scam shield (`/learn/scam`): red-flag checklist + «هل هذا احتيال؟» quick check; never asks for credentials.
+5. Glossary (`/learn/glossary`): searchable (Arabic digit/diacritic-insensitive), linked from terms in tools.
+6. Roadmap (`/learn/roadmap`): starter paths with progress.
+7. Hub hrefs for each section, e2e per page, 360px overflow list updated; keep lint/typecheck/format/test/build/e2e green.

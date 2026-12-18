@@ -1,7 +1,11 @@
 "use client";
 
 import { setPrefs, usePrefs } from "@/lib/prefs/store";
-import { IconEye, IconEyeOff, IconUser } from "@/components/ui/icons";
+import { useEffect, useState } from "react";
+import { IconEye, IconEyeOff, IconRefresh, IconUser } from "@/components/ui/icons";
+import { REFRESH_MESSAGE, refreshQuotes } from "@/lib/market/client";
+import { localizeDigits } from "@/lib/format/numbers";
+import { usePortfolio } from "@/lib/vault/usePortfolio";
 
 export function ModeToggle() {
   const { mode } = usePrefs();
@@ -65,5 +69,52 @@ export function VaultSwitcher() {
       <IconUser className="text-champagne" />
       <span>{isDemo ? "تجربة خيالية" : "مساحتي الخاصة"}</span>
     </button>
+  );
+}
+
+/** «تحديث البيانات»: refreshes read-only prices for what this vault holds. Never trades. */
+export function RefreshDataButton() {
+  const p = usePortfolio();
+  const { numerals } = usePrefs();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => {
+    if (!msg) return;
+    const t = setTimeout(() => setMsg(null), 8000);
+    return () => clearTimeout(t);
+  }, [msg]);
+  const symbols = p.status === "ready" ? (p.marked?.holdings.map((h) => h.symbol) ?? []) : [];
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        disabled={busy || p.status !== "ready"}
+        onClick={async () => {
+          if (p.status !== "ready") return;
+          setBusy(true);
+          const out = await refreshQuotes(p.id, symbols);
+          setBusy(false);
+          setMsg(
+            out.kind === "done"
+              ? `حُدّث ${localizeDigits(String(out.updated), numerals)} سعر.`
+              : REFRESH_MESSAGE[out.kind],
+          );
+        }}
+        className="tap inline-flex items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/15 disabled:opacity-60"
+      >
+        <IconRefresh className={`text-champagne ${busy ? "motion-safe:animate-spin" : ""}`} />
+        <span>{busy ? "جارٍ التحديث…" : "تحديث البيانات"}</span>
+      </button>
+      <p
+        role="status"
+        className={
+          msg
+            ? "absolute end-0 top-full z-20 mt-2 w-72 rounded-xl bg-silk p-3 text-sm text-ink shadow-[var(--shadow-lift)]"
+            : "sr-only"
+        }
+      >
+        {msg}
+      </p>
+    </div>
   );
 }

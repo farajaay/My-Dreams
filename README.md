@@ -13,8 +13,8 @@ An Arabic-first, right-to-left, **local-first** Progressive Web App that turns t
 | 1         | Foundation, design system, PWA shell, 5 hubs, privacy blur, starter/deep modes, demo vs personal vault | ✅ done |
 | 2         | Pure finance engine (`src/lib/finance-engine`) + audit fixtures A–P                                    | next    |
 | 3         | Dashboard charts, onboarding, dreams, enjoyment wallet, purchase & decision labs                       | ✅ done |
-| 4         | Market quotes API, product registry, ledger, XIRR, DCA, settlement calendar                            | next    |
-| 5         | Fund-selection wizard, 26 lessons, guides, scam shield, glossary, roadmap                              | planned |
+| 4         | Market quotes API, product registry, ledger, XIRR, DCA, settlement calendar                            | ✅ done |
+| 5         | Fund-selection wizard, 26 lessons, guides, scam shield, glossary, roadmap                              | next    |
 | 6         | Profile, allocation, FI lab, stress lab, Excel bridge, encrypted backup, polish                        | planned |
 
 ## Stack
@@ -44,7 +44,8 @@ Environment variables are **optional** — see `.env.example`. The app runs full
 ## Deploy (Vercel)
 
 1. Import the repository in Vercel (framework: Next.js, no settings needed).
-2. Optionally add the market-data keys from `.env.example` (Milestone 4).
+2. Optionally add `TWELVE_DATA_API_KEY` (server-only) to enable «تحديث البيانات». Without it the app works fully
+   with dated manual prices; the quotes route answers `missing`, never a fake price.
 3. Supabase sync is feature-flagged off; it is never required.
 
 On iPhone: open the site in Safari → Share → «إضافة إلى الشاشة الرئيسية».

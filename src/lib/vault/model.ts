@@ -1,5 +1,12 @@
 /** Vault document: everything one vault knows. Stored as a single versioned record per vault. */
-import { KIT, demoDreams } from "@/lib/finance-engine/fixtures";
+import {
+  DEMO_LEDGER_OPENING,
+  KIT,
+  demoDreams,
+  demoLedgerEvents,
+} from "@/lib/finance-engine/fixtures";
+import type { LedgerEvent } from "@/lib/finance-engine/ledger";
+import type { Quote } from "@/lib/finance-engine/quotes";
 import { fromJsonHalalas, type Halalas } from "@/lib/finance-engine/money";
 import type { OverviewDream, OverviewProfile } from "@/lib/finance-engine/overview";
 import type { VaultId } from "@/lib/prefs/store";
@@ -20,8 +27,19 @@ export interface VaultProfile extends OverviewProfile {
   annualInflation: string;
 }
 
+export type StoredEvent = LedgerEvent & { note?: string; createdAt: string };
+
+export interface StoredQuote extends Quote {
+  kind: "live" | "manual";
+}
+
+export interface LinkCheck {
+  checkedAt: string;
+  result: "ok" | "broken" | "changed";
+}
+
 export interface VaultDoc {
-  schema: 1;
+  schema: 2;
   vaultId: VaultId;
   revision: number;
   updatedAt: string;
@@ -30,6 +48,24 @@ export interface VaultDoc {
   dreams: OverviewDream[];
   wallet: { startMonth: string; openingRollover: Halalas; purchases: WalletPurchase[] } | null;
   personality: Record<string, number>;
+  /** Investment-account ledger (append-only; corrections are reversal events). */
+  ledger: { opening: Halalas; events: StoredEvent[] };
+  quotes: Record<string, StoredQuote>;
+  linkChecks: Record<string, LinkCheck>;
+}
+
+/** Brings any stored document up to the current schema without touching existing data. */
+export function normalizeVault(
+  doc: Omit<VaultDoc, "schema" | "ledger" | "quotes" | "linkChecks"> &
+    Partial<Pick<VaultDoc, "ledger" | "quotes" | "linkChecks">> & { schema: number },
+): VaultDoc {
+  return {
+    ...doc,
+    schema: 2,
+    ledger: doc.ledger ?? { opening: 0n as Halalas, events: [] },
+    quotes: doc.quotes ?? {},
+    linkChecks: doc.linkChecks ?? {},
+  };
 }
 
 export function emptyProfile(): VaultProfile {
@@ -53,7 +89,7 @@ export function emptyProfile(): VaultProfile {
 
 export function emptyVault(id: VaultId, now: string): VaultDoc {
   return {
-    schema: 1,
+    schema: 2,
     vaultId: id,
     revision: 0,
     updatedAt: now,
@@ -62,6 +98,9 @@ export function emptyVault(id: VaultId, now: string): VaultDoc {
     dreams: [],
     wallet: null,
     personality: {},
+    ledger: { opening: 0n as Halalas, events: [] },
+    quotes: {},
+    linkChecks: {},
   };
 }
 
@@ -71,7 +110,7 @@ export function demoVault(now: string): VaultDoc {
   const w = KIT.demoVault.dalaiWallet;
   const H = fromJsonHalalas;
   return {
-    schema: 1,
+    schema: 2,
     vaultId: "demo",
     revision: 0,
     updatedAt: now,
@@ -110,5 +149,20 @@ export function demoVault(now: string): VaultDoc {
       })),
     },
     personality: Object.fromEntries(KIT.behavioralRiskQuestions.map((q) => [q.id, q.demoScore])),
+    ledger: {
+      opening: DEMO_LEDGER_OPENING,
+      events: demoLedgerEvents().map((e) => ({ ...e, createdAt: `${e.date}T12:00:00.000Z` })),
+    },
+    quotes: {
+      "9403.SR": {
+        symbol: "9403.SR",
+        price: "54",
+        currency: "SAR",
+        observedAt: "2026-10-19T12:00:00.000Z",
+        source: "سعر تجريبي من الملف الخيالي",
+        kind: "manual",
+      },
+    },
+    linkChecks: {},
   };
 }

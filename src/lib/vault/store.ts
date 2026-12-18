@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { usePrefs, type VaultId } from "@/lib/prefs/store";
 import { openVault } from "./db";
-import { demoVault, emptyVault, type VaultDoc } from "./model";
+import { demoVault, emptyVault, normalizeVault, type VaultDoc } from "./model";
 
 type Entry =
   { status: "loading" } | { status: "ready"; doc: VaultDoc } | { status: "error"; message: string };
@@ -16,7 +16,7 @@ const emit = () => listeners.forEach((l) => l());
 export async function loadVault(id: VaultId): Promise<VaultDoc> {
   const db = await openVault(id);
   const row = await db.docs.get("state");
-  if (row) return row.doc;
+  if (row) return normalizeVault(row.doc);
   const now = new Date().toISOString();
   const doc = id === "demo" ? demoVault(now) : emptyVault(id, now);
   await db.docs.put({ key: "state", doc });
