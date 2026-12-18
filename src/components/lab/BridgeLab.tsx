@@ -53,8 +53,21 @@ export function BridgeLab() {
       doc: null,
     },
   );
+  const header = (
+    <PageHeader
+      title="استيراد وتصدير إكسل والنسخ الاحتياطي"
+      term="Excel 2.0 Bridge & Backup"
+      back={LAB_BACK}
+      intro="بياناتكِ تبقى على جهازكِ. التصدير والنسخ يتمّان داخل المتصفح، ولا يُرسل شيء لأي خادم."
+    />
+  );
   if (entry.status !== "ready")
-    return <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>;
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const doc = entry.doc;
   const n = (x: number) => localizeDigits(String(x), numerals);
   const say = (tone: "ok" | "err", text: string) => setMsg({ tone, text });
@@ -139,12 +152,7 @@ export function BridgeLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="استيراد وتصدير إكسل والنسخ الاحتياطي"
-        term="Excel 2.0 Bridge & Backup"
-        back={LAB_BACK}
-        intro="بياناتكِ تبقى على جهازكِ. التصدير والنسخ يتمّان داخل المتصفح، ولا يُرسل شيء لأي خادم."
-      />
+      {header}
       <div aria-live="polite">
         {msg && (
           <Notice

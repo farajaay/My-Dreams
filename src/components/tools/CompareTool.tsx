@@ -242,7 +242,11 @@ export function CompareTool() {
           <Section title="الثروة المالية عبر الزمن">
             <div className="money h-72 w-full" dir="ltr" aria-hidden>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chart} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
+                <BarChart
+                  accessibilityLayer={false}
+                  data={chart}
+                  margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
+                >
                   <CartesianGrid vertical={false} stroke="#E6DAC8" />
                   <XAxis
                     dataKey="label"

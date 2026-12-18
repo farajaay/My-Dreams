@@ -55,7 +55,28 @@ export function DcaTool() {
   const [product, setProduct] = useState(ledgerSymbol(listed[0]!));
   const [every, setEvery] = useState<"1" | "2" | "3">("1");
   const [v, setV] = useState({ total: "", tranches: "6", start: todayRiyadh(), feeRate: "0.15" });
-  if (p.status !== "ready") return <VaultGate loading={p.status === "loading"}>{null}</VaultGate>;
+  const header = (
+    <>
+      <PageHeader
+        glossary="الشراء الدوري"
+        title="متى وكم أشتري؟"
+        term="DCA & Sizing"
+        back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
+        intro="دفعة واحدة أم شراء تدريجي؟ نوزّع المبلغ بدقة الهللة، ونحسب عدد الوحدات فقط عند وجود سعر حديث."
+      />
+      <Notice tone="whisper" title="لا أحد يعرف اتجاه السوق">
+        الدفعة الواحدة تعرّض المبلغ كله للسوق مبكراً، والشراء التدريجي يوزّع سعر الدخول ويخفف الندم. لا
+        نتنبأ أيهما سيكون أفضل — اختاري ما يريحكِ وتلتزمين به.
+      </Notice>
+    </>
+  );
+  if (p.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={p.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
 
   const r = parseAll(SPEC, v);
   const d = r.data;
@@ -82,17 +103,7 @@ export function DcaTool() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        glossary="الشراء الدوري"
-        title="متى وكم أشتري؟"
-        term="DCA & Sizing"
-        back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
-        intro="دفعة واحدة أم شراء تدريجي؟ نوزّع المبلغ بدقة الهللة، ونحسب عدد الوحدات فقط عند وجود سعر حديث."
-      />
-      <Notice tone="whisper" title="لا أحد يعرف اتجاه السوق">
-        الدفعة الواحدة تعرّض المبلغ كله للسوق مبكراً، والشراء التدريجي يوزّع سعر الدخول ويخفف الندم. لا
-        نتنبأ أيهما سيكون أفضل — اختاري ما يريحكِ وتلتزمين به.
-      </Notice>
+      {header}
       <Section title="المدخلات">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <SelectField

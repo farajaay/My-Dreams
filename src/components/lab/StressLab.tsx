@@ -62,7 +62,22 @@ export function StressLab() {
   >({
     status: "idle",
   });
-  if (v.status !== "ready") return <VaultGate loading={v.status === "loading"}>{null}</VaultGate>;
+  const header = (
+    <PageHeader
+      title="مختبر «ماذا لو؟»"
+      term="15-Shock Stress Lab"
+      back={LAB_BACK}
+      glossary="التقلب"
+      intro="خمس عشرة صدمة افتراضية، ومن أين ستُغطّى كل حاجة بالترتيب: النقد الحر، ثم الدلع، ثم الأحلام، ثم الاحتياطي، ثم البيع."
+    />
+  );
+  if (v.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={v.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const { doc, overview: o } = v;
   const ctx = {
     gold: doc.profile.gold,
@@ -115,13 +130,7 @@ export function StressLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="مختبر «ماذا لو؟»"
-        term="15-Shock Stress Lab"
-        back={LAB_BACK}
-        glossary="التقلب"
-        intro="خمس عشرة صدمة افتراضية، ومن أين ستُغطّى كل حاجة بالترتيب: النقد الحر، ثم الدلع، ثم الأحلام، ثم الاحتياطي، ثم البيع."
-      />
+      {header}
 
       <Section title="الصدمات الخمس عشرة">
         <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-taupe">
@@ -314,6 +323,7 @@ export function StressLab() {
                 <div className="money h-56 w-full sm:h-64" dir="ltr" aria-hidden>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart
+                      accessibilityLayer={false}
                       data={sim.r.years.map((y, i) => ({
                         y: localizeDigits(String(y), numerals),
                         p10: sim.r.p10[i],

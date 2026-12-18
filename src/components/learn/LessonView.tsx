@@ -41,18 +41,26 @@ export function LessonView({ id }: { id: string }) {
   const ic = l.interactiveCalc;
   const result = calc(input, ic.operator, ic.factor);
   const opAr = { "+": "+", "-": "−", "*": "×", "/": "÷" }[ic.operator] ?? ic.operator;
+  const header = (
+    <PageHeader
+      title={l.titleAr}
+      term={mode === "deep" ? l.titleEn : undefined}
+      back={{ href: "/learn/academy", label: "أكاديميتي المالية" }}
+      intro={`${l.chapterTitleAr} • الدرس ${localizeDigits(String(l.order), numerals)} • ${localizeDigits(String(l.estimatedMinutes), numerals)} دقائق`}
+    />
+  );
   if (entry.status !== "ready")
-    return <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>;
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const doneOn = entry.doc.learning.lessons[l.id];
 
   return (
     <article className="flex flex-col gap-6">
-      <PageHeader
-        title={l.titleAr}
-        term={mode === "deep" ? l.titleEn : undefined}
-        back={{ href: "/learn/academy", label: "أكاديميتي المالية" }}
-        intro={`${l.chapterTitleAr} • الدرس ${localizeDigits(String(l.order), numerals)} • ${localizeDigits(String(l.estimatedMinutes), numerals)} دقائق`}
-      />
+      {header}
       <Section title="ببساطة">
         <p className="text-lg">{l.simpleExplanationAr}</p>
         <p className="mt-2 text-taupe">تشبيه: {l.analogyAr}</p>

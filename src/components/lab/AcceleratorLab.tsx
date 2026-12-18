@@ -26,7 +26,22 @@ export function AcceleratorLab() {
   const { numerals } = usePrefs();
   const [extra, setExtra] = useState("500");
   const [rev, setRev] = useState({ target: "", reserved: "", monthly: "", months: "24" });
-  if (v.status !== "ready") return <VaultGate loading={v.status === "loading"}>{null}</VaultGate>;
+  const header = (
+    <PageHeader
+      title="كيف أنمّي فلوسي؟"
+      term="Wealth Accelerator"
+      back={LAB_BACK}
+      glossary="فجوة التمويل"
+      intro="أقوى رافعة بيدكِ هي الادخار الإضافي، لا العائد المتوقع. شاهدي كم شهراً يختصر كل ريال إضافي."
+    />
+  );
+  if (v.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={v.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const ex = parseMoney(extra);
   const m = (n: number | null) => (n === null ? "لا يكتمل بلا ادخار شهري" : monthsAr(n, numerals));
   const r = parseAll(SPEC, rev);
@@ -45,13 +60,7 @@ export function AcceleratorLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="كيف أنمّي فلوسي؟"
-        term="Wealth Accelerator"
-        back={LAB_BACK}
-        glossary="فجوة التمويل"
-        intro="أقوى رافعة بيدكِ هي الادخار الإضافي، لا العائد المتوقع. شاهدي كم شهراً يختصر كل ريال إضافي."
-      />
+      {header}
       <Section title="ريالات إضافية لكل حلم">
         <Field
           className="mb-4 max-w-xs"

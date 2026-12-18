@@ -55,7 +55,7 @@ function Card({
     <li className="card flex flex-col gap-3 p-5" data-testid="product-card">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="text-lg font-bold text-ink">{p.nameAr}</h3>
+          <h2 className="text-lg font-bold text-ink">{p.nameAr}</h2>
           <p className="text-sm text-taupe">
             {p.providerAr} • {p.typeLabelAr}
           </p>
@@ -141,8 +141,21 @@ export function ProductsRegistry() {
   const { numerals } = usePrefs();
   const [cat, setCat] = useState("all");
   const [risk, setRisk] = useState("5");
+  const header = (
+    <PageHeader
+      title="دليل الأدوات الموثّقة"
+      term="Product Registry"
+      back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
+      intro={`${localizeDigits(String(PRODUCTS.length), numerals)} أداة سعودية وعالمية متوافقة، بروابط رسمية فقط. آخر توثيق شامل: ${formatDateAr(REGISTRY_VERIFIED_AT, numerals)}.`}
+    />
+  );
   if (entry.status !== "ready")
-    return <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>;
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const cats = [...new Set(PRODUCTS.map((p) => p.category))];
   const shown = PRODUCTS.filter(
     (p) => (cat === "all" || p.category === cat) && p.riskLevel <= Number(risk),
@@ -154,12 +167,7 @@ export function ProductsRegistry() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="دليل الأدوات الموثّقة"
-        term="Product Registry"
-        back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
-        intro={`${localizeDigits(String(PRODUCTS.length), numerals)} أداة سعودية وعالمية متوافقة، بروابط رسمية فقط. آخر توثيق شامل: ${formatDateAr(REGISTRY_VERIFIED_AT, numerals)}.`}
-      />
+      {header}
       <Notice tone="whisper">
         للمقارنة والفهم فقط، وليست توصية شراء. قبل أي قرار افتحي الصفحة الرسمية واقرئي أحدث نشرة
         شروط وأحكام. إذا وجدتِ رابطاً لا يعمل أو معلومة تغيّرت، سجّليها هنا — لا نصحّح بيانات المنتج

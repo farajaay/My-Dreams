@@ -17,18 +17,26 @@ const JOURNEY = GUIDES.firstYearJourney;
 export function RoadmapView() {
   const { entry, id } = useVault();
   const { numerals } = usePrefs();
+  const header = (
+    <PageHeader
+      title="خارطة طريقي"
+      term="Roadmap"
+      back={{ href: "/learn", label: "تعلّمي واختاري" }}
+      intro="ثلاثة مسارات بحسب موعد حلمكِ، ورحلة سنة أولى: مهارة واحدة كل شهر."
+    />
+  );
   if (entry.status !== "ready")
-    return <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>;
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const done = entry.doc.learning.journey;
   const count = JOURNEY.filter((m) => done[String(m.month)]).length;
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="خارطة طريقي"
-        term="Roadmap"
-        back={{ href: "/learn", label: "تعلّمي واختاري" }}
-        intro="ثلاثة مسارات بحسب موعد حلمكِ، ورحلة سنة أولى: مهارة واحدة كل شهر."
-      />
+      {header}
       <Section title="مسارات البداية">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {STARTER_PATHS.map((p) => (

@@ -35,7 +35,22 @@ export function IncomeLab() {
   const v = useOverview();
   const { numerals } = usePrefs();
   const [edit, setEdit] = useState<Partial<Record<keyof typeof SPEC, string>>>({});
-  if (v.status !== "ready") return <VaultGate loading={v.status === "loading"}>{null}</VaultGate>;
+  const header = (
+    <PageHeader
+      title="راتبي من استثماراتي"
+      term="Income & FI Lab"
+      back={LAB_BACK}
+      glossary="الاستقلال المالي"
+      intro="كم أحتاج من رأس مال ليصرف لي دخلاً شهرياً ثابتاً بقيمة اليوم، وكم يغطي ما عندي الآن؟"
+    />
+  );
+  if (v.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={v.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const p = v.doc.profile;
   const vals: Record<keyof typeof SPEC, string> = {
     target: "",
@@ -70,13 +85,7 @@ export function IncomeLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="راتبي من استثماراتي"
-        term="Income & FI Lab"
-        back={LAB_BACK}
-        glossary="الاستقلال المالي"
-        intro="كم أحتاج من رأس مال ليصرف لي دخلاً شهرياً ثابتاً بقيمة اليوم، وكم يغطي ما عندي الآن؟"
-      />
+      {header}
       <Section title="المدخلات">
         <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-taupe">
           <AssumptionTag /> العائد والتضخم افتراضاتكِ أنتِ؛ نحسب بالعائد الحقيقي (بعد التضخم).

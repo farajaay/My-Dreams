@@ -21,7 +21,22 @@ export function ProfileLab() {
   const [draft, setDraft] = useState<Record<string, number> | null>(null);
   const [saved, setSaved] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
-  if (v.status !== "ready") return <VaultGate loading={v.status === "loading"}>{null}</VaultGate>;
+  const header = (
+    <PageHeader
+      title="شخصيتي المالية"
+      term="Risk & Capacity Profile"
+      back={LAB_BACK}
+      glossary="المخاطرة"
+      intro="راحتكِ النفسية مع تقلّب السوق، وقدرتكِ الفعلية على التحمّل — ونعتمد دائماً الأحوط بينهما."
+    />
+  );
+  if (v.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={v.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
 
   const { doc, overview: o } = v;
   const scores = draft ?? doc.personality;
@@ -39,13 +54,7 @@ export function ProfileLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="شخصيتي المالية"
-        term="Risk & Capacity Profile"
-        back={LAB_BACK}
-        glossary="المخاطرة"
-        intro="راحتكِ النفسية مع تقلّب السوق، وقدرتكِ الفعلية على التحمّل — ونعتمد دائماً الأحوط بينهما."
-      />
+      {header}
 
       <Section title="النتيجة">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -129,7 +138,7 @@ export function ProfileLab() {
       </Section>
 
       <Section title="بياناتي الأساسية">
-        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Stat label="النقد المؤكد">
             <MaybeMoney value={p.confirmedCash} size="sm" />
           </Stat>
@@ -148,7 +157,7 @@ export function ProfileLab() {
           <Stat label="الديون">
             <MaybeMoney value={p.debt} size="sm" />
           </Stat>
-        </dl>
+        </div>
         <div className="mt-4">
           {v.id === "personal" ? (
             <Link href="/start" className={btn.secondary}>

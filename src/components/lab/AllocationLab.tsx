@@ -63,7 +63,22 @@ export function AllocationLab() {
       ) as Record<AssetClass, Str<ClassAssumption>>,
   );
   const [monthlyIn, setMonthlyIn] = useState<string | null>(null);
-  if (v.status !== "ready") return <VaultGate loading={v.status === "loading"}>{null}</VaultGate>;
+  const header = (
+    <PageHeader
+      title="كيف أوزع فلوسي؟"
+      term="Allocation Engine"
+      back={LAB_BACK}
+      glossary="توزيع الأصول"
+      intro="أين يجلس كل ريال اليوم، وكيف تبدو أربع طرق لتوزيع المال القابل للنمو — مقارنة تعليمية، لا توصية ولا تنفيذ."
+    />
+  );
+  if (v.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={v.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
 
   const { doc, overview: o } = v;
   const buckets = nineBuckets(o, doc.profile.gold, doc.profile.debt);
@@ -116,13 +131,7 @@ export function AllocationLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="كيف أوزع فلوسي؟"
-        term="Allocation Engine"
-        back={LAB_BACK}
-        glossary="توزيع الأصول"
-        intro="أين يجلس كل ريال اليوم، وكيف تبدو أربع طرق لتوزيع المال القابل للنمو — مقارنة تعليمية، لا توصية ولا تنفيذ."
-      />
+      {header}
 
       <Section title="السلال التسع اليوم">
         {positive.length > 0 ? (

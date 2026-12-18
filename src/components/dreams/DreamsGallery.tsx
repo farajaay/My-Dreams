@@ -22,7 +22,13 @@ export function DreamsGallery() {
   const st = useOverview();
   const { numerals, mode } = usePrefs();
   const [editing, setEditing] = useState<string | "new" | null>(null);
-  if (st.status !== "ready") return <VaultGate loading>{null}</VaultGate>;
+  // Reserve roughly the gallery's height while the vault opens, so the tools below do not jump.
+  if (st.status !== "ready")
+    return (
+      <div className="min-h-[70vh]">
+        <VaultGate loading>{null}</VaultGate>
+      </div>
+    );
   const { doc, overview: o, id } = st;
   const active = [...doc.dreams]
     .filter((d) => !d.achievedAt)
