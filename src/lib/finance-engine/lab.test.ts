@@ -3,7 +3,9 @@ import { demoVault } from "@/lib/vault/model";
 import { KIT } from "./fixtures";
 import {
   accelerate,
+  allocationDrift,
   applyShock,
+  CATEGORY_CLASS,
   compareStrategy,
   incomePlan,
   nineBuckets,
@@ -180,5 +182,54 @@ describe("simulate", () => {
     const flat = simulate({ ...base, annualReturn: 0, annualVol: 0, runs: 3 });
     expect(flat.finalP50).toBeCloseTo(16000, 6);
     expect(flat.probLoss).toBe(0);
+  });
+});
+
+describe("allocationDrift", () => {
+  const v = (cash: number, sukuk: number, equity: number, gold: number) => ({
+    cash: sar(cash),
+    sukuk: sar(sukuk),
+    equity: sar(equity),
+    gold: sar(gold),
+  });
+
+  it("is within band when the mix matches the target", () => {
+    const r = allocationDrift(v(25, 35, 30, 10), PRESET_WEIGHTS.balanced)!;
+    expect(r.within).toBe(true);
+    expect(r.maxGap.toString()).toBe("0");
+    expect(r.total).toBe(sar(100));
+  });
+
+  it("flags classes outside the ±5 point band, with signed gaps", () => {
+    const r = allocationDrift(v(10, 20, 60, 10), PRESET_WEIGHTS.balanced)!;
+    const by = Object.fromEntries(r.rows.map((x) => [x.cls, x]));
+    expect(by.equity!.status).toBe("over");
+    expect(by.equity!.diff.toString()).toBe("0.3");
+    expect(by.cash!.status).toBe("under");
+    expect(by.sukuk!.diff.toString()).toBe("-0.15");
+    expect(by.gold!.status).toBe("within");
+    expect(r.maxGap.toString()).toBe("0.3");
+    expect(r.within).toBe(false);
+  });
+
+  it("treats exactly the tolerance as within", () => {
+    const r = allocationDrift(v(30, 30, 30, 10), PRESET_WEIGHTS.balanced)!;
+    expect(r.within).toBe(true);
+  });
+
+  it("returns null with nothing to compare and rejects bad input", () => {
+    expect(allocationDrift(v(0, 0, 0, 0), PRESET_WEIGHTS.growth)).toBeNull();
+    expect(() =>
+      allocationDrift(v(1, 0, 0, 0), { cash: "0.5", sukuk: "0", equity: "0", gold: "0" }),
+    ).toThrow(RangeError);
+    expect(() =>
+      allocationDrift({ ...v(1, 0, 0, 0), gold: -1n as never }, PRESET_WEIGHTS.growth),
+    ).toThrow(RangeError);
+  });
+
+  it("never guesses the class of mixed funds", () => {
+    expect(CATEGORY_CLASS.multi_asset).toBeNull();
+    expect(CATEGORY_CLASS.income_reit).toBeNull();
+    expect(CATEGORY_CLASS.sukuk_fund).toBe("sukuk");
   });
 });

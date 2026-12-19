@@ -167,6 +167,59 @@ export function compareStrategy(
   };
 }
 
+/* ---------- allocation drift ---------- */
+
+/**
+ * Registry category → asset class. Multi-asset and income/REIT funds hold a mix the registry
+ * does not break down, so they stay unclassified rather than guessed.
+ */
+export const CATEGORY_CLASS: Readonly<Record<string, AssetClass | null>> = {
+  savings: "cash",
+  money_market: "cash",
+  gov_sukuk: "sukuk",
+  sukuk_fund: "sukuk",
+  saudi_equity: "equity",
+  global_equity: "equity",
+  gold: "gold",
+  multi_asset: null,
+  income_reit: null,
+};
+
+export interface DriftRow {
+  cls: AssetClass;
+  value: Halalas;
+  actual: Dec;
+  target: Dec;
+  /** actual − target, in weight units (0.05 = 5 percentage points). */
+  diff: Dec;
+  status: "within" | "over" | "under";
+}
+
+/**
+ * Compares the current mix by asset class with a target strategy. Education only: it reports
+ * gaps, never trades. Returns null when there is nothing classified to compare.
+ */
+export function allocationDrift(
+  values: Readonly<Record<AssetClass, Halalas>>,
+  target: Weights,
+  tolerance: DecInput = "0.05",
+): { rows: DriftRow[]; total: Halalas; maxGap: Dec; within: boolean } | null {
+  if (!weightsValid(target)) throw new RangeError("weights must be 0..1 and sum to 1");
+  if (ASSET_CLASSES.some((c) => values[c] < 0n)) throw new RangeError("negative class value");
+  const total = sum(ASSET_CLASSES.map((c) => values[c]));
+  if (total <= 0n) return null;
+  const tol = new D(tolerance);
+  const rows = ASSET_CLASSES.map((cls): DriftRow => {
+    const actual = dec(values[cls]).div(dec(total));
+    const t = new D(target[cls]);
+    const diff = actual.minus(t);
+    const status = diff.abs().lte(tol) ? "within" : diff.gt(0) ? "over" : "under";
+    return { cls, value: values[cls], actual, target: t, diff, status };
+  });
+  const maxGap = rows.reduce((m, r) => D.max(m, r.diff.abs()), new D(0));
+  return { rows, total, maxGap, within: rows.every((r) => r.status === "within") };
+}
+
 /** Portfolio volatility under a zero-correlation simplification (stated in the UI). */
 export function blendedVol(w: Weights, a: Record<AssetClass, ClassAssumption>): Dec {
   return ASSET_CLASSES.reduce(

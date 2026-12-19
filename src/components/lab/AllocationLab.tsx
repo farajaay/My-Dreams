@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
 import { Field } from "@/components/ui/form";
@@ -37,6 +38,10 @@ const COLORS = [
   "#E2C9A0",
   "#9B7B4F",
 ];
+// Loads the product registry and ledger replay only on this page, after first paint.
+const AllocationDrift = dynamic(() => import("./AllocationDrift").then((m) => m.AllocationDrift), {
+  ssr: false,
+});
 const toPctInput = (x: DecInput) => String(new D(x).times(100).toNumber());
 type Str<T> = { [K in keyof T]: string };
 
@@ -332,6 +337,8 @@ export function AllocationLab() {
           حساب — هذه أداة تفكير فقط.
         </p>
       </Section>
+
+      <AllocationDrift strategies={strategies} band={rp.effective} />
     </div>
   );
 }

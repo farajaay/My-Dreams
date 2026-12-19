@@ -1,4 +1,4 @@
-# Next session — after the performance pass
+# Next session — after allocation drift
 
 M1–M6 are done (see README status). `main` holds everything up to the performance pass.
 The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}`.
@@ -16,7 +16,11 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
     product registry) on click, via `refreshVaultQuotes`. Shared bundle −13 KiB gzip.
 - Excel import now covers dreams and wallet (D48): id column on export, previewed adds/updates,
   never deletes; ledger stays export-only. Logic in `src/lib/bridge/excel.ts`.
-- Tests: 108 unit (vitest), 72 e2e (Playwright, iPhone + desktop), all passing.
+- Allocation drift (D49) on `/lab/allocation`: ledger cash + priced positions by asset class vs. a
+  strategy she picks (default: her effective band), ±5 points band. `allocationDrift` and
+  `CATEGORY_CLASS` in `src/lib/finance-engine/lab.ts`; UI in `src/components/lab/AllocationDrift.tsx`,
+  loaded with `next/dynamic` so the registry and ledger replay stay off first paint.
+- Tests: 113 unit (vitest), 74 e2e (Playwright, iPhone + desktop), all passing.
 
 ## Conventions to keep
 
@@ -37,8 +41,9 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
 
 ## Open items, by priority
 
-1. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
-2. Optional: let her save her Lab assumptions per vault (they reset on reload today).
+1. Optional: let her save her Lab assumptions per vault, including the drift strategy choice and
+   «توزيعي الخاص» (they reset on reload today).
+2. Optional: show drift on the dashboard as a one-line nudge when any class is outside the band.
 3. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
    headings. SEO 60 is `noindex`, by design.
 4. Repository hygiene: keep the GitHub repository private; never commit real data.
