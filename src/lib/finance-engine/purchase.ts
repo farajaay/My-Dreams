@@ -146,12 +146,14 @@ export function assessPurchase(p: PurchaseInput, h: Household): PurchaseAssessme
   const growthLost = dec(immediateNeed).times(
     new D(p.alternativeAnnualReturn).plus(1).pow(5).minus(1),
   );
-  const installmentsWithin5y = mulInt(installment, Math.min(60, p.financingMonths));
+  // At month 60, count payments made plus the remaining contractual liability.
+  // Use the exact total once, without multiplying a rounded monthly installment.
+  const financingTotal = financed ? p.price - p.downPayment + p.financingCost : 0n;
   const fiveYearNetWorthImpact = neg(
     roundHalalas(
       dec(immediateNeed)
         .plus(growthLost)
-        .plus(dec(installmentsWithin5y))
+        .plus(dec(financingTotal))
         .plus(dec(mulInt(p.monthlyOwnershipCost, 60)))
         .minus(dec(p.resaleAfter5y)),
     ),
@@ -166,7 +168,7 @@ export function assessPurchase(p: PurchaseInput, h: Household): PurchaseAssessme
 
   const anyDelay = dreams.some((d) => d.delayMonths !== 0);
   const verdict =
-    uncovered > 0n
+    uncovered > 0n || excess > 0n
       ? "not_affordable"
       : takenFromEmergency > 0n
         ? "risks_emergency_reserve"

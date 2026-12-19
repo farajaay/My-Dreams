@@ -192,7 +192,8 @@ describe("v2.0 fixtures K–P", () => {
     expect(taken).toEqual({ "dr-1": 4000, "dr-2": 6000, "dr-3": 2500, "dr-4": 0 });
     const delays = Object.fromEntries(a.dreams.map((d) => [d.id, d.delayMonths]));
     expect(delays).toEqual({ "dr-1": 8, "dr-2": 8, "dr-3": 10, "dr-4": 34 });
-    expect(a.verdict).toBe("affordable_with_delays");
+    expect(a.monthlyExcessOverSurplus).toBe(sar(200));
+    expect(a.verdict).toBe("not_affordable");
     expect(x.calculatesPerDreamDelayMonths).toBe(true);
   });
 

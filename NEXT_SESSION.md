@@ -1,3 +1,8 @@
+# STOPPED — no active agent work
+
+Only an explicit owner request can open a task. See AGENTS.md.
+The notes below are historical reference only. Do not execute, extend or replenish them.
+
 # Next session — after allocation drift
 
 M1–M6 are done (see README status). `main` holds everything up to the performance pass.
@@ -38,12 +43,3 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
 - Stop the server with `pkill -f next-server` (a plain `next start` kill leaves it running).
 - For a before/after, `git stash` and rebuild in place: a worktree with symlinked
   `node_modules` fails to build under Turbopack.
-
-## Open items, by priority
-
-1. Optional: let her save her Lab assumptions per vault, including the drift strategy choice and
-   «توزيعي الخاص» (they reset on reload today).
-2. Optional: show drift on the dashboard as a one-line nudge when any class is outside the band.
-3. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
-   headings. SEO 60 is `noindex`, by design.
-4. Repository hygiene: keep the GitHub repository private; never commit real data.

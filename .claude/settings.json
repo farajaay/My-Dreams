@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "TaskCreate",
+      "TodoWrite",
+      "Edit(/NEXT_SESSION.md)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/BACKLOG.md)",
+      "Edit(/ROADMAP.md)",
+      "Edit(/.claude/settings.json)"
+    ]
+  }
+}

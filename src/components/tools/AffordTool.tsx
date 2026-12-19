@@ -49,7 +49,7 @@ const VERDICT: Record<PurchaseAssessment["verdict"], { tone: Tone; text: string 
     tone: "risk",
     text: "شراؤها الآن يأخذ من احتياطي الأمان. الأهدأ: الانتظار أو خفض السعر.",
   },
-  not_affordable: { tone: "risk", text: "نقدكِ المؤكد لا يكفي الدفعة المطلوبة اليوم دون دين جديد." },
+  not_affordable: { tone: "risk", text: "الشراء يتجاوز ميزانيتكِ الحالية." },
 };
 
 export function AffordTool() {
@@ -91,6 +91,8 @@ export function AffordTool() {
   if (p.confirmedCash === null) missing.push("النقد المؤكد");
   if (o.emergencyTarget === null) missing.push("المصاريف الأساسية وأشهر الأمان");
   if (p.monthlyIncome === null) missing.push("الدخل الشهري");
+  if (p.monthlyCommitments === null) missing.push("الالتزامات الشهرية");
+  if (p.monthlyEnjoyment === null) missing.push("ميزانية الدلع");
   const surplus =
     p.monthlyIncome === null
       ? null
@@ -109,6 +111,8 @@ export function AffordTool() {
   if (r.data.price === null || r.data.price <= 0n) errors.price = "السعر مطلوب";
   if (financed && (r.data.down ?? ZERO) > (r.data.price ?? ZERO))
     errors.down = "الدفعة أكبر من السعر";
+  if (financed && r.data.financeCost === null && !errors.financeCost)
+    errors.financeCost = "أدخلي تكلفة التمويل أو صفراً إذا كان بلا تكلفة";
   const ready = missing.length === 0 && Object.values(errors).every((e) => !e) && surplus !== null;
 
   const a = ready
@@ -167,7 +171,7 @@ export function AffordTool() {
               label={LABELS.financeCost}
               value={v.financeCost}
               onChange={set("financeCost")}
-              error={r.errors.financeCost}
+              error={errors.financeCost}
             />
           )}
           <Field
@@ -252,11 +256,13 @@ export function AffordTool() {
               <Money value={a.fiveYearNetWorthImpact} size="md" />
             </Stat>
           </div>
+          {(r.data.months ?? 0) > 60 && (
+            <p>يشمل الأثر كامل الأقساط المتبقية بعد السنة الخامسة دون خصم للسداد المبكر.</p>
+          )}
           {a.monthlyExcessOverSurplus > 0n && (
             <Notice tone="attention">
               التكلفة الشهرية أكبر من فائضكِ بـ{" "}
-              <Money value={a.monthlyExcessOverSurplus} size="sm" /> — هذا يبطئ ادخار كل الأحلام غير
-              المكتملة.
+              <Money value={a.monthlyExcessOverSurplus} size="sm" />
             </Notice>
           )}
           <Section title="أثرها على كل حلم (حسب أولويتكِ)">
