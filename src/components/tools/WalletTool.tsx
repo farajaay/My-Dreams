@@ -37,8 +37,7 @@ export function WalletTool() {
   const [date, setDate] = useState(todayRiyadh());
   const [budget, setBudget] = useState("");
   const [tried, setTried] = useState(false);
-  if (st.status !== "ready") return <VaultGate loading>{null}</VaultGate>;
-  const { doc, id, asOf } = st;
+  // Static header renders on the server, so it paints before the vault opens (LCP).
   const header = (
     <PageHeader
       title="صندوق دلعي"
@@ -46,6 +45,14 @@ export function WalletTool() {
       back={{ href: "/dreams", label: "أحلامي وقراراتي" }}
     />
   );
+  if (st.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading>{null}</VaultGate>
+      </div>
+    );
+  const { doc, id, asOf } = st;
 
   if (doc.profile.monthlyEnjoyment === null || !doc.wallet) {
     const r = parseAll({ budget: "money" } as const, { budget });

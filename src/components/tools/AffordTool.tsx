@@ -66,7 +66,22 @@ export function AffordTool() {
     altReturn: "",
     incomeYield: "4",
   });
-  if (st.status !== "ready") return <VaultGate loading>{null}</VaultGate>;
+  // Static header renders on the server, so it paints before the vault opens (LCP).
+  const header = (
+    <PageHeader
+      title="هل أقدر أشتريها؟"
+      term="Purchase Impact Simulator"
+      back={{ href: "/dreams", label: "أحلامي وقراراتي" }}
+      intro="اكتبي سعر أي شيء تفكرين فيه، ونريكِ بهدوء أثره على أمانكِ ودخلكِ وكل حلم من أحلامكِ."
+    />
+  );
+  if (st.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading>{null}</VaultGate>
+      </div>
+    );
   const { doc, overview: o } = st;
   const p = doc.profile;
   const set = (k: keyof typeof v) => (x: string) => setV((s) => ({ ...s, [k]: x }));
@@ -119,12 +134,7 @@ export function AffordTool() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="هل أقدر أشتريها؟"
-        term="Purchase Impact Simulator"
-        back={{ href: "/dreams", label: "أحلامي وقراراتي" }}
-        intro="اكتبي سعر أي شيء تفكرين فيه، ونريكِ بهدوء أثره على أمانكِ ودخلكِ وكل حلم من أحلامكِ."
-      />
+      {header}
       <Section title="القطعة">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field

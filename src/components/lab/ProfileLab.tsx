@@ -21,7 +21,23 @@ export function ProfileLab() {
   const [draft, setDraft] = useState<Record<string, number> | null>(null);
   const [saved, setSaved] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
-  if (v.status !== "ready") return <VaultGate loading={v.status === "loading"}>{null}</VaultGate>;
+  // Static header renders on the server, so it paints before the vault opens (LCP).
+  const header = (
+    <PageHeader
+      title="شخصيتي المالية"
+      term="Risk & Capacity Profile"
+      back={LAB_BACK}
+      glossary="المخاطرة"
+      intro="راحتكِ النفسية مع تقلّب السوق، وقدرتكِ الفعلية على التحمّل — ونعتمد دائماً الأحوط بينهما."
+    />
+  );
+  if (v.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={v.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
 
   const { doc, overview: o } = v;
   const scores = draft ?? doc.personality;
@@ -39,13 +55,7 @@ export function ProfileLab() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="شخصيتي المالية"
-        term="Risk & Capacity Profile"
-        back={LAB_BACK}
-        glossary="المخاطرة"
-        intro="راحتكِ النفسية مع تقلّب السوق، وقدرتكِ الفعلية على التحمّل — ونعتمد دائماً الأحوط بينهما."
-      />
+      {header}
 
       <Section title="النتيجة">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

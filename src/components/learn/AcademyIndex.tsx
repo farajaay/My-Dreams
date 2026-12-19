@@ -11,19 +11,28 @@ import { useVault } from "@/lib/vault/store";
 export function AcademyIndex() {
   const { entry } = useVault();
   const { numerals } = usePrefs();
+  // Static header renders on the server, so it paints before the vault opens (LCP).
+  const header = (
+    <PageHeader
+      title="أكاديميتي المالية"
+      term="Financial Academy"
+      back={{ href: "/learn", label: "تعلّمي واختاري" }}
+      intro="٢٦ درساً قصيراً بلغة بسيطة وأمثلة بالريال — من الميزانية إلى حماية مشروعكِ."
+    />
+  );
   if (entry.status !== "ready")
-    return <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>;
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={entry.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const done = entry.doc.learning.lessons;
   const count = LESSONS.filter((l) => done[l.id]).length;
   const next = LESSONS.find((l) => !done[l.id]);
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="أكاديميتي المالية"
-        term="Financial Academy"
-        back={{ href: "/learn", label: "تعلّمي واختاري" }}
-        intro="٢٦ درساً قصيراً بلغة بسيطة وأمثلة بالريال — من الميزانية إلى حماية مشروعكِ."
-      />
+      {header}
       <div className="card flex flex-wrap items-center gap-5 p-5">
         <ProgressRing value={new D(count).div(LESSONS.length)} label="تقدّمي في الأكاديمية" />
         <div>

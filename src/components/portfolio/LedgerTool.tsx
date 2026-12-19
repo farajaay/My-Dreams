@@ -94,7 +94,22 @@ export function LedgerTool() {
   const [fail, setFail] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
 
-  if (p.status !== "ready") return <VaultGate loading={p.status === "loading"}>{null}</VaultGate>;
+  // Static header renders on the server, so it paints before the vault opens (LCP).
+  const header = (
+    <PageHeader
+      title="سجل عملياتي"
+      term="Transaction Ledger"
+      back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
+      intro="كل عملية تُسجَّل مرة واحدة ولا تُحذف. الخطأ يُصحَّح بقيد عكسي، والتحويل بين حساباتكِ لا يُحسب ربحاً ولا دخلاً."
+    />
+  );
+  if (p.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={p.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
 
   const r = parseAll(SPEC, v);
   const errors: Partial<Record<K, string>> = {};
@@ -157,12 +172,7 @@ export function LedgerTool() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="سجل عملياتي"
-        term="Transaction Ledger"
-        back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
-        intro="كل عملية تُسجَّل مرة واحدة ولا تُحذف. الخطأ يُصحَّح بقيد عكسي، والتحويل بين حساباتكِ لا يُحسب ربحاً ولا دخلاً."
-      />
+      {header}
 
       {p.error && (
         <Notice tone="risk">

@@ -16,8 +16,9 @@ M1–M6 are done (see README status). The Lab tools are at `/lab/{profile,alloca
    painted only after IndexedDB opened); header «تحديث البيانات» loads the quote client, ledger
    engine and product registry on click (−13 KiB gzip on every page but holdings). Left: simulated
    LCP ~3.5 s is Lantern counting every async script and font that finish before paint (observed
-   LCP 87 ms). Next levers: apply the same header-before-gate fix to the 15 other gated tools
-   (`grep -rn "return <VaultGate" src/components`); Amiri 700 (98 KiB) loads on every page.
+   LCP 87 ms). Header-before-gate now applies to every gated tool (HomeDashboard has no header;
+   OnboardingWizard already renders one on the server). Next lever: Amiri 700 (98 KiB) loads on
+   every page.
    SEO 60 is `noindex`, by design.
 2. Excel import beyond the profile sheet (dreams, wallet) with id matching and a preview (D47).
 3. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
