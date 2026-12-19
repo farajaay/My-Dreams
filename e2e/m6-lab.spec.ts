@@ -40,6 +40,20 @@ test("allocation: nine buckets and weight validation", async ({ page }) => {
   await expect(page.getByRole("row", { name: /توزيعي الخاص/ }).getByText(/نمطي/)).toBeVisible();
 });
 
+test("allocation: drift of today's holdings against a chosen strategy", async ({ page }) => {
+  await page.goto("/lab/allocation");
+  const drift = page.getByRole("region", { name: "هل محفظتي على خطتي؟" });
+  const table = drift.getByRole("table", { name: /توزيعي اليوم مقابل/ });
+  await expect(table).toBeVisible();
+  await expect(table.getByRole("row")).toHaveCount(6);
+  await drift.getByLabel("أقارن بـ").selectOption({ label: "نمو" });
+  await expect(table).toHaveAccessibleName(/«نمو»/);
+  await drift.getByLabel("هامش مقبول (نقاط)").fill("100");
+  await expect(drift.getByText("كل الفئات ضمن الهامش")).toBeVisible();
+  await drift.getByLabel("هامش مقبول (نقاط)").fill("abc");
+  await expect(drift.getByText("صحّحي الهامش أولاً.")).toBeVisible();
+});
+
 test("income: required capital and the 12% guardrail", async ({ page }) => {
   await page.goto("/lab/income");
   await fill(page, "الدخل الشهري الذي أريده (بريالات اليوم)", "10000");

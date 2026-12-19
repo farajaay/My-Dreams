@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
 import { Field } from "@/components/ui/form";
@@ -26,6 +27,9 @@ import { BAND_AR, BUCKET_AR, CLASS_AR, DEFAULT_CLASS_ASSUMPTIONS } from "@/lib/l
 import { usePrefs } from "@/lib/prefs/store";
 import { useOverview } from "@/lib/vault/useOverview";
 import { AssumptionTag, LAB_BACK, Pct } from "./shared";
+
+// Holdings + product registry load only here, after the page has painted.
+const DriftSection = dynamic(() => import("./DriftSection"), { ssr: false });
 
 const COLORS = [
   "#4A2036",
@@ -332,6 +336,8 @@ export function AllocationLab() {
           حساب — هذه أداة تفكير فقط.
         </p>
       </Section>
+
+      <DriftSection strategies={strategies} initial={rp.effective} freeCash={o.freeCash} />
     </div>
   );
 }

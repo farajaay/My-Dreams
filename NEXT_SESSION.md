@@ -1,4 +1,4 @@
-# Next session — after the performance pass
+# Next session — after allocation drift
 
 M1–M6 are done (see README status). `main` holds everything up to the performance pass.
 The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}`.
@@ -16,7 +16,10 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
     product registry) on click, via `refreshVaultQuotes`. Shared bundle −13 KiB gzip.
 - Excel import now covers dreams and wallet (D48): id column on export, previewed adds/updates,
   never deletes; ledger stays export-only. Logic in `src/lib/bridge/excel.ts`.
-- Tests: 108 unit (vitest), 72 e2e (Playwright, iPhone + desktop), all passing.
+- Allocation drift (D49): «هل محفظتي على خطتي؟» on `/lab/allocation`, lazy-loaded
+  (`DriftSection`). Engine `allocationDrift` in `lab.ts`; category → class map in `src/lib/lab/drift.ts`
+  (a test fails if a new registry category is left unmapped).
+- Tests: 113 unit (vitest), 74 e2e (Playwright, iPhone + desktop), all passing.
 
 ## Conventions to keep
 
@@ -37,8 +40,8 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
 
 ## Open items, by priority
 
-1. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
-2. Optional: let her save her Lab assumptions per vault (they reset on reload today).
-3. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
+1. Optional: let her save her Lab assumptions per vault (they reset on reload today; drift
+   strategy and tolerance too).
+2. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
    headings. SEO 60 is `noindex`, by design.
-4. Repository hygiene: keep the GitHub repository private; never commit real data.
+3. Repository hygiene: keep the GitHub repository private; never commit real data.

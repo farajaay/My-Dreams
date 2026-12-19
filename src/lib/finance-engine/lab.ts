@@ -175,6 +175,60 @@ export function blendedVol(w: Weights, a: Record<AssetClass, ClassAssumption>): 
   ).sqrt();
 }
 
+/* ---------- allocation drift ---------- */
+
+export type DriftStatus = "within" | "over" | "under";
+export interface DriftRow {
+  cls: AssetClass;
+  value: Halalas;
+  current: Dec;
+  target: Dec;
+  /** current − target, in share points (0.05 = 5 points). */
+  gap: Dec;
+  /** What the class would hold at target minus what it holds (negative = above plan). */
+  toTarget: Halalas;
+  status: DriftStatus;
+}
+export interface DriftResult {
+  total: Halalas;
+  rows: DriftRow[];
+  maxGap: Dec;
+  onPlan: boolean;
+}
+
+/**
+ * Compare today's mix (classified money only) with a target strategy. Education only: it says how
+ * far each class sits from the plan, never what to buy or sell. Null when nothing is classified.
+ */
+export function allocationDrift(
+  values: Readonly<Record<AssetClass, Halalas>>,
+  target: Weights,
+  tolerance: DecInput,
+): DriftResult | null {
+  if (!weightsValid(target)) throw new RangeError("weights must be 0..1 and sum to 1");
+  const tol = new D(tolerance);
+  if (!tol.isFinite() || tol.lt(0)) throw new RangeError("tolerance must be >= 0");
+  if (ASSET_CLASSES.some((c) => values[c] < 0n)) throw new RangeError("values must be >= 0");
+  const total = sum(ASSET_CLASSES.map((c) => values[c]));
+  if (total <= 0n) return null;
+  const rows = ASSET_CLASSES.map((cls): DriftRow => {
+    const current = dec(values[cls]).div(dec(total));
+    const t = new D(target[cls]);
+    const gap = current.minus(t);
+    return {
+      cls,
+      value: values[cls],
+      current,
+      target: t,
+      gap,
+      toTarget: sub(roundHalalas(dec(total).times(t)), values[cls]),
+      status: gap.abs().lte(tol) ? "within" : gap.gt(0) ? "over" : "under",
+    };
+  });
+  const maxGap = rows.reduce((m, r) => D.max(m, r.gap.abs()), new D(0));
+  return { total, rows, maxGap, onPlan: rows.every((r) => r.status === "within") };
+}
+
 /* ---------- income & independence ---------- */
 
 export interface IncomeInput {

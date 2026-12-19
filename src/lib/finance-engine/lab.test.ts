@@ -3,6 +3,7 @@ import { demoVault } from "@/lib/vault/model";
 import { KIT } from "./fixtures";
 import {
   accelerate,
+  allocationDrift,
   applyShock,
   compareStrategy,
   incomePlan,
@@ -180,5 +181,50 @@ describe("simulate", () => {
     const flat = simulate({ ...base, annualReturn: 0, annualVol: 0, runs: 3 });
     expect(flat.finalP50).toBeCloseTo(16000, 6);
     expect(flat.probLoss).toBe(0);
+  });
+});
+
+describe("allocationDrift", () => {
+  const v = (cash: string, sukuk: string, equity: string, gold: string) => ({
+    cash: sar(cash),
+    sukuk: sar(sukuk),
+    equity: sar(equity),
+    gold: sar(gold),
+  });
+
+  it("measures each class against the plan, within a tolerance", () => {
+    const r = allocationDrift(v("100", "300", "500", "100"), PRESET_WEIGHTS.balanced, "0.05")!;
+    expect(r.total).toBe(sar("1000"));
+    const by = Object.fromEntries(r.rows.map((x) => [x.cls, x]));
+    expect(by.cash!.gap.toString()).toBe("-0.15");
+    expect(by.cash!.status).toBe("under");
+    expect(by.cash!.toTarget).toBe(sar("150"));
+    expect(by.equity!.status).toBe("over");
+    expect(by.equity!.toTarget).toBe(sar("-200"));
+    expect(by.sukuk!.status).toBe("within");
+    expect(by.gold!.status).toBe("within");
+    expect(r.maxGap.toString()).toBe("0.2");
+    expect(r.onPlan).toBe(false);
+    // The moves back to plan net to zero: drift reshuffles, it never adds money.
+    expect(r.rows.reduce((s, x) => s + x.toTarget, 0n)).toBe(0n);
+  });
+
+  it("is on plan when every gap fits the tolerance, edges included", () => {
+    const r = allocationDrift(v("200", "400", "300", "100"), PRESET_WEIGHTS.balanced, "0.05")!;
+    expect(r.onPlan).toBe(true);
+  });
+
+  it("returns null with nothing classified and rejects bad input", () => {
+    expect(allocationDrift(v("0", "0", "0", "0"), PRESET_WEIGHTS.growth, "0.05")).toBeNull();
+    expect(() =>
+      allocationDrift(
+        v("1", "0", "0", "0"),
+        { cash: "1", sukuk: "1", equity: "0", gold: "0" },
+        "0",
+      ),
+    ).toThrow(RangeError);
+    expect(() => allocationDrift(v("1", "0", "0", "0"), PRESET_WEIGHTS.growth, "-0.01")).toThrow(
+      RangeError,
+    );
   });
 });
