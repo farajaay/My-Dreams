@@ -11,9 +11,14 @@ M1–M6 are done (see README status). The Lab tools are at `/lab/{profile,alloca
 
 ## Open items, by priority
 
-1. Performance: `/lab/allocation` and `/portfolio/holdings` score 80–85 in Lighthouse (simulated
-   mobile LCP ~4.4 s; observed ~0.3 s). Cause: first-load JS (~90–130 KiB unused). Split heavy
-   client code (Excel libraries, engine parts) with `next/dynamic`. SEO 60 is `noindex`, by design.
+1. Performance (partly done): Lighthouse mobile `/lab/allocation` 67 → 82–85, `/portfolio/holdings`
+   80 → 85–86. Done: page header renders on the server before the vault gate (it was the LCP element,
+   painted only after IndexedDB opened); header «تحديث البيانات» loads the quote client, ledger
+   engine and product registry on click (−13 KiB gzip on every page but holdings). Left: simulated
+   LCP ~3.5 s is Lantern counting every async script and font that finish before paint (observed
+   LCP 87 ms). Next levers: apply the same header-before-gate fix to the 15 other gated tools
+   (`grep -rn "return <VaultGate" src/components`); Amiri 700 (98 KiB) loads on every page.
+   SEO 60 is `noindex`, by design.
 2. Excel import beyond the profile sheet (dreams, wallet) with id matching and a preview (D47).
 3. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
 4. Optional: let her save her Lab assumptions per vault (they reset on reload today).

@@ -1,7 +1,8 @@
 "use client";
 
 import type { VaultId } from "@/lib/prefs/store";
-import { saveLiveQuotes } from "@/lib/vault/portfolio";
+import type { VaultDoc } from "@/lib/vault/model";
+import { replay, saveLiveQuotes } from "@/lib/vault/portfolio";
 import type { QuotesResponse } from "./provider";
 import { FX_USD_SAR, isAllowedSymbol, SYMBOLS } from "./symbols";
 
@@ -41,3 +42,14 @@ export const REFRESH_MESSAGE: Record<RefreshOutcome["kind"], string> = {
   none_needed: "لا توجد حيازات مدرجة تحتاج سعراً مباشراً.",
   done: "",
 };
+
+/** Refresh prices for every symbol this vault currently holds (an unreadable ledger holds none). */
+export function refreshVaultQuotes(id: VaultId, doc: VaultDoc): Promise<RefreshOutcome> {
+  let held: string[] = [];
+  try {
+    held = [...replay(doc).positions.keys()];
+  } catch {
+    held = [];
+  }
+  return refreshQuotes(id, held);
+}
