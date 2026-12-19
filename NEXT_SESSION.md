@@ -1,26 +1,43 @@
-# Next session — after Milestone 6 + polish pass
+# Next session — after the performance pass
 
-M1–M6 are done (see README status). The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}`.
+M1–M6 are done (see README status). `main` holds everything up to the performance pass.
+The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}`.
 
-## Done in the polish pass
+## Done so far
 
 - Accessibility: axe (WCAG 2.1 A/AA + best practice) is clean on all 30 routes, iPhone + desktop.
   Guarded by `e2e/a11y.spec.ts`. Lighthouse accessibility and best practices: 100.
 - Charts load lazily (`WealthArea`, `DonutPie`); `/dreams` layout shift 0.178 → 0.012.
-- Fixed: a manual price dated today and entered before noon Riyadh was flagged stale.
+- Performance: Lighthouse mobile `/lab/allocation` 67 → 82–85, `/portfolio/holdings` 80 → 85–86.
+  - Every gated tool renders its `PageHeader` on the server, above `VaultGate`, so the header
+    (the LCP element) paints before IndexedDB opens. Exceptions: HomeDashboard has no header;
+    OnboardingWizard already server-renders the demo branch's header.
+  - The header button «تحديث البيانات» imports `lib/market/client` (quote client, ledger replay,
+    product registry) on click, via `refreshVaultQuotes`. Shared bundle −13 KiB gzip.
+- Tests: 103 unit (vitest), 72 e2e (Playwright, iPhone + desktop), all passing.
+
+## Conventions to keep
+
+- New gated page: build `const header = (<PageHeader … />)` before the gate and render
+  `{header}` in both the loading branch and the ready branch, inside the same wrapper element.
+- Never import `lib/market/*`, `lib/vault/usePortfolio` or kit JSON from the shell
+  (`src/components/shell/*`); they would load on every page.
+
+## Measuring performance (if needed again)
+
+- `npx next build && npx next start -p 3100`, then
+  `npx -y lighthouse@12 http://localhost:3100/<route> --chrome-path=/opt/pw-browsers/chromium --chrome-flags="--headless=new --no-sandbox" --only-categories=performance`.
+- Simulated LCP (~3.5 s) is Lantern counting every async script and font that finishes before
+  paint; observed LCP is ~90 ms. Don't chase it further without a real-device reason.
+- Stop the server with `pkill -f next-server` (a plain `next start` kill leaves it running).
+- For a before/after, `git stash` and rebuild in place: a worktree with symlinked
+  `node_modules` fails to build under Turbopack.
 
 ## Open items, by priority
 
-1. Performance (partly done): Lighthouse mobile `/lab/allocation` 67 → 82–85, `/portfolio/holdings`
-   80 → 85–86. Done: page header renders on the server before the vault gate (it was the LCP element,
-   painted only after IndexedDB opened); header «تحديث البيانات» loads the quote client, ledger
-   engine and product registry on click (−13 KiB gzip on every page but holdings). Left: simulated
-   LCP ~3.5 s is Lantern counting every async script and font that finish before paint (observed
-   LCP 87 ms). Header-before-gate now applies to every gated tool (HomeDashboard has no header;
-   OnboardingWizard already renders one on the server). Next lever: Amiri 700 (98 KiB) loads on
-   every page.
-   SEO 60 is `noindex`, by design.
-2. Excel import beyond the profile sheet (dreams, wallet) with id matching and a preview (D47).
-3. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
-4. Optional: let her save her Lab assumptions per vault (they reset on reload today).
+1. Excel import beyond the profile sheet (dreams, wallet) with id matching and a preview (D47).
+2. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
+3. Optional: let her save her Lab assumptions per vault (they reset on reload today).
+4. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
+   headings. SEO 60 is `noindex`, by design.
 5. Repository hygiene: keep the GitHub repository private; never commit real data.
