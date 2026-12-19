@@ -49,7 +49,7 @@ const VERDICT: Record<PurchaseAssessment["verdict"], { tone: Tone; text: string 
     tone: "risk",
     text: "شراؤها الآن يأخذ من احتياطي الأمان. الأهدأ: الانتظار أو خفض السعر.",
   },
-  not_affordable: { tone: "risk", text: "الشراء يتجاوز ميزانيتكِ. راجعي الدفعة والفائض الشهري." },
+  not_affordable: { tone: "risk", text: "الشراء يتجاوز ميزانيتكِ الحالية." },
 };
 
 export function AffordTool() {
@@ -262,8 +262,7 @@ export function AffordTool() {
           {a.monthlyExcessOverSurplus > 0n && (
             <Notice tone="attention">
               التكلفة الشهرية أكبر من فائضكِ بـ{" "}
-              <Money value={a.monthlyExcessOverSurplus} size="sm" />.
-              راجعي التكلفة قبل الالتزام.
+              <Money value={a.monthlyExcessOverSurplus} size="sm" />
             </Notice>
           )}
           <Section title="أثرها على كل حلم (حسب أولويتكِ)">
