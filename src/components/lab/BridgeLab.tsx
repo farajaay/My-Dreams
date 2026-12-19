@@ -1,13 +1,23 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Badge, btn, Notice, PageHeader, Section, VaultGate } from "@/components/ui/kit";
 import { BackupError, decryptBackup, encryptBackup, MIN_PASSPHRASE } from "@/lib/backup/crypto";
-import { exportSheets, previewProfileImport, type ImportPreview } from "@/lib/bridge/excel";
+import {
+  exportSheets,
+  previewDreamsImport,
+  previewProfileImport,
+  previewWalletImport,
+  SHEET,
+  type ImportPreview,
+  type ListPreview,
+  type RowChange,
+} from "@/lib/bridge/excel";
+import type { OverviewDream } from "@/lib/finance-engine/overview";
 import { todayRiyadh } from "@/lib/format/date";
 import { localizeDigits } from "@/lib/format/numbers";
 import { setPrefs, usePrefs } from "@/lib/prefs/store";
-import type { VaultDoc } from "@/lib/vault/model";
+import type { VaultDoc, WalletPurchase } from "@/lib/vault/model";
 import { loadVault, updateVault, useVault } from "@/lib/vault/store";
 import { LAB_BACK } from "./shared";
 
@@ -39,12 +49,54 @@ async function writePersonal(fn: (cur: VaultDoc) => VaultDoc) {
   setPrefs({ vault: "personal" });
 }
 
+interface Preview {
+  profile: ImportPreview | null;
+  dreams: ListPreview<OverviewDream> | null;
+  wallet: ListPreview<WalletPurchase> | null;
+  walletOff: boolean;
+}
+const countOf = (p: Preview) =>
+  (p.profile?.changes.length ?? 0) +
+  (p.dreams?.changes.length ?? 0) +
+  (p.wallet?.changes.length ?? 0);
+
+const errorsOf = (p: Preview) => [
+  ...(p.profile?.errors ?? []),
+  ...(p.dreams?.errors.map((e) => `الأحلام — ${e}`) ?? []),
+  ...(p.wallet?.errors.map((e) => `صندوق الدلع — ${e}`) ?? []),
+];
+
+/** Pure: every sheet of the file → one combined preview against her personal vault. */
+function buildPreview(
+  sheets: { sheet: string; data: unknown[][] }[],
+  base: VaultDoc,
+): Preview | null {
+  const rows = (name: string) => sheets.find((s) => s.sheet === name)?.data;
+  const p = rows(SHEET.profile);
+  const d = rows(SHEET.dreams);
+  const w = rows(SHEET.wallet);
+  if (!p && !d && !w) return null;
+  const walletRows = w && w.slice(1).some((r) => r.some((c) => c !== null && c !== ""));
+  return {
+    profile: p ? previewProfileImport(p, base.profile) : null,
+    dreams: d ? previewDreamsImport(d, base.dreams, () => `dr-${crypto.randomUUID()}`) : null,
+    wallet:
+      w && base.wallet
+        ? previewWalletImport(w, base.wallet.purchases, () => `dl-${crypto.randomUUID()}`, {
+            from: `${base.wallet.startMonth}-01`,
+            to: todayRiyadh(),
+          })
+        : null,
+    walletOff: Boolean(walletRows && !base.wallet),
+  };
+}
+
 export function BridgeLab() {
   const { id, entry } = useVault();
   const { numerals } = usePrefs();
   const [msg, setMsg] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState<ImportPreview | null>(null);
+  const [preview, setPreview] = useState<Preview | null>(null);
   const [pass, setPass] = useState({ a: "", b: "" });
   const [restore, setRestore] = useState<{ file: File | null; pass: string; doc: VaultDoc | null }>(
     {
@@ -102,13 +154,18 @@ export function BridgeLab() {
     if (!file) return;
     setBusy(true);
     try {
-      const { readSheet } = await import("read-excel-file/browser");
-      const rows = await readSheet(file, "الملف الشخصي", { parseNumber: (s: string) => s });
-      const base = id === "personal" ? doc.profile : (await loadVault("personal")).profile;
-      setPreview(previewProfileImport(rows as unknown[][], base));
+      const { default: readXlsxFile } = await import("read-excel-file/browser");
+      const sheets = await readXlsxFile(file, { parseNumber: (s: string) => s });
+      const base = id === "personal" ? doc : await loadVault("personal");
+      const p = buildPreview(sheets as { sheet: string; data: unknown[][] }[], base);
+      if (!p) throw new Error("no sheets");
+      setPreview(p);
       setMsg(null);
     } catch {
-      say("err", "لم نجد ورقة «الملف الشخصي» في هذا الملف — استخدمي ملفاً صدّرتِه من هنا.");
+      say(
+        "err",
+        "لم نجد أوراق الملف الشخصي أو الأحلام أو صندوق الدلع — استخدمي ملفاً صدّرتِه من هنا.",
+      );
     } finally {
       setBusy(false);
     }
@@ -177,8 +234,9 @@ export function BridgeLab() {
 
       <Section title="استيراد من إكسل">
         <p className="mb-3 text-sm text-taupe">
-          نقرأ ورقة «الملف الشخصي» من ملف صدّرتِه هنا، ونعرض الفروق قبل أي تغيير. يُكتب الاستيراد في
-          مساحتكِ الخاصة فقط، ولا يمس التجربة الخيالية.
+          نقرأ أوراق «الملف الشخصي» و«الأحلام» و«صندوق الدلع» من ملف صدّرتِه هنا، ونعرض الفروق قبل أي
+          تغيير. يُكتب الاستيراد في مساحتكِ الخاصة فقط، ولا يمس التجربة الخيالية. سجل الاستثمار للعرض
+          فقط ولا يُستورد.
         </p>
         <label className="flex flex-col gap-1 text-sm font-semibold">
           اختاري ملف ‎.xlsx
@@ -191,26 +249,28 @@ export function BridgeLab() {
           />
         </label>
         {preview && (
-          <div className="mt-4 flex flex-col gap-3">
-            {preview.errors.length > 0 && (
-              <Notice tone="attention" title="خلايا لم نقبلها">
-                {preview.errors.join(" • ")}
+          <div className="mt-4 flex flex-col gap-4">
+            {errorsOf(preview).length > 0 && (
+              <Notice tone="attention" title="صفوف أو خلايا لم نقبلها">
+                <ul className="list-inside list-disc">
+                  {errorsOf(preview).map((e, i) => (
+                    <li key={i}>{localizeDigits(e, numerals)}</li>
+                  ))}
+                </ul>
               </Notice>
             )}
-            {preview.changes.length === 0 ? (
+            {preview.walletOff && (
+              <Notice tone="attention" title="صندوق الدلع غير مفعّل">
+                في الملف مشتريات دلع، لكن صندوق الدلع غير مفعّل في مساحتكِ الخاصة. فعّليه أولاً ثم أعيدي
+                الاستيراد.
+              </Notice>
+            )}
+            {countOf(preview) === 0 ? (
               <p className="text-sm text-taupe">لا فروق عن بياناتكِ الحالية.</p>
             ) : (
               <>
-                <div
-                  className="relative overflow-x-auto"
-                  tabIndex={0}
-                  role="region"
-                  aria-label="جدول قابل للتمرير أفقيًا"
-                >
-                  <table className="w-full min-w-[24rem] text-sm">
-                    <caption className="text-start text-sm font-bold">
-                      معاينة: {n(preview.changes.length)} تغيير
-                    </caption>
+                {preview.profile && preview.profile.changes.length > 0 && (
+                  <ScrollTable caption={`الملف الشخصي: ${n(preview.profile.changes.length)} تغيير`}>
                     <thead>
                       <tr className="border-b border-hairline text-taupe">
                         <th className="py-2 text-start font-semibold">البند</th>
@@ -219,7 +279,7 @@ export function BridgeLab() {
                       </tr>
                     </thead>
                     <tbody>
-                      {preview.changes.map((c) => (
+                      {preview.profile.changes.map((c) => (
                         <tr key={c.key} className="border-b border-hairline/60">
                           <th scope="row" className="py-2 pe-3 text-start font-normal">
                             {c.label}
@@ -233,18 +293,33 @@ export function BridgeLab() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
-                </div>
+                  </ScrollTable>
+                )}
+                {preview.dreams && preview.dreams.changes.length > 0 && (
+                  <RowChanges title="الأحلام" changes={preview.dreams.changes} n={n} />
+                )}
+                {preview.wallet && preview.wallet.changes.length > 0 && (
+                  <RowChanges title="صندوق الدلع" changes={preview.wallet.changes} n={n} />
+                )}
+                <p className="text-xs text-taupe">
+                  نطابق الصفوف بعمود «المعرّف». الخلية الفارغة تُبقي القيمة الحالية، والصفوف غير
+                  الموجودة في الملف تبقى كما هي — الاستيراد لا يحذف شيئاً.
+                </p>
                 <div className="flex flex-wrap gap-3">
                   <button
                     type="button"
                     className={btn.primary}
                     disabled={busy}
                     onClick={async () => {
-                      const next = preview.next;
+                      const p = preview;
                       await writePersonal((cur) => ({
                         ...cur,
-                        profile: { ...cur.profile, ...next },
+                        profile: { ...cur.profile, ...(p.profile?.next ?? {}) },
+                        dreams: p.dreams?.changes.length ? p.dreams.next : cur.dreams,
+                        wallet:
+                          cur.wallet && p.wallet?.changes.length
+                            ? { ...cur.wallet, purchases: p.wallet.next }
+                            : cur.wallet,
                       }));
                       setPreview(null);
                       say("ok", "طُبّق الاستيراد على مساحتكِ الخاصة.");
@@ -375,5 +450,73 @@ function PassField({
         dir="ltr"
       />
     </label>
+  );
+}
+
+function ScrollTable({ caption, children }: { caption: string; children: ReactNode }) {
+  return (
+    <div
+      className="relative overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label={`${caption} — جدول قابل للتمرير أفقيًا`}
+    >
+      <table className="w-full min-w-[24rem] text-sm">
+        <caption className="text-start text-sm font-bold">{caption}</caption>
+        {children}
+      </table>
+    </div>
+  );
+}
+
+function RowChanges({
+  title,
+  changes,
+  n,
+}: {
+  title: string;
+  changes: RowChange[];
+  n: (x: number) => string;
+}) {
+  const { numerals } = usePrefs();
+  const adds = changes.filter((c) => c.status === "add").length;
+  const caption = `${title}: ${n(adds)} جديد • ${n(changes.length - adds)} تعديل`;
+  return (
+    <ScrollTable caption={caption}>
+      <thead>
+        <tr className="border-b border-hairline text-taupe">
+          <th className="py-2 text-start font-semibold">الصف</th>
+          <th className="py-2 text-start font-semibold">التغيير</th>
+        </tr>
+      </thead>
+      <tbody>
+        {changes.map((c) => (
+          <tr key={c.id} className="border-b border-hairline/60 align-top">
+            <th scope="row" className="py-2 pe-3 text-start font-normal">
+              <span className="me-2">{c.name}</span>
+              <Badge tone={c.status === "add" ? "verified" : "whisper"}>
+                {c.status === "add" ? "جديد" : "تعديل"}
+              </Badge>
+            </th>
+            <td className="py-2">
+              <ul className="flex flex-col gap-0.5">
+                {c.fields.map((f) => (
+                  <li key={f.label}>
+                    <span className="text-taupe">{f.label}: </span>
+                    {c.status === "update" && (
+                      <>
+                        <span className="num text-taupe">{localizeDigits(f.before, numerals)}</span>
+                        {" ← "}
+                      </>
+                    )}
+                    <span className="num font-semibold">{localizeDigits(f.after, numerals)}</span>
+                  </li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </ScrollTable>
   );
 }

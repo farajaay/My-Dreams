@@ -14,7 +14,9 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
     OnboardingWizard already server-renders the demo branch's header.
   - The header button «تحديث البيانات» imports `lib/market/client` (quote client, ledger replay,
     product registry) on click, via `refreshVaultQuotes`. Shared bundle −13 KiB gzip.
-- Tests: 103 unit (vitest), 72 e2e (Playwright, iPhone + desktop), all passing.
+- Excel import now covers dreams and wallet (D48): id column on export, previewed adds/updates,
+  never deletes; ledger stays export-only. Logic in `src/lib/bridge/excel.ts`.
+- Tests: 108 unit (vitest), 72 e2e (Playwright, iPhone + desktop), all passing.
 
 ## Conventions to keep
 
@@ -35,9 +37,8 @@ The Lab tools are at `/lab/{profile,allocation,income,accelerator,stress,bridge}
 
 ## Open items, by priority
 
-1. Excel import beyond the profile sheet (dreams, wallet) with id matching and a preview (D47).
-2. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
-3. Optional: let her save her Lab assumptions per vault (they reset on reload today).
-4. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
+1. Allocation drift: compare the current holdings mix with the chosen strategy (education only, no trades).
+2. Optional: let her save her Lab assumptions per vault (they reset on reload today).
+3. Optional performance: Amiri 700 (98 KiB) loads on every page; subset it or limit it to
    headings. SEO 60 is `noindex`, by design.
-5. Repository hygiene: keep the GitHub repository private; never commit real data.
+4. Repository hygiene: keep the GitHub repository private; never commit real data.

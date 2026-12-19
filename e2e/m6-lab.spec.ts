@@ -76,10 +76,16 @@ test("bridge: excel export → import preview, and encrypted backup round-trip",
   expect(xlsx.suggestedFilename()).toMatch(/\.xlsx$/);
   const xlsxPath = await xlsx.path();
   await page.locator('input[type="file"]').first().setInputFiles(xlsxPath);
-  await expect(page.getByText(/معاينة:/)).toBeVisible();
+  await expect(page.getByText(/^الملف الشخصي: /)).toBeVisible();
+  await expect(page.getByText(/^الأحلام: .+ جديد/)).toBeVisible();
+  await expect(page.getByText("صندوق الدلع غير مفعّل", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "طبّقي التغييرات على مساحتي الخاصة" }).click();
   await expect(page.getByText("طُبّق الاستيراد على مساحتكِ الخاصة.")).toBeVisible();
   await expect(page.getByTestId("demo-banner")).toHaveCount(0);
+  // Same file again: dreams match by id, so nothing changes.
+  await page.locator('input[type="file"]').first().setInputFiles([]);
+  await page.locator('input[type="file"]').first().setInputFiles(xlsxPath);
+  await expect(page.getByText("لا فروق عن بياناتكِ الحالية.")).toBeVisible();
 
   await page.getByLabel("عبارة المرور", { exact: true }).fill("a long passphrase 1");
   await page.getByLabel("أعيدي كتابتها").fill("a long passphrase 1");

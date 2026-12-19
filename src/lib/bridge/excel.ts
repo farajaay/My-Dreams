@@ -1,9 +1,12 @@
 /**
- * Excel bridge mapping (pure). Export: readable RTL sheets of the vault. Import: the profile
- * sheet only, as a previewed diff — nothing is written until she confirms, and never into the demo.
+ * Excel bridge mapping (pure). Export: readable RTL sheets of the vault. Import: the profile,
+ * dreams and wallet sheets as previewed diffs (dreams and purchases matched by id) — nothing is
+ * written until she confirms, never into the demo, and nothing is ever deleted by an import.
  */
-import { fromJsonHalalas, type Halalas } from "@/lib/finance-engine/money";
-import type { VaultDoc, VaultProfile } from "@/lib/vault/model";
+import { DREAM_CATEGORY_AR, type DreamCategory } from "@/lib/finance-engine/dreams";
+import { fromJsonHalalas, ZERO, type Halalas } from "@/lib/finance-engine/money";
+import type { OverviewDream } from "@/lib/finance-engine/overview";
+import type { VaultDoc, VaultProfile, WalletPurchase } from "@/lib/vault/model";
 
 export type Cell = string | number | boolean | null;
 export interface SheetOut {
@@ -39,26 +42,38 @@ function cellOf(kind: Kind, v: unknown): Cell {
   return v as Cell;
 }
 
+export const SHEET = {
+  profile: "الملف الشخصي",
+  dreams: "الأحلام",
+  wallet: "صندوق الدلع",
+  ledger: "سجل الاستثمار",
+} as const;
+const ID = "المعرّف";
+const DREAM_HEADERS = [
+  ID,
+  "الحلم",
+  "الأولوية",
+  "التصنيف",
+  "المبلغ المستهدف",
+  "المحجوز",
+  "الشهري المخطط",
+  "الموعد",
+  "قابل للتأجيل",
+] as const;
+const WALLET_HEADERS = [ID, "التاريخ", "البند", "الفئة", "المبلغ", "ملاحظة"] as const;
+
 export function exportSheets(doc: VaultDoc): SheetOut[] {
   const profile: Cell[][] = [
     ["key", "البند", "القيمة"],
     ...PROFILE_FIELDS.map((f) => [f.key, f.label, cellOf(f.kind, doc.profile[f.key])]),
   ];
   const dreams: Cell[][] = [
-    [
-      "الحلم",
-      "الأولوية",
-      "التصنيف",
-      "المبلغ المستهدف",
-      "المحجوز",
-      "الشهري المخطط",
-      "الموعد",
-      "قابل للتأجيل",
-    ],
+    [...DREAM_HEADERS],
     ...doc.dreams.map((d) => [
+      d.id,
       d.name,
       d.priority,
-      d.category,
+      DREAM_CATEGORY_AR[d.category],
       toSar(d.target),
       toSar(d.reserved),
       toSar(d.plannedMonthly),
@@ -67,8 +82,9 @@ export function exportSheets(doc: VaultDoc): SheetOut[] {
     ]),
   ];
   const wallet: Cell[][] = [
-    ["التاريخ", "البند", "الفئة", "المبلغ", "ملاحظة"],
+    [...WALLET_HEADERS],
     ...(doc.wallet?.purchases ?? []).map((p) => [
+      p.id,
       p.date,
       p.item,
       p.category,
@@ -106,10 +122,10 @@ export function exportSheets(doc: VaultDoc): SheetOut[] {
     }),
   ];
   return [
-    { sheet: "الملف الشخصي", data: profile },
-    { sheet: "الأحلام", data: dreams },
-    { sheet: "صندوق الدلع", data: wallet },
-    { sheet: "سجل الاستثمار", data: ledger },
+    { sheet: SHEET.profile, data: profile },
+    { sheet: SHEET.dreams, data: dreams },
+    { sheet: SHEET.wallet, data: wallet },
+    { sheet: SHEET.ledger, data: ledger },
   ];
 }
 
@@ -171,4 +187,255 @@ export function previewProfileImport(rows: unknown[][], current: VaultProfile): 
     }
   }
   return { changes, next, errors };
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Dreams and wallet: rows matched by id. A blank cell keeps the current value (or the default */
+/* for a new row); rows missing from the sheet are kept as they are — an import never deletes. */
+
+export interface FieldChange {
+  label: string;
+  before: string;
+  after: string;
+}
+export interface RowChange {
+  id: string;
+  name: string;
+  status: "add" | "update";
+  fields: FieldChange[];
+}
+export interface ListPreview<T> {
+  changes: RowChange[];
+  /** The whole list after the import: current rows (updated in place) + new rows at the end. */
+  next: T[];
+  errors: string[];
+}
+
+interface Col<T> {
+  key: keyof T & string;
+  label: string;
+  required?: boolean;
+  parse: (c: unknown) => { ok: true; v: unknown } | { ok: false };
+  show: (v: unknown) => string;
+}
+
+const blank = (c: unknown) => c === null || c === undefined || String(c).trim() === "";
+const asText = (c: unknown) => ({ ok: true as const, v: String(c).trim() });
+const asKind = (kind: Kind) => (c: unknown) => parseCell(kind, c);
+const showText = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : String(v));
+const showMoney = (v: unknown) => show("money", v);
+
+const DREAM_COLS: Col<OverviewDream>[] = [
+  { key: "name", label: "الحلم", required: true, parse: asText, show: showText },
+  {
+    key: "priority",
+    label: "الأولوية",
+    parse: (c) => {
+      const s = String(c).trim();
+      return /^\d{1,3}$/.test(s) && Number(s) >= 1 ? { ok: true, v: Number(s) } : { ok: false };
+    },
+    show: showText,
+  },
+  {
+    key: "category",
+    label: "التصنيف",
+    parse: (c) => {
+      const s = String(c).trim();
+      const cats = Object.keys(DREAM_CATEGORY_AR) as DreamCategory[];
+      const hit = cats.find((k) => k === s || DREAM_CATEGORY_AR[k] === s);
+      return hit ? { ok: true, v: hit } : { ok: false };
+    },
+    show: (v) => DREAM_CATEGORY_AR[v as DreamCategory] ?? "—",
+  },
+  {
+    key: "target",
+    label: "المبلغ المستهدف",
+    required: true,
+    parse: (c) => {
+      const r = parseCell("money", c);
+      return r.ok && (r.v as Halalas) > 0n ? r : { ok: false };
+    },
+    show: showMoney,
+  },
+  { key: "reserved", label: "المحجوز", parse: asKind("money"), show: showMoney },
+  { key: "plannedMonthly", label: "الشهري المخطط", parse: asKind("money"), show: showMoney },
+  { key: "deadline", label: "الموعد", required: true, parse: asKind("date"), show: showText },
+  {
+    key: "postponable",
+    label: "قابل للتأجيل",
+    parse: (c) => {
+      const s = String(c).trim();
+      return s === "نعم"
+        ? { ok: true, v: true }
+        : s === "لا"
+          ? { ok: true, v: false }
+          : { ok: false };
+    },
+    show: (v) => (v ? "نعم" : "لا"),
+  },
+];
+
+const WALLET_COLS: Col<WalletPurchase>[] = [
+  { key: "date", label: "التاريخ", required: true, parse: asKind("date"), show: showText },
+  { key: "item", label: "البند", required: true, parse: asText, show: showText },
+  { key: "category", label: "الفئة", parse: asText, show: showText },
+  {
+    key: "amount",
+    label: "المبلغ",
+    required: true,
+    parse: (c) => {
+      const r = parseCell("money", c);
+      return r.ok && (r.v as Halalas) > 0n ? r : { ok: false };
+    },
+    show: showMoney,
+  },
+  { key: "note", label: "ملاحظة", parse: asText, show: showText },
+];
+
+function previewList<T extends { id: string }>(
+  rows: unknown[][],
+  current: readonly T[],
+  cols: Col<T>[],
+  opts: {
+    newId: () => string;
+    nameOf: (t: Partial<T>) => string;
+    /** Natural key for rows exported before the id column existed. */
+    naturalKey: (t: Partial<T>) => string;
+    defaults: (current: readonly T[], added: number) => Omit<T, "id">;
+    check?: (t: T) => string | null;
+  },
+): ListPreview<T> {
+  const header = (rows[0] ?? []).map((h) => String(h ?? "").trim());
+  const at = (label: string) => header.indexOf(label);
+  const idCol = at(ID);
+  const errors: string[] = [];
+  const missing = cols.filter((c) => c.required && at(c.label) < 0).map((c) => c.label);
+  if (missing.length) {
+    errors.push(`أعمدة ناقصة: ${missing.map((m) => `«${m}»`).join("، ")}`);
+    return { changes: [], next: [...current], errors };
+  }
+  const next = [...current];
+  const byId = new Map(current.map((t, i) => [t.id, i]));
+  const byNatural = new Map<string, number>();
+  for (const [i, t] of current.entries()) {
+    const k = opts.naturalKey(t);
+    byNatural.set(k, byNatural.has(k) ? -1 : i); // -1: ambiguous, never matched
+  }
+  const seen = new Set<string>();
+  const changes: RowChange[] = [];
+  let added = 0;
+
+  rows.slice(1).forEach((row, r) => {
+    const line = r + 2;
+    if (row.every(blank)) return;
+    const vals: Partial<T> = {};
+    const bad: string[] = [];
+    for (const c of cols) {
+      const i = at(c.label);
+      const cell = i < 0 ? null : row[i];
+      if (blank(cell)) continue;
+      const p = c.parse(cell);
+      if (p.ok) (vals as Record<string, unknown>)[c.key] = p.v;
+      else bad.push(c.label);
+    }
+    if (bad.length) {
+      errors.push(`السطر ${line}: قيمة غير صالحة في ${bad.map((b) => `«${b}»`).join("، ")}`);
+      return;
+    }
+    const rawId = idCol < 0 || blank(row[idCol]) ? "" : String(row[idCol]).trim();
+    let idx = rawId ? byId.get(rawId) : undefined;
+    if (!rawId && cols.filter((c) => c.required).every((c) => vals[c.key] !== undefined)) {
+      const n = byNatural.get(opts.naturalKey(vals));
+      if (n !== undefined && n >= 0) idx = n;
+    }
+    const id = idx !== undefined ? current[idx]!.id : rawId || opts.newId();
+    if (seen.has(id)) {
+      errors.push(`السطر ${line}: الصف مكرر في الملف`);
+      return;
+    }
+    seen.add(id);
+
+    if (idx !== undefined) {
+      const before = current[idx]!;
+      const after = { ...before, ...vals } as T;
+      const why = opts.check?.(after);
+      if (why) return void errors.push(`السطر ${line}: ${why}`);
+      const fields = cols
+        .map((c) => ({
+          label: c.label,
+          before: c.show(before[c.key]),
+          after: c.show(after[c.key]),
+        }))
+        .filter((f) => f.before !== f.after);
+      if (fields.length) {
+        next[idx] = after;
+        changes.push({ id, name: opts.nameOf(after), status: "update", fields });
+      }
+      return;
+    }
+    const missingHere = cols.filter((c) => c.required && vals[c.key] === undefined);
+    if (missingHere.length) {
+      errors.push(
+        `السطر ${line}: صف جديد ينقصه ${missingHere.map((c) => `«${c.label}»`).join("، ")}`,
+      );
+      return;
+    }
+    const row2 = { ...opts.defaults(current, added), ...vals, id } as T;
+    const why = opts.check?.(row2);
+    if (why) return void errors.push(`السطر ${line}: ${why}`);
+    added++;
+    next.push(row2);
+    changes.push({
+      id,
+      name: opts.nameOf(row2),
+      status: "add",
+      fields: cols
+        .map((c) => ({ label: c.label, before: "—", after: c.show(row2[c.key]) }))
+        .filter((f) => f.after !== "—"),
+    });
+  });
+  return { changes, next, errors };
+}
+
+export function previewDreamsImport(
+  rows: unknown[][],
+  current: readonly OverviewDream[],
+  newId: () => string,
+): ListPreview<OverviewDream> {
+  return previewList(rows, current, DREAM_COLS, {
+    newId,
+    nameOf: (d) => d.name ?? "",
+    naturalKey: (d) => d.name ?? "",
+    defaults: (cur, added) => ({
+      name: "",
+      priority: Math.max(0, ...cur.map((d) => d.priority)) + added + 1,
+      category: "other",
+      target: ZERO,
+      reserved: ZERO,
+      plannedMonthly: ZERO,
+      deadline: "",
+      postponable: true,
+      achievedAt: null,
+    }),
+  });
+}
+
+export function previewWalletImport(
+  rows: unknown[][],
+  current: readonly WalletPurchase[],
+  newId: () => string,
+  bounds: { from: string; to: string },
+): ListPreview<WalletPurchase> {
+  return previewList(rows, current, WALLET_COLS, {
+    newId,
+    nameOf: (p) => p.item ?? "",
+    naturalKey: (p) => `${p.date}|${p.item}|${p.amount}`,
+    defaults: () => ({ date: "", item: "", category: "", amount: ZERO }),
+    check: (p) =>
+      p.date < bounds.from
+        ? "تاريخ قبل بداية صندوق الدلع"
+        : p.date > bounds.to
+          ? "لا يمكن تسجيل مشتريات مستقبلية"
+          : null,
+  });
 }
