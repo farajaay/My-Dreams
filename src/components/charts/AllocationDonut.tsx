@@ -1,12 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { shareOf, sum, type Halalas } from "@/lib/finance-engine/money";
 import { formatPercent } from "@/lib/format/numbers";
 import { usePrefs } from "@/lib/prefs/store";
 import { Money } from "@/components/ui/Money";
-
-const DonutPie = dynamic(() => import("./DonutPie"), { ssr: false });
+import DonutPie from "./DonutPie";
 
 export interface Slice {
   key: string;

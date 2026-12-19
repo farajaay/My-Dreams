@@ -100,7 +100,23 @@ export function HoldingsTool() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
-  if (p.status !== "ready") return <VaultGate loading={p.status === "loading"}>{null}</VaultGate>;
+  // The header needs no vault data: render it in the server HTML so it paints before JS loads.
+  const header = (
+    <PageHeader
+      glossary="العائد المرجح بالنقود"
+      title="محفظتي والأداء"
+      term="Portfolio & XIRR"
+      back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
+      intro="ما تملكينه بآخر سعر معروف وتاريخه. السعر الناقص لا يُحسب صفراً، والسعر القديم يظهر للاطلاع فقط."
+    />
+  );
+  if (p.status !== "ready")
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        <VaultGate loading={p.status === "loading"}>{null}</VaultGate>
+      </div>
+    );
   const m = p.marked;
   const s = p.state;
   const held = m?.holdings ?? [];
@@ -133,13 +149,7 @@ export function HoldingsTool() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        glossary="العائد المرجح بالنقود"
-        title="محفظتي والأداء"
-        term="Portfolio & XIRR"
-        back={{ href: "/portfolio", label: "محفظتي وسجلّي" }}
-        intro="ما تملكينه بآخر سعر معروف وتاريخه. السعر الناقص لا يُحسب صفراً، والسعر القديم يظهر للاطلاع فقط."
-      />
+      {header}
 
       <div className="flex flex-wrap items-center gap-3">
         <button

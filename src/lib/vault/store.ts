@@ -2,7 +2,6 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { usePrefs, type VaultId } from "@/lib/prefs/store";
-import { openVault } from "./db";
 import { demoVault, emptyVault, normalizeVault, type VaultDoc } from "./model";
 
 type Entry =
@@ -12,6 +11,12 @@ const entries = new Map<VaultId, Entry>();
 const listeners = new Set<() => void>();
 const LOADING: Entry = { status: "loading" };
 const emit = () => listeners.forEach((l) => l());
+
+/**
+ * Dexie (~100 KiB) is loaded on first vault access, not with the page: the shell
+ * renders and paints before IndexedDB is needed.
+ */
+const openVault = async (id: VaultId) => (await import("./db")).openVault(id);
 
 export async function loadVault(id: VaultId): Promise<VaultDoc> {
   const db = await openVault(id);
