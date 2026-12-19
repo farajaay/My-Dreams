@@ -81,18 +81,27 @@ export async function reverseEvent(id: VaultId, targetId: string, date: string, 
   await updateVault(id, (doc) => withEvent(doc, reversalOf(doc, targetId, date, key, now)));
 }
 
-/** Manual price "as of" a calendar day in Riyadh (stamped at noon Riyadh = 09:00 UTC). */
+/**
+ * Manual price "as of" a calendar day in Riyadh, stamped at noon Riyadh (09:00 UTC).
+ * A price dated today but entered before noon is stamped "now" instead, so it is
+ * never read as future-dated (and so stale).
+ */
 export function manualQuote(
   symbol: string,
   price: string,
   date: string,
   currency: "SAR" | "USD",
+  now: Date = new Date(),
 ): StoredQuote {
+  const noon = `${date}T09:00:00.000Z`;
+  const nowIso = now.toISOString();
+  const todayRiyadh = new Date(now.getTime() + 3 * 3_600_000).toISOString().slice(0, 10);
+  const early = date === todayRiyadh && noon > nowIso;
   return {
     symbol,
     price,
     currency,
-    observedAt: `${date}T09:00:00.000Z`,
+    observedAt: early ? nowIso : noon,
     source: "إدخال يدوي",
     kind: "manual",
   };

@@ -1,10 +1,12 @@
 "use client";
 
-import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
+import dynamic from "next/dynamic";
 import { shareOf, sum, type Halalas } from "@/lib/finance-engine/money";
 import { formatPercent } from "@/lib/format/numbers";
 import { usePrefs } from "@/lib/prefs/store";
 import { Money } from "@/components/ui/Money";
+
+const DonutPie = dynamic(() => import("./DonutPie"), { ssr: false });
 
 export interface Slice {
   key: string;
@@ -19,28 +21,8 @@ export function AllocationDonut({ slices, centerLabel }: { slices: Slice[]; cent
   const data = slices.map((s) => ({ ...s, n: Number(s.value / 100n) }));
   return (
     <div className="flex flex-col items-center gap-5 sm:flex-row-reverse sm:justify-between">
-      <div className="relative h-44 w-44 shrink-0" aria-hidden>
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={data}
-              dataKey="n"
-              nameKey="label"
-              innerRadius="62%"
-              outerRadius="100%"
-              paddingAngle={1.5}
-              stroke="#FFFFFF"
-              strokeWidth={2}
-              isAnimationActive={false}
-              startAngle={90}
-              endAngle={-270}
-            >
-              {data.map((d) => (
-                <Cell key={d.key} fill={d.color} />
-              ))}
-            </Pie>
-          </PieChart>
-        </ResponsiveContainer>
+      <div className="relative h-44 w-44 shrink-0" aria-hidden inert>
+        <DonutPie data={data} />
         <span className="absolute inset-0 grid place-items-center text-center font-[family-name:var(--font-display)] text-sm font-bold text-plum">
           {centerLabel}
         </span>

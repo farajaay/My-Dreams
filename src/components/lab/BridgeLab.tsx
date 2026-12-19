@@ -192,7 +192,12 @@ export function BridgeLab() {
               <p className="text-sm text-taupe">لا فروق عن بياناتكِ الحالية.</p>
             ) : (
               <>
-                <div className="relative overflow-x-auto">
+                <div
+                  className="relative overflow-x-auto"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="جدول قابل للتمرير أفقيًا"
+                >
                   <table className="w-full min-w-[24rem] text-sm">
                     <caption className="text-start text-sm font-bold">
                       معاينة: {n(preview.changes.length)} تغيير

@@ -170,7 +170,12 @@ export function CompareTool() {
       </Section>
 
       <Section title="السيناريوهات الأربعة">
-        <div className="relative overflow-x-auto">
+        <div
+          className="relative overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="جدول السيناريوهات الأربعة"
+        >
           <table className="w-full min-w-[40rem] text-sm">
             <thead>
               <tr>
@@ -242,7 +247,12 @@ export function CompareTool() {
           <Section title="الثروة المالية عبر الزمن">
             <div className="money h-72 w-full" dir="ltr" aria-hidden>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chart} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
+                <BarChart
+                  accessibilityLayer={false}
+                  tabIndex={-1}
+                  data={chart}
+                  margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
+                >
                   <CartesianGrid vertical={false} stroke="#E6DAC8" />
                   <XAxis
                     dataKey="label"
@@ -291,7 +301,12 @@ export function CompareTool() {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <div className="relative overflow-x-auto">
+            <div
+              className="relative overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label="جدول الثروة المالية عبر الزمن"
+            >
               <table
                 className="num mt-4 w-full min-w-[40rem] text-sm"
                 data-testid="compare-results"

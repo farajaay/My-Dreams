@@ -129,7 +129,7 @@ export function ProfileLab() {
       </Section>
 
       <Section title="بياناتي الأساسية">
-        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Stat label="النقد المؤكد">
             <MaybeMoney value={p.confirmedCash} size="sm" />
           </Stat>
@@ -148,7 +148,7 @@ export function ProfileLab() {
           <Stat label="الديون">
             <MaybeMoney value={p.debt} size="sm" />
           </Stat>
-        </dl>
+        </div>
         <div className="mt-4">
           {v.id === "personal" ? (
             <Link href="/start" className={btn.secondary}>

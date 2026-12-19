@@ -55,7 +55,7 @@ function Card({
     <li className="card flex flex-col gap-3 p-5" data-testid="product-card">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="text-lg font-bold text-ink">{p.nameAr}</h3>
+          <h2 className="text-lg font-bold text-ink">{p.nameAr}</h2>
           <p className="text-sm text-taupe">
             {p.providerAr} • {p.typeLabelAr}
           </p>
